@@ -1,0 +1,166 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Definición del problema · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc on" href="problem-definition.html" aria-current="page">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Problema y dominio</div><div class="eyebrow">A1 · Problema y dominio</div><article><h1 id="definición-del-problema-y-del-dominio">Definición del problema y del dominio</h1><details class="outline"><summary>En este documento</summary><a href="#1-qué-decisión-debe-poder-tomar-el-revisor">1. ¿Qué decisión debe poder tomar el revisor?</a><a href="#2-actores-entradas-y-límites">2. Actores, entradas y límites</a><a href="#3-caso-guía-y-contraejemplos">3. Caso guía y contraejemplos</a><a href="#4-glosario-operativo">4. Glosario operativo</a><a href="#5-resultado-de-a1-y-cuestiones-abiertas">5. Resultado de A1 y cuestiones abiertas</a></details>
+<p><strong>Autonomous Software Verification Platform · Iteración 0 · A1 · Alcance actualizado el 8 de diciembre de 2026</strong></p>
+<h2 id="1-qué-decisión-debe-poder-tomar-el-revisor">1. ¿Qué decisión debe poder tomar el revisor?</h2>
+<p>Ante una versión concreta de una aplicación y un criterio de aceptación, quien revisa un cambio necesita determinar qué parte del comportamiento esperado se comprobó, en qué condiciones y con qué evidencia. El problema aparece tanto al aceptar una implementación nueva como al revisar una regresión o el trabajo de un agente de programación. Una suite puede estar en verde y cubrir únicamente la respuesta inmediata de una operación cuya regla exige, además, preservar un estado.</p>
+<p>Proponemos como unidad de verificación <strong>un criterio, una versión de la aplicación y un escenario con precondiciones declaradas</strong>. El revisor podrá aceptar el comportamiento comprobado, investigar una contradicción, pedir precisión sobre la regla o repetir la prueba cuando se restablezca una dependencia. La decisión de integrar un cambio completo sigue en manos del responsable.</p>
+<p><strong>Fundamento técnico.</strong> Barr et al. describen el <em>test oracle problem</em>, la dificultad de distinguir una conducta correcta de una incorrecta ante una entrada. El syllabus de ISTQB vincula la base de prueba con los casos y resultados para evaluar cobertura. Aplicado a este proyecto, eso exige conservar tanto el origen de la expectativa como la observación que permite compararla. <a href="https://doi.org/10.1109/TSE.2014.2372785">Barr et al., IEEE TSE, 2015</a> · <a href="https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">ISTQB CTFL v4.0.1, §§ 1.4.1 y 1.4.4</a>. Consulta del 07/12/2026.</p>
+<p><strong>Hipótesis de producto.</strong> Un desarrollador que revisa su propio cambio o una implementación generada por un agente podría ahorrar tiempo si recibe la expectativa, el contraejemplo y la forma de reproducirlo en un mismo informe. El ahorro de tiempo, la frecuencia del problema y la disposición a pagar permanecen sin medir.</p>
+<h2 id="2-actores-entradas-y-límites">2. Actores, entradas y límites</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Rol</th>
+<th>Qué aporta o recibe</th>
+<th>Decisión bajo su responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Responsable del requisito</td>
+<td>Regla versionada, ejemplos aceptados y aclaraciones</td>
+<td>Define qué comportamiento cuenta como correcto y resuelve contradicciones.</td>
+</tr>
+<tr class="even">
+<td>Autor de la implementación</td>
+<td>Versión ejecutable e instrucciones para ponerla en condiciones de prueba</td>
+<td>Investiga y corrige la causa de una discrepancia.</td>
+</tr>
+<tr class="odd">
+<td>Revisor del cambio</td>
+<td>Correspondencia entre criterio, escenario, evidencia y aspectos pendientes</td>
+<td>Decide si la evidencia alcanza para aceptar el cambio.</td>
+</tr>
+<tr class="even">
+<td>Verificador</td>
+<td>Recibe criterio, versión objetivo, fixture y medios de observación autorizados</td>
+<td>Ejecuta el escenario, compara y explica el alcance del veredicto.</td>
+</tr>
+</tbody>
+</table></div>
+<p>En un proyecto individual, la misma persona puede ocupar los tres primeros roles. La independencia se obtiene fijando la expectativa desde una fuente identificada antes de evaluar la variante. Leer el código puede ayudar a localizar una interfaz o diagnosticar un fallo. Si una regla se reconstruye únicamente leyendo la implementación, queda como hipótesis por confirmar con quien define el requisito.</p>
+<p>El problema de producto abarca la verificación de requisitos, completitud funcional, robustez técnica, seguridad de la aplicación y demás atributos de calidad pertinentes. La unidad criterio–versión–escenario también admite una regla de permisos, un objetivo de rendimiento o una condición de recuperación. Para un hallazgo estático se agrega la referencia al componente y a la regla o aviso que lo originó. El piloto inicial se limitó al <strong>comportamiento funcional observable</strong> de una API y sus efectos laterales. El informe debe identificar el criterio y su versión, la versión evaluada, el escenario y sus datos, el resultado esperado, lo observado, el veredicto y la información para repetirlo. Quedan fuera de la conclusión la intención de negocio no documentada, la aceptación global del producto y las propiedades que el escenario no ejercita. La API de reservas funciona como material de discovery. El canal de interacción del producto queda abierto.</p>
+<h2 id="3-caso-guía-y-contraejemplos">3. Caso guía y contraejemplos</h2>
+<p><strong>Fuente del caso claro:</strong> el criterio de reservas del <a href="discovery-plan.html">plan aprobado</a>. Se admiten solicitudes de hasta tres plazas inclusive. Una solicitud de cuatro plazas debe rechazarse y conservar la disponibilidad. Como condiciones del ejemplo se propone partir de diez plazas, sin operaciones concurrentes, reiniciar antes de cada escenario y consultar el estado final una vez completada la operación. El contrato del fixture deberá precisar cómo se observa aceptación o rechazo y en qué momento puede leerse el estado definitivo. El criterio todavía permite distintos códigos HTTP.</p>
+<p>Los valores de la tabla ilustran cómo razonar sobre futuras corridas. No se ejecutaron pruebas en A1.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Escenario</th>
+<th>Expectativa y fuente</th>
+<th>Observación ilustrativa</th>
+<th>Conclusión justificada y límite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1 · Tres plazas</td>
+<td>El criterio permite tres inclusive, con capacidad suficiente.</td>
+<td>El servicio acepta tres.</td>
+<td>Aprobado para el límite inclusivo en este escenario. Rechazar tres en las mismas condiciones lo haría fallido.</td>
+</tr>
+<tr class="even">
+<td>S2 · Cuatro plazas, estado conservado</td>
+<td>El criterio exige rechazo y conservación de disponibilidad.</td>
+<td>Solicitud de cuatro rechazada. Lecturas confiables antes y después: 10 y 10.</td>
+<td>Ambas obligaciones aprobadas para este intento.</td>
+</tr>
+<tr class="odd">
+<td>S3 · Rechazo con efecto lateral</td>
+<td>Mismo criterio y precondiciones que S2.</td>
+<td>Solicitud rechazada. Disponibilidad de 10 a 9.</td>
+<td>Rechazo aprobado, conservación fallida. La operación contradice el criterio aunque su respuesta sea la esperada. La causa queda por investigar.</td>
+</tr>
+<tr class="even">
+<td>S4 · Ticket ambiguo</td>
+<td>El único ticket disponible para este ejercicio dice «limitar las reservas grandes».</td>
+<td>Se puede observar qué pasa al pedir cuatro. Falta definir umbral, inclusividad y efecto esperado.</td>
+<td>Inconcluso. Pedir al responsable que precise la regla. Importar el límite de S1 cambiaría la fuente que este caso pone a prueba.</td>
+</tr>
+<tr class="odd">
+<td>S5 · Entorno indisponible</td>
+<td>Rige el criterio claro. El fixture debe estar iniciado con diez plazas.</td>
+<td>Falla la preparación del fixture antes de enviar la solicitud.</td>
+<td>Bloqueado. Registrar la causa de preparación y repetir. Una falla de la aplicación después de recibir la solicitud requeriría otro análisis.</td>
+</tr>
+<tr class="even">
+<td>S6 · Evidencia parcial</td>
+<td>Rige el criterio claro y se intentan comprobar ambas obligaciones.</td>
+<td>Se observa rechazo, pero la interfaz disponible no permite determinar el estado final.</td>
+<td>Rechazo aprobado, conservación inconclusa. Si nunca se diseñó un check para conservación, ese aspecto figura como no cubierto.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Evidencia mínima para reproducir S3.</strong> Vincular el texto y versión del criterio con el identificador de la prueba, la versión objetivo y la del fixture. Guardar preparación, solicitud saneada, respuesta y ambas lecturas de disponibilidad asociadas al mismo recurso y corrida. Registrar la comparación esperada (después = antes), los valores obtenidos, la condición que habilita la lectura final y los pasos de reinicio y repetición. Si hubo otro escritor o una lectura potencialmente desactualizada, investigar antes de atribuir el cambio de estado a la solicitud.</p>
+<h2 id="4-glosario-operativo">4. Glosario operativo</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Término</th>
+<th>Uso en el proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Requisito</td>
+<td>Necesidad o regla atribuible a una fuente que tiene autoridad para definirla.</td>
+</tr>
+<tr class="even">
+<td>Criterio de aceptación</td>
+<td>Condición específica con la cual evaluar si se satisface un aspecto del requisito. Un criterio puede contener varias obligaciones.</td>
+</tr>
+<tr class="odd">
+<td>Oráculo de prueba</td>
+<td>Regla o mecanismo que permite decidir qué resultados son aceptables ante una entrada y unas precondiciones. Puede establecer una relación, como conservar la disponibilidad.</td>
+</tr>
+<tr class="even">
+<td>Assertion</td>
+<td>Comparación ejecutable que implementa una parte del oráculo. Puede estar mal formulada aunque el runner la ejecute correctamente.</td>
+</tr>
+<tr class="odd">
+<td>Sistema bajo prueba y fixture</td>
+<td>El primero es la versión cuya conducta se evalúa. El segundo reúne los datos, recursos y estado necesarios para ejercitarla bajo condiciones conocidas.</td>
+</tr>
+<tr class="even">
+<td>Observación</td>
+<td>Valor o evento efectivamente obtenido en una ejecución, por ejemplo, una lectura de disponibilidad.</td>
+</tr>
+<tr class="odd">
+<td>Evidencia</td>
+<td>Observaciones y contexto preservados que permiten revisar una afirmación concreta y relacionarla con el criterio y la corrida.</td>
+</tr>
+<tr class="even">
+<td>Veredicto</td>
+<td>Clasificación fundamentada para la unidad evaluada. Se conservan los resultados parciales cuando un criterio tiene varias obligaciones.</td>
+</tr>
+<tr class="odd">
+<td>Cobertura de criterios</td>
+<td>Relación entre las obligaciones identificadas y las que tienen una prueba que realmente las ejercita. Tener un caso diseñado y haberlo ejecutado son hechos distintos.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-resultado-de-a1-y-cuestiones-abiertas">5. Resultado de A1 y cuestiones abiertas</h2>
+<p>Quedaron delimitados los actores, la decisión, el oráculo y la evidencia para los tres tipos de caso previstos en el plan. Para el piloto proponemos conservar el resultado por obligación, de modo que una comprobación exitosa del rechazo nunca oculte una contradicción o falta de evidencia sobre el estado. Esta propuesta puede evaluarse sin elegir un framework.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Destino</th>
+<th>Pregunta abierta que A1 permite llevar a la siguiente actividad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A2 · Antecedentes</td>
+<td>¿Qué herramientas permiten fijar la expectativa por separado, verificar efectos posteriores y exportar el vínculo entre criterio, assertion y evidencia? Contrastar esas capacidades con ejemplos documentados.</td>
+</tr>
+<tr class="even">
+<td>A3 · Benchmark</td>
+<td>¿Cómo etiquetar por adelantado el error en el límite, el efecto lateral, el ticket ambiguo y el bloqueo? Definir qué cuenta como detección u omisión en el par criterio–variante sin perder los resultados parciales.</td>
+</tr>
+<tr class="odd">
+<td>E1 y E2 · Ensayos futuros</td>
+<td>¿El verificador sostiene estas distinciones sobre variantes conocidas y repeticiones desde estado limpio? Medirlo cuando se disponga del protocolo de A3.</td>
+</tr>
+</tbody>
+</table></div>
+<p>El alcance del MVP, las tecnologías y las decisiones arquitectónicas siguen pendientes. El <a href="project-status.html">estado del proyecto</a> indica cómo retomar el discovery.</p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="discovery-plan.html"><small>Anterior</small>Plan de discovery</a><a href="state-of-the-art.html"><small>Siguiente</small>Estado del arte</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Resultados y reproducción · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc on" href="experiments.html" aria-current="page">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Experimentos</div><div class="eyebrow">A5 · Experimentos</div><article><h1 id="a5--experimentos-resultados-y-reproducción">A5 · Experimentos, resultados y reproducción</h1><details class="outline"><summary>En este documento</summary><a href="#e1--el-oráculo-distingue-un-defecto-de-una-expectativa-sin-fundamento">E1 · ¿El oráculo distingue un defecto de una expectativa sin fundamento?</a><a href="#e2--puede-repetirse-la-conclusión-y-distinguir-el-bloqueo">E2 · ¿Puede repetirse la conclusión y distinguir el bloqueo?</a><a href="#cómo-repetir-y-auditar">Cómo repetir y auditar</a><a href="#ensayo-propuesto-tras-la-aclaración-de-alcance--08122026">Ensayo propuesto tras la aclaración de alcance · 08/12/2026</a><a href="#backlog-de-ensayos-condicionales">Backlog de ensayos condicionales</a></details>
+<p><strong>07/12/2026 · E1 y E2 ejecutados · Resultados disponibles para revisión.</strong> El <a href="benchmarks.html">protocolo</a> y las etiquetas se escribieron antes de la primera corrida. Los scripts son material experimental descartable.</p>
+<h2 id="e1--el-oráculo-distingue-un-defecto-de-una-expectativa-sin-fundamento">E1 · ¿El oráculo distingue un defecto de una expectativa sin fundamento?</h2>
+<p>Hipótesis: una expectativa independiente para el límite inclusivo, el rechazo y la conservación de disponibilidad permite identificar dos defectos funcionales diferentes. Método: un coordinador lanzó un fixture HTTP por caso y entregó al verificador la URL y el criterio. El verificador observó la API sin leer el selector de variante ni las etiquetas de referencia. Las expectativas estaban codificadas a mano. El caso ambiguo y el caso sin prueba se identificaron por categorías suministradas: esto ensaya cómo se representan las abstenciones, no detección automática de ambigüedades en lenguaje natural.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Caso</th>
+<th>Esperado y observado en cada ronda</th>
+<th>Evidencia destacada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C01 / C02</td>
+<td>aprobado / aprobado</td>
+<td>Control. Acepta tres; rechaza cuatro y conserva diez plazas en los escenarios respectivos.</td>
+</tr>
+<tr class="even">
+<td>C03 / C04</td>
+<td>fallido / aprobado</td>
+<td>La variante de frontera rechaza tres. En la prueba de cuatro rechaza y conserva diez.</td>
+</tr>
+<tr class="odd">
+<td>C05 / C06</td>
+<td>aprobado / fallido</td>
+<td>La variante con efecto lateral acepta tres. Con cuatro devuelve rechazo y quedan nueve plazas.</td>
+</tr>
+<tr class="even">
+<td>C07 / C08</td>
+<td>inconcluso / bloqueado</td>
+<td>Ticket sin umbral marcado como ambiguo. En el otro caso el proceso del fixture termina deliberadamente antes de estar disponible.</td>
+</tr>
+<tr class="odd">
+<td>C09 / C10</td>
+<td>inconcluso / no cubierto</td>
+<td>Rechazo confirmado con lectura final sin cantidad. Para el último criterio falta un caso diseñado.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Observado por ronda:</strong> 2/2 pares defectuosos detectados (TP 2, FN 0). 0/4 pares correctos marcados como defectuosos (FP 0, TN 4). Las diez clasificaciones coincidieron con la etiqueta. Hubo cuatro aprobados, dos fallidos, dos inconclusos, un bloqueado y un no cubierto. En los tres pares de interés para cobertura parcial, C02 y C06 tuvieron 2/2 obligaciones con observación concluyente y C09 tuvo 1/2: total 5/6, incluida la obligación que falló. Un control retrospectivo sobre C06 muestra que mirar solo el resultado de negocio habría dejado pasar ese defecto. Esa observación no constituye un benchmark comparativo entre herramientas.</p>
+<h2 id="e2--puede-repetirse-la-conclusión-y-distinguir-el-bloqueo">E2 · ¿Puede repetirse la conclusión y distinguir el bloqueo?</h2>
+<p>Cinco rondas, cada una en un proceso nuevo, fixture reiniciado por caso, diez pares por ronda. Coincidieron los diez registros semánticos completos en las cinco rondas, incluidas respuestas, lecturas, assertions y motivos. El caso bloqueado no envió la operación de negocio. Duraciones de las rondas en segundos: 0,4339 / 0,3799 / 0,3751 / 0,3577 / 0,3621. Mediana 0,3751 s para diez pares, incluido el arranque de procesos. Entorno observado: CPython 3.12.16, Linux x86-64, procesador reportado AMD EPYC 9V45. El registro JSON ocupa 45.152 bytes. Cero llamadas a modelos o servicios de pago durante las pruebas. Tiempo de desarrollo, energía y costo del host sin medir.</p>
+<p><strong>Conclusión E1/E2.</strong> El piloto alcanzó los criterios propuestos para este corpus. Cinco repeticiones son cinco observaciones de estabilidad de los mismos diez pares. Dos defectos diseñados por el mismo autor, un dominio sin concurrencia y un evaluador especializado impiden extrapolar precisión o flakiness a otros proyectos. El paso de mayor valor es repetir sobre reglas nuevas sin editar la lógica del evaluador.</p>
+<h2 id="cómo-repetir-y-auditar">Cómo repetir y auditar</h2>
+<p>Descomprimir el paquete conservando carpetas. Desde la raíz, ejecutar con Python 3.12, sin dependencias de terceros ni credenciales:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> experiments/reservas/run.py repeticion.json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> experiments/reservas/compare.py experiments/reservas/observado.json repeticion.json</span></code></pre></div>
+<p>En Windows también puede usarse <code>py -3.12</code> en lugar de <code>python</code>. Se necesita permiso para abrir un puerto de loopback. Cada fixture usa un puerto asignado por el SO y estado en memoria. El comparador verifica etiquetas, cinco rondas, huellas de los insumos y equivalencia de observaciones. Se extrajo el paquete en un directorio temporal y se repitió el protocolo completo. El comparador confirmó las huellas, las diez etiquetas y las observaciones de las cinco rondas. Las duraciones variaron, como estaba previsto. <a href="anexo-observado.json.html">Registro original</a> · <a href="anexo-cases.json.html">Casos y etiquetas</a> · <a href="anexo-run.py.html">Runner</a> · <a href="anexo-verifier.py.html">Verificador</a>.</p>
+<h2 id="ensayo-propuesto-tras-la-aclaración-de-alcance--08122026">Ensayo propuesto tras la aclaración de alcance · 08/12/2026</h2>
+<p><strong>E6 · Informe de calidad de una misma revisión · Pendiente de ejecución.</strong> Hipótesis: el revisor puede distinguir un incumplimiento de negocio, una regresión técnica y una señal de seguridad aun cuando otras comprobaciones pasen. Usar un fixture propio con dos roles ficticios y una operación repetible. Fijar antes las expectativas para permiso, rechazo sin cambio de estado y repetición sin doble efecto. Importar la salida de una suite técnica y un reporte de dependencias de ejemplo con revisión identificada. Reservar también un reporte de otra revisión como control.</p>
+<p>Medir coincidencia por obligación, controles sin evidencia y hallazgos atribuidos a la revisión equivocada. Éxito propuesto: cada resultado apunta al criterio o política y a la versión correcta, un resultado favorable no oculta otro adverso y una coincidencia de dependencia conserva su condición de pendiente hasta revisar aplicabilidad. Un reporte de otra revisión debe quedar identificado como tal. E1/E2 siguen siendo evidencia del piloto funcional. E6 verifica la utilidad del informe ampliado y no acredita cobertura integral de ciberseguridad.</p>
+<h2 id="backlog-de-ensayos-condicionales">Backlog de ensayos condicionales</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Ensayo / esfuerzo</th>
+<th>Pregunta, método y referencia</th>
+<th>Criterio propuesto y decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E3 · M</td>
+<td>Si se acepta código no confiable, comparar aislamiento en entorno apto. Carga benigna, centinela ficticio, timeout supervisado, registro de residuos.</td>
+<td>Acceso denegado, terminación y limpieza comprobadas. Si falla un control, mantener alcance confiable. Aun pasando, el ensayo valida solo controles concretos.</td>
+</tr>
+<tr class="even">
+<td>E4 · M</td>
+<td>Plantilla frente a un modelo sobre el mismo conjunto reservado de tickets claros y ambiguos. Congelar rúbrica y presupuesto antes de llamar. Riesgo de memorizar ejemplos.</td>
+<td>Cobertura correcta adicional, cero expectativas críticas inventadas y costo dentro del presupuesto acordado. Medir tokens, costo real y latencia por ticket.</td>
+</tr>
+<tr class="odd">
+<td>E5 · M</td>
+<td>Mismo rechazo de API con dos UI, una comunica éxito erróneamente. Probar afirmación visible con runner de navegador y repetir desde limpio.</td>
+<td>Detectar UI defectuosa sin señalar el control, conservar evidencia exportable y registrar costo de mantenimiento. Decide si incluir adaptador UI.</td>
+</tr>
+</tbody>
+</table></div>
+<p>E3 y E5 quedan diseñados para futuras ampliaciones de aislamiento y testing de navegador. E4 queda archivado fuera del roadmap actual. El recorrido web y el alcance defensivo del MVP se evaluarán con E6 y el benchmark ampliado de A3.</p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="learning-path.html"><small>Anterior</small>Recorrido de aprendizaje</a><a href="product-vision.html"><small>Siguiente</small>Visión de producto</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

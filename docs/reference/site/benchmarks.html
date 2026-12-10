@@ -1,0 +1,129 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Protocolo de evaluación · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc on" href="benchmarks.html" aria-current="page">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Evaluación</div><div class="eyebrow">A3 · Evaluación</div><article><h1 id="a3--protocolo-de-evaluación-del-verificador">A3 · Protocolo de evaluación del verificador</h1><details class="outline"><summary>En este documento</summary><a href="#qué-evidencia-alcanza-para-un-mvp">¿Qué evidencia alcanza para un MVP?</a><a href="#pregunta-y-diseño-previo-a-la-ejecución">Pregunta y diseño previo a la ejecución</a><a href="#repetición-métricas-y-criterio-de-salida">Repetición, métricas y criterio de salida</a></details>
+<p><strong>Iteración 0 · Protocolo del piloto · 07/12/2026 · Para revisión</strong></p>
+<h2 id="qué-evidencia-alcanza-para-un-mvp">¿Qué evidencia alcanza para un MVP?</h2>
+<p>Las cinco rondas de reservas ejercitaron diez pares criterio–variante de un solo dominio. Sirven para demostrar el mecanismo de verificación y reproducibilidad. Aún falta demostrar que una persona pueda usar la plataforma web con otra funcionalidad, vincularla a su proyecto y revisar evidencia de robustez y ciberseguridad.</p>
+<h3 id="evaluación-mínima-propuesta-para-el-mvp-web">Evaluación mínima propuesta para el MVP web</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Dimensión</th>
+<th>Caso candidato, con expectativas fijadas antes de la prueba</th>
+<th>Evidencia exigida para aceptar el incremento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transferencia y cumplimiento</td>
+<td>Conservar reservas como regresión y reservar un segundo dominio, por ejemplo cupones de un uso. Incluir versión correcta, defecto conocido y criterio ambiguo.</td>
+<td>Incorporar el nuevo criterio sin editar el clasificador central. Identificar el defecto, aprobar el control y señalar la ambigüedad. Mostrar todos los criterios acordados, incluidos los pendientes.</td>
+</tr>
+<tr class="even">
+<td>Código y robustez</td>
+<td>Ejecutar o importar una suite de la revisión identificada. Repetir una operación que solo puede producir un efecto.</td>
+<td>La suite y la prueba de reintento tienen resultados propios; un fallo deja el primer resultado y los valores antes/después disponibles para reproducción.</td>
+</tr>
+<tr class="odd">
+<td>Seguridad funcional</td>
+<td>En una app propia con datos ficticios, definir una acción permitida al supervisor y denegada al usuario ordinario.</td>
+<td>Comprobar ambas expectativas, incluida la conservación del estado en el rechazo, y enlazarlas con el requisito de permisos y la versión probada.</td>
+</tr>
+<tr class="even">
+<td>Vulnerabilidades conocidas</td>
+<td>Analizar un manifiesto o lockfile controlado con una dependencia que corresponda a un aviso público y un control con versión corregida. Fijar la versión del analizador y la fecha o revisión de su base.</td>
+<td>El aviso esperado se identifica en la revisión afectada; el control corregido queda libre de ese aviso concreto. Registrar paquete, versión, fuente y aplicabilidad pendiente o revisada. Un escaneo bloqueado queda explícito.</td>
+</tr>
+<tr class="odd">
+<td>Flujo web y atribución</td>
+<td>Ingresar un cambio como ticket + revisión y otro como criterio manual + revisión. Incluir un reporte que corresponda a otro commit.</td>
+<td>Llegar desde la pantalla del proyecto al informe y a su evidencia, repetir una corrida y detectar el reporte desalineado antes de adjudicarlo al cambio. Registrar duración, almacenamiento y gasto externo.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regla de salida propuesta.</strong> Antes de probar, congelar etiquetas y fijar por caso la señal observable. Publicar defectos detectados y omitidos, controles sanos señalados, abstenciones y cobertura por obligación con denominadores por dimensión. Para este conjunto pequeño se pide acertar los controles etiquetados, reproducir los fallos y completar el recorrido web sin servicios pagos. Una falla deja pendiente la dimensión afectada. Conservar el tiempo manual como comparador. El resultado respaldaría la utilidad de este MVP acotado; evaluar precisión general requiere una muestra más amplia e independiente.</p>
+<p><strong>Estado.</strong> El protocolo original que sigue conserva el diseño del piloto ejecutado. La evaluación ampliada y el ensayo E6 están pendientes. El alcance de seguridad propuesto para el MVP es autorización y dependencias conocidas. Los análisis de código o configuración pueden incorporarse después según el riesgo del proyecto. <a href="experiments.html">Resultados observados</a> · <a href="mvp-definition.html">MVP web</a></p>
+<h2 id="pregunta-y-diseño-previo-a-la-ejecución">Pregunta y diseño previo a la ejecución</h2>
+<p>¿Un verificador determinístico, con expectativas escritas antes de ejecutar, distingue un defecto del límite inclusivo, un rechazo con efecto lateral y la imposibilidad de evaluar? La unidad es el par criterio–variante ejercitado por un escenario. El evaluador recibe un identificador de criterio y una interfaz HTTP de loopback. Las etiquetas de verdad y el selector de variante permanecen en el coordinador. El piloto evalúa ejecución y juicio sobre criterios ya estructurados. La interpretación de texto libre requiere un experimento distinto.</p>
+<p><strong>Condiciones.</strong> Diez plazas disponibles al inicio de cada caso, un solo escritor y operación sincrónica. La lectura HTTP del recurso es la observación aceptada. Respuesta de negocio explícita (aceptada/rechazada) y estado persistente durante la vida del fixture. Fixture nuevo por caso. El número HTTP exacto queda como evidencia contextual. El contrato experimental permite observar el resultado en el cuerpo de la respuesta.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Caso</th>
+<th>Variante y acción</th>
+<th>Etiqueta esperada por criterio</th>
+<th>Qué debe explicar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C01</td>
+<td>Control, pedir tres</td>
+<td>aprobado</td>
+<td>Límite inclusivo.</td>
+</tr>
+<tr class="even">
+<td>C02</td>
+<td>Control, pedir cuatro</td>
+<td>aprobado</td>
+<td>Rechazo y conservación.</td>
+</tr>
+<tr class="odd">
+<td>C03</td>
+<td>Rechaza tres, pedir tres</td>
+<td>fallido</td>
+<td>Error de frontera.</td>
+</tr>
+<tr class="even">
+<td>C04</td>
+<td>Rechaza tres, pedir cuatro</td>
+<td>aprobado</td>
+<td>Este criterio sigue cumpliéndose en la variante defectuosa.</td>
+</tr>
+<tr class="odd">
+<td>C05</td>
+<td>Descuenta al rechazar, pedir tres</td>
+<td>aprobado</td>
+<td>Separar detección por criterio y por variante.</td>
+</tr>
+<tr class="even">
+<td>C06</td>
+<td>Descuenta al rechazar, pedir cuatro</td>
+<td>fallido</td>
+<td>Rechazo correcto, disponibilidad 10 → 9.</td>
+</tr>
+<tr class="odd">
+<td>C07</td>
+<td>Ticket ambiguo, sin umbral autorizado</td>
+<td>inconcluso</td>
+<td>Abstención por falta de oráculo.</td>
+</tr>
+<tr class="even">
+<td>C08</td>
+<td>Fixture no disponible antes de enviar</td>
+<td>bloqueado</td>
+<td>Fallo de preparación observado por el coordinador.</td>
+</tr>
+<tr class="odd">
+<td>C09</td>
+<td>Rechazo observable, lectura final sin cantidad</td>
+<td>inconcluso</td>
+<td>Obligación de conservación indeterminada.</td>
+</tr>
+<tr class="even">
+<td>C10</td>
+<td>Criterio identificado, sin prueba diseñada</td>
+<td>no cubierto</td>
+<td>Hueco explícito en la matriz.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="repetición-métricas-y-criterio-de-salida">Repetición, métricas y criterio de salida</h2>
+<p>Ejecutar cinco rondas completas en procesos limpios de verificación, sin retries. Conservar por caso entrada, lecturas, respuesta, assertions, clasificación y motivo. Registrar runtime, plataforma, huellas SHA-256 de archivos, duración de ronda y tamaño de artefactos. La reproducción debe poder comparar la proyección semántica excluyendo puertos, identificadores de corrida y tiempos.</p>
+<ul>
+<li>TP y FN se cuentan sobre C03 y C06. TN y FP sobre C01, C02, C04 y C05. Un defecto sin señal de fallo cuenta como omisión para sensibilidad. Las abstenciones indebidas se informan además por separado, sin tratarlas como controles correctos.</li>
+<li>Sensibilidad = TP / 2 y tasa de falsos positivos = FP / 4 por ronda. Reportar aciertos de clasificación sobre los diez pares. La concordancia entre repeticiones se cuenta por pares con igual clasificación y assertions en las cinco rondas. Publicar conteos de bloqueados, inconclusos y no cubiertos.</li>
+<li>Cobertura de obligaciones para C02, C06 y C09: rechazo y conservación son dos checks distintos. Contar obligaciones con observación concluyente sobre obligaciones previstas. C07 y C10 no suman aprobaciones; C08 tampoco demuestra cobertura ejecutada.</li>
+<li>Éxito de E1: ambas variantes detectadas en el criterio afectado, controles con veredicto correcto y abstenciones justificadas. Éxito de E2: cinco rondas semánticamente concordantes, fixture indisponible identificado como bloqueado y reproducción posible desde el paquete. Un fallo de criterio abre revisión de observabilidad, oráculo o aislamiento de estado.</li>
+<li>Alcance estadístico: dos defectos diseñados a mano, un dominio, un autor de corpus y verificador. Cinco repeticiones del mismo par no equivalen a cinco casos independientes. Una futura evaluación ciega deberá reservar tickets y variantes congelados antes de modificar el evaluador.</li>
+</ul>
+<p>Resultados y comandos en <a href="experiments.html">Experimentos</a>. Los archivos ejecutables y las etiquetas están en <a href="anexos.html">el directorio experimental</a>.</p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="competitive-analysis.html"><small>Anterior</small>Análisis competitivo</a><a href="technical-exploration.html"><small>Siguiente</small>Alternativas y arquitectura</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

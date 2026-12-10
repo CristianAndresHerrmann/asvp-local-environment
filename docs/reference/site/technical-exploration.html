@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Alternativas y arquitectura · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc on" href="technical-exploration.html" aria-current="page">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Diseño técnico</div><div class="eyebrow">A4 · Diseño técnico</div><article><h1 id="a4--plataforma-web-y-entradas-de-verificación">A4 · Plataforma web y entradas de verificación</h1><details class="outline"><summary>En este documento</summary><a href="#qué-entrega-el-usuario">Qué entrega el usuario</a><a href="#cómo-se-conserva-la-cobertura-al-cambiar-la-entrada">Cómo se conserva la cobertura al cambiar la entrada</a><a href="#arquitectura-inicial-propuesta">Arquitectura inicial propuesta</a><a href="#límites-datos-y-fallos">Límites, datos y fallos</a><a href="#confianza-y-aislamiento">Confianza y aislamiento</a><a href="#organización-git-y-ci-entre-componentes">Organización Git y CI entre componentes</a></details>
+<p><strong>Dirección de producto confirmada el 08/12/2026.</strong> La interfaz principal es una plataforma web que se adapta a cómo cada proyecto define funcionalidades y entrega software. El MVP corre localmente y prioriza costo monetario incremental cercano a cero. La tecnología de implementación y los conectores específicos permanecen abiertos.</p>
+<h2 id="qué-entrega-el-usuario">Qué entrega el usuario</h2>
+<p>La unidad de trabajo propuesta es <strong>una verificación de una funcionalidad o cambio</strong>. Registrar por separado el comportamiento esperado, la versión que se va a verificar y las evidencias disponibles. El equipo elige sus fuentes habituales.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Forma de trabajo</th>
+<th>Entrada práctica</th>
+<th>Qué puede concluir la plataforma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ticket con PR</td>
+<td>Ticket o historia con criterios + PR vinculada + revisión exacta del repo.</td>
+<td>El ticket aporta la expectativa. La PR identifica el cambio y las revisiones base y candidata. Los resultados corresponden al commit realmente probado.</td>
+</tr>
+<tr class="even">
+<td>Documentación en el repo</td>
+<td>Documento de requisitos o escenarios acordados + checkout o snapshot identificable.</td>
+<td>Verificar contra la versión de esa especificación. El código es el objeto de prueba.</td>
+</tr>
+<tr class="odd">
+<td>Sin gestor de tickets</td>
+<td>Criterios escritos en la web + revisión local o artefacto identificable + instrucciones de prueba.</td>
+<td>Mismo informe y trazabilidad. El equipo puede empezar sin integrar un proveedor.</td>
+</tr>
+<tr class="even">
+<td>Solo repo o PR</td>
+<td>Versión del código, diff, suites o informes disponibles.</td>
+<td>Ejecutar controles técnicos y defensivos aplicables. Si la descripción de la PR contiene criterios autorizados, registrarlos; si faltan, declarar pendiente el cumplimiento funcional.</td>
+</tr>
+<tr class="odd">
+<td>Solo ticket</td>
+<td>Criterios y ejemplos, sin una implementación identificada.</td>
+<td>Preparar el plan y señalar ambigüedades. La ejecución queda bloqueada hasta aportar una revisión o entorno verificable.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flujo propuesto para la primera versión.</strong> Crear proyecto → cargar una funcionalidad y sus criterios → identificar el commit y fixture local confiable → seleccionar checks aplicables → ejecutar o importar evidencia de esa revisión → revisar el informe web. Admitir inicialmente texto, referencias y archivos. Una URL de Jira o GitHub por sí sola no acredita que se haya importado su contenido. Integrar un proveedor de solo lectura cuando la carga manual se vuelva una fricción comprobada. Un ticket puede abarcar varias PR y una PR puede cubrir varios criterios; el informe conserva esos vínculos.</p>
+<h2 id="cómo-se-conserva-la-cobertura-al-cambiar-la-entrada">Cómo se conserva la cobertura al cambiar la entrada</h2>
+<p>Cada proyecto define dónde viven sus criterios, cómo identifica la revisión y qué controles funcionales, técnicos y de seguridad corresponden. Una verificación guarda copias o referencias versionadas de esas entradas y muestra la cobertura de cada dimensión. Cambiar de Jira a un documento, o de una PR a un commit, cambia la procedencia y la carga de datos. Si la regla, el commit, el entorno y el perfil de controles son equivalentes, deben obtenerse los mismos resultados semánticos.</p>
+<p>Por ejemplo, la regla «solo un supervisor puede cancelar una reserva» puede venir de un ticket, una especificación versionada o una carga manual aceptada. En cualquiera de esos flujos se puede observar el permiso por rol, el efecto sobre las plazas, la suite técnica y el resultado del análisis de dependencias de la revisión. Si falta una fuente autorizada para la regla, el cumplimiento queda pendiente; si falta el informe de dependencias, se muestra esa brecha en seguridad. Los datos que sí estén disponibles conservan su valor.</p>
+<h2 id="arquitectura-inicial-propuesta">Arquitectura inicial propuesta</h2>
+<p>Interfaz web para proyecto, cambio e informe; aplicación de control para versionar entradas, coordinar corridas y registrar resultados; ejecutor local separado con operaciones autorizadas para fixtures propios. Los adaptadores normalizan resultados de suites y análisis defensivos. Cada fuente conserva procedencia, fecha y revisión. El veredicto proviene de criterios y observaciones reproducibles. Un hallazgo mantiene su estado de revisión y nunca se convierte automáticamente en incumplimiento funcional.</p>
+<p>La opción de menor costo a probar es una aplicación web local, un proceso de ejecución y archivos o SQLite, usando herramientas gratuitas donde sus condiciones lo permitan. La CLI puede servir de adaptador para CI. En I1 se miden tiempo de autoría, duración y almacenamiento además del gasto facturado. El proyecto puede funcionar sin nube, proveedor de tickets, suscripción ni servicio de IA. Reconsiderar una integración auxiliar de IA únicamente si tiene una utilidad concreta, implementación sencilla y costo incremental comprobado de cero; queda fuera del roadmap vigente y de la evaluación de los resultados.</p>
+<h2 id="límites-datos-y-fallos">Límites, datos y fallos</h2>
+<p>El plano de control mantiene criterio versionado, procedencia de cada expectativa, plan y política de ejecución. El ejecutor recibe solo el escenario autorizado y devuelve observaciones. El evaluador compara esas observaciones con las expectativas congeladas. Una pérdida de evidencia conserva los checks que ya terminaron. La reparación propone cambios revisables y crea una nueva corrida. La comparación entre intentos conserva la expectativa original.</p>
+<p><img src="arquitectura.svg" alt="Flujo de verificación" /></p>
+<p>Modelo conceptual mínimo: un criterio tiene revisiones y obligaciones. Un escenario cubre una o más obligaciones y declara sus precondiciones. Una corrida apunta a revisiones específicas del criterio, prueba, fixture y aplicación. El resultado de cada obligación referencia observaciones y motivo del veredicto. Los artefactos grandes se guardan por referencia y huella. Un cambio en el contrato de observación invalida comparaciones hasta revisar su compatibilidad.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Decisión abierta</th>
+<th>Candidatos y criterio de elección</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lenguaje y runner</td>
+<td>Python + pytest facilita fixtures, parametrización y cercanía al piloto. La biblioteca estándar bastó para E1/E2. TypeScript + Playwright Test facilita crecer a UI y aprovechar su runner. Comparar expresividad del mismo escenario, instalación limpia y exportación. El lenguaje del spike es una decisión experimental.</td>
+</tr>
+<tr class="even">
+<td>Persistencia</td>
+<td>JSON y directorios por corrida para revisión con Git y CI. SQLite cuando se necesite buscar historial por criterio o comparar lotes. PostgreSQL cobra sentido con múltiples escritores o servicio persistente. Para el MVP propuesto alcanza escritura local por corrida con ID único y publicación al finalizar.</td>
+</tr>
+<tr class="odd">
+<td>Comunicación</td>
+<td>La web invoca la capa de control y consulta la corrida. El runner usa HTTP o archivos según el objeto evaluado. Agregar una cola persistente cuando concurrencia o cancelación lo justifiquen. Un job debe poder conservar intentos por separado si se reintenta.</td>
+</tr>
+<tr class="even">
+<td>Construir/reutilizar</td>
+<td>Construir vínculo criterio–obligación–evidencia, clasificación, evaluación del verificador y exportación. Reutilizar clientes HTTP, runner de navegador, validadores de esquema y mecanismos de aislamiento. Adaptar un reporter antes de construir dashboard.</td>
+</tr>
+<tr class="odd">
+<td>Operación</td>
+<td>Runtime local, artefactos saneados y manifiesto de revisiones. Inicialmente bastan duración por caso, estado, motivo y tamaño por corrida. Una traza distribuida cobra valor si hay workers remotos. No se requiere despliegue público para validar el flujo.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="confianza-y-aislamiento">Confianza y aislamiento</h2>
+<p>Para la alternativa A se propone un runner propio con acciones cerradas sobre fixtures propios, loopback y datos ficticios. El piloto ejecuta procesos Python confiables con permisos ordinarios y <strong>no ensaya aislamiento de código ajeno</strong>. Antes de aceptar inputs externos, el intérprete tendría que validar operaciones y destinos, separar credenciales del control, limitar red/tiempo/recursos y sanear artefactos. Un ticket o una respuesta HTTP son datos, incluso si contienen órdenes para un agente. Con IA, el planificador carecería de acceso directo a ejecución y secretos.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Modelo</th>
+<th>Costo operativo y límite</th>
+<th>Evaluación previa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Procesos locales confiables</td>
+<td>Configuración baja, mismo host y permisos del usuario. Adecuado al fixture del piloto.</td>
+<td>Comparar interferencias entre corridas y controlar limpieza.</td>
+</tr>
+<tr class="even">
+<td>Contenedor con restricciones</td>
+<td>Empaqueta dependencias y facilita fijar versiones. Comparte elementos del kernel del host.</td>
+<td>Para cargas externas evaluar capa adicional, red, volúmenes y permisos. Una imagen por sí sola no establece aislamiento suficiente.</td>
+</tr>
+<tr class="odd">
+<td>gVisor o microVM</td>
+<td>gVisor interpone un kernel de aplicación; Firecracker usa microVM y requiere infraestructura de virtualización adecuada. Más preparación y restricciones de compatibilidad.</td>
+<td>E3 con cargas benignas solo si se amplía la confianza admitida. Medir arranque, compatibilidad y controles concretos antes de afirmar suficiencia. <a href="https://github.com/gvisor/gvisor/blob/master/g3doc/architecture_guide/intro_to_gvisor.md">gVisor</a> · <a href="https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md">Firecracker</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="organización-git-y-ci-entre-componentes">Organización Git y CI entre componentes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Organización</th>
+<th>Reproducción y cambio transversal</th>
+<th>Costo para un autor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raíz única durante discovery y primer incremento web</td>
+<td>Un checkout fija docs, ejemplos, protocolo y CI. Un cambio en formato y consumidor se revisa junto.</td>
+<td>Bajo. Extraer por ciclo de publicación o dependencias cuando exista motivo.</td>
+</tr>
+<tr class="even">
+<td>Raíz + clones independientes ignorados</td>
+<td>La raíz mantiene manifiesto de URL y commit por componente. Un bootstrap clona los faltantes y comprueba el SHA de los presentes.</td>
+<td>Permite ciclos propios. Exige actualizar manifiesto y coordinar CI cuando cambia un contrato.</td>
+</tr>
+<tr class="odd">
+<td>Submodules</td>
+<td>El superproyecto fija un commit por componente. Clonar con inicialización recursiva; la actualización del puntero se revisa en la raíz.</td>
+<td>Referencias explícitas y soporte nativo. Más fricción al trabajar con commits no publicados o checkouts parciales. <a href="https://git-scm.com/book/en/v2/Git-Tools-Submodules">Git</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recomendación provisional.</strong> Mantener código experimental y documentación en la raíz durante el primer incremento. Si aparece un runner que se publica por separado, la disposición local sugerida por el responsable sigue siendo viable. Antes de clonar, agregar rutas ancladas como <code>/backend/</code> o <code>/frontend/</code> al .gitignore de la raíz solo para componentes reales. Validar que Git las ignora y que el índice de la raíz no las rastrea. Cada componente conserva su suite y README. La raíz fija SHAs, contratos de integración y escenarios cruzados. Un PR del componente publica una revisión candidata; CI transversal combina esa revisión con las fijadas, corre el caso de compatibilidad y propone actualizar el manifiesto si pasa. Evitar sincronización automática que sobrescriba cambios locales. Ningún repo remoto ni entorno de despliegue fue creado en discovery.</p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="benchmarks.html"><small>Anterior</small>Protocolo de evaluación</a><a href="learning-path.html"><small>Siguiente</small>Recorrido de aprendizaje</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

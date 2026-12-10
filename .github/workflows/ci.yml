@@ -1,0 +1,109 @@
+name: ASVP Integration CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-secrets:
+    name: Manifest, Compose, actionlint & Gitleaks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout root repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run actionlint
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo:ro" -w /repo \
+            rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+      - name: Run Gitleaks
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo:ro" \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            detect --source=/repo --verbose --redact
+
+      - name: Validate manifest & compose syntax
+        shell: pwsh
+        run: |
+          ./scripts/validate-manifest.ps1 -Strict
+          docker compose config --quiet
+
+      - name: Validate Trivy config scan
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --exit-code 1 --severity HIGH,CRITICAL /work/docker
+          docker run --rm -v "${{ github.workspace }}:/work:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --exit-code 1 --severity HIGH,CRITICAL /work/compose.yaml
+
+  integration-e2e:
+    name: Assemble, Build, Smoke, Persistence & Playwright
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout root repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Assemble pinned component revisions
+        shell: pwsh
+        run: |
+          ./scripts/validate-manifest.ps1 -Strict
+          ./scripts/assemble-components.ps1 -TargetDir .
+
+      - name: Bootstrap environment, build images & run migrations
+        shell: pwsh
+        run: |
+          Copy-Item .env.example .env
+          if (-not (Test-Path "backend/.env")) { Copy-Item "backend/.env.example" "backend/.env" }
+          if ($IsLinux) {
+            chmod -R a+rwX backend/storage backend/bootstrap/cache
+            chmod a+rw backend/.env
+          }
+          ./scripts/bootstrap.ps1
+
+      - name: Trivy image scan (PHP & Node)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed asvp-php:local
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "${{ github.workspace }}/.trivyignore:/work/.trivyignore:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --ignorefile /work/.trivyignore asvp-node:local
+
+      - name: Run technical smoke & container recreation persistence test
+        shell: pwsh
+        run: ./scripts/test-persistence.ps1
+
+      - name: Run Playwright E2E against compiled assets
+        run: docker compose --profile e2e run --rm playwright
+
+      - name: Upload E2E & diagnostic artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: asvp-integration-diagnostics
+          retention-days: 14
+          path: |
+            tests/e2e/test-results/
+            tests/e2e/playwright-report/
+
+      - name: Cleanup Compose resources
+        if: always()
+        run: docker compose --profile dev --profile e2e down -v --remove-orphans

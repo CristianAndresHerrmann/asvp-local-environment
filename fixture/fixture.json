@@ -1,0 +1,15 @@
+{
+  "service": "asvp-technical-fixture",
+  "fixture_version": "1.0.0",
+  "data_version": "2026.12.10-smoke",
+  "variants": {
+    "ok": {
+      "probe_status": "ok",
+      "observed_value": "asvp-probe-ok-v1"
+    },
+    "mismatch": {
+      "probe_status": "mismatch",
+      "observed_value": "asvp-probe-mismatch-v1"
+    }
+  }
+}

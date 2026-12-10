@@ -1,0 +1,35 @@
+# Guía de Bootstrap en PowerShell (Windows)
+
+Todo el ciclo de vida de ASVP se ejecuta en contenedores Docker. En el host Windows solo se necesitan **Git**, **Docker Desktop (con plugin `docker compose`)**, **PowerShell** y un navegador.
+
+## 1. Bootstrap desde cero
+
+```powershell
+./scripts/bootstrap.ps1
+```
+
+Qué realiza el script:
+1. Copia `.env.example` → `.env` y `backend/.env.example` → `backend/.env` si no existen.
+2. Construye `asvp-php:local` (PHP 8.5.13 + Composer 2.11.4 + Xdebug 3.5.3) y `asvp-node:local` (Node 24.24.0 + npm 11.21.3).
+3. Instala `vendor/` en el volumen Compose `asvp_backend_vendor` desde `composer.lock`, genera `APP_KEY`, e instala `node_modules` de `frontend/` y `tests/e2e/` en sus volúmenes Compose desde `package-lock.json` (evitando bloqueos de OneDrive).
+4. Inicia `postgres` (creando `asvp_dev` y `asvp_test` con roles de mínimo privilegio) y `fixture`.
+5. Ejecuta `php artisan migrate --force`, compila el frontend con `frontend-build` y levanta `web` y `worker`.
+
+## 2. Operación diaria
+
+- Levantar en modo compilado (sin Vite): `./scripts/up.ps1`
+- Levantar en modo desarrollo con HMR: `./scripts/up.ps1 -Dev`
+- Detener contenedores preservando volúmenes: `./scripts/down.ps1`
+- Reconstruir imágenes y recrear servicios: `./scripts/rebuild.ps1` (o `-Dev`)
+- Consultar logs: `./scripts/logs.ps1 -Service worker -Tail 100 -Follow`
+- Ejecutar la suite completa local equivalente a CI: `./scripts/validate-ci.ps1`
+
+## 3. Nota sobre puertos en Windows (Hyper-V / WinNAT)
+
+Windows suele reservar rangos TCP dinámicos (por ejemplo `8080-8179`). Si al levantar `web` Docker devuelve `ports are not available: bind: An attempt was made to access a socket in a way forbidden by its access permissions`, verificá los rangos excluidos con:
+
+```powershell
+netsh interface ipv4 show excludedportrange protocol=tcp
+```
+
+El proyecto usa por defecto `APP_PORT=8888` en `.env.example` (`http://127.0.0.1:8888`) y `VITE_PORT=5173` (`http://127.0.0.1:5173`), ambos ligados exclusivamente a loopback `127.0.0.1`.

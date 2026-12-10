@@ -1,0 +1,115 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Estado del proyecto · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc on" href="project-status.html" aria-current="page">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navdoc" href="i1-01-plan-de-verificacion.html">I1-01 · Plan de verificación</a><a class="navdoc" href="i1-02-flujo-de-verificacion.html">I1-02 · Flujo de verificación</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Proyecto</div><div class="eyebrow">Proyecto</div><article><h1 id="autonomous-software-verification-platform--revisión-de-la-iteración-0">Autonomous Software Verification Platform · Revisión de la Iteración 0</h1><details class="outline"><summary>En este documento</summary><a href="#qué-debe-verificar-la-plataforma">Qué debe verificar la plataforma</a><a href="#revisión-por-sección">Revisión por sección</a><a href="#qué-sostiene-la-evidencia">Qué sostiene la evidencia</a><a href="#verificación-de-las-condiciones-de-salida">Verificación de las condiciones de salida</a><a href="#acceso-individual-desde-el-chat">Acceso individual desde el chat</a></details>
+<p><strong>Actualizado el 8 de diciembre de 2026.</strong> Iteración 0 revisada y aceptada como base evolutiva para arrancar. El próximo trabajo es diseñar y construir el primer recorrido web de I1. El benchmark ampliado y la validación del MVP siguen pendientes.</p>
+<h2 id="qué-debe-verificar-la-plataforma">Qué debe verificar la plataforma</h2>
+<p>El producto será una plataforma web adaptada al flujo de cada proyecto. Se prioriza el costo cercano a cero y se excluyen servicios de IA del alcance actual. El objetivo es determinar si una entrega cumple los requerimientos, si está completa frente al alcance acordado y si ofrece la robustez, seguridad y demás atributos de calidad necesarios para su uso. El informe debe mostrar tanto lo comprobado como lo pendiente. La <a href="product-vision.html">visión de producto</a> desarrolla las tres perspectivas y un ejemplo de cancelación de reservas. Los <a href="requirements.html">requerimientos RF-08 a RF-12</a> traducen esta aclaración en capacidades preliminares.</p>
+<p><strong>Cambio respecto del piloto.</strong> E1/E2 midieron únicamente verificación funcional y reproducción. El <a href="experiments.html">ensayo E6</a> propone reunir resultados técnicos, funcionales y de seguridad en una misma revisión. Está diseñado y pendiente de ejecución. El sitio y los Markdown incorporan esta actualización. El ZIP corresponde a la entrega original del 07/12.</p>
+<h2 id="revisión-por-sección">Revisión por sección</h2>
+<p>El Markdown puede usarse como registro de revisión. En la última columna se puede dejar «Conforme» o «Cambios» y una observación, sin alterar la evidencia original. Los enlaces relativos funcionan en el paquete completo extraído y respetan la estructura prevista para el repositorio raíz.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Actividad</th>
+<th>Documentación disponible</th>
+<th>Pregunta para la revisión</th>
+<th>Conformidad / cambios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A0 · Plan</td>
+<td><a href="discovery-plan.html">Plan aprobado</a></td>
+<td>Secuencia y criterios de cierre.</td>
+<td>Conforme, 07/12/2026</td>
+</tr>
+<tr class="even">
+<td>A1 · Problema y dominio</td>
+<td><a href="problem-definition.html">Definición, casos y glosario</a></td>
+<td>¿El veredicto por obligación representa la decisión que querés poder tomar?</td>
+<td>Conforme</td>
+</tr>
+<tr class="odd">
+<td>A2 · Antecedentes</td>
+<td><a href="state-of-the-art.html">Estado del arte</a> · <a href="competitive-analysis.html">Comparación de herramientas</a></td>
+<td>¿Qué capacidades vale la pena reutilizar y qué diferenciación habría que demostrar?</td>
+<td>Conforme</td>
+</tr>
+<tr class="even">
+<td>A3 · Evaluación</td>
+<td><a href="benchmarks.html">Protocolo y etiquetas</a></td>
+<td>¿Los controles, defectos y abstenciones evalúan lo que importa?</td>
+<td>Conforme con el protocolo ampliado; ejecución pendiente</td>
+</tr>
+<tr class="odd">
+<td>A4 · Diseño</td>
+<td><a href="technical-exploration.html">Alternativas técnicas y Git</a> · <a href="learning-path.html">Learning path</a></td>
+<td>¿El límite de confianza, las responsabilidades y la organización propuesta sirven para un proyecto individual?</td>
+<td>Conforme con el enfoque web adaptable a cada proyecto</td>
+</tr>
+<tr class="even">
+<td>A5 · Experimentos</td>
+<td><a href="experiments.html">Resultados y reproducción</a> · <a href="anexo-observado.json.html">Evidencia original</a></td>
+<td>¿Alcanza esta evidencia para avanzar al segundo dominio?</td>
+<td>Conforme para el piloto; ampliar cobertura por dimensión</td>
+</tr>
+<tr class="odd">
+<td>A6 · Producto y viabilidad</td>
+<td><a href="product-vision.html">Visión</a> · <a href="requirements.html">Requerimientos</a> · <a href="mvp-definition.html">Alternativas de MVP</a> · <a href="feasibility-and-risks.html">Viabilidad y riesgos</a></td>
+<td>¿Qué alternativa querés llevar a diseño detallado y con qué exclusiones?</td>
+<td>Conforme como base revisable</td>
+</tr>
+<tr class="even">
+<td>A7 · Consolidación</td>
+<td><a href="decisions.html">Decisiones y supuestos</a> · <a href="roadmap.html">Roadmap</a></td>
+<td>¿Qué propuestas aprobás, cuáles modificarías y cuáles siguen abiertas?</td>
+<td>Conforme con el roadmap actual sin servicios de IA</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-sostiene-la-evidencia">Qué sostiene la evidencia</h2>
+<p>Se abordaron los entregables del plan y se ejecutaron E1 y E2 con un fixture propio. En cada una de cinco rondas, se detectaron los dos pares defectuosos, ningún control correcto fue señalado como defecto y coincidieron las diez clasificaciones previstas. Todas las rondas conservaron los mismos registros semánticos. El piloto usa criterios preestructurados y expectativas manuales. El tiempo de autoría, la detección automática de ambigüedad, la transferencia a dominios nuevos y la demanda comercial siguen sin medir.</p>
+<h2 id="verificación-de-las-condiciones-de-salida">Verificación de las condiciones de salida</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Condición del plan</th>
+<th>Resultado técnico para revisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dominio, actores, límites y caso integral</td>
+<td>Cubierta documentalmente en A1, con separación de respuesta, efecto lateral y evidencia parcial.</td>
+</tr>
+<tr class="even">
+<td>Antecedentes y alternativas fundados</td>
+<td>A2 compara literatura, runners y proveedores. A4 y A6 comparan tres enfoques. Las capacidades comerciales están respaldadas por documentación del proveedor; no se midieron en el laboratorio.</td>
+</tr>
+<tr class="odd">
+<td>Experimentos indispensables</td>
+<td>E1 y E2 ejecutados y repetidos. Evaluación ampliada de A3 y E6 pendientes para el MVP web. E3 (aislamiento) y E5 (testing de UI) quedan condicionados al alcance; E4 (IA) está fuera de la hoja de ruta. Si cambia el alcance, reevaluar los ensayos indispensables antes de aceptar el MVP.</td>
+</tr>
+<tr class="even">
+<td>Viabilidad para una persona con recursos propios</td>
+<td>Demostrada para el piloto local. MVP web pendiente de validación integral; incorporación de un segundo dominio y costo de autoría son las principales verificaciones de I1 e I2.</td>
+</tr>
+<tr class="odd">
+<td>Visión, requisitos, organización, aprendizaje y primer incremento</td>
+<td>Disponibles en A4, A6 y A7; dirección del producto conforme y diseño de implementación pendiente.</td>
+</tr>
+<tr class="even">
+<td>Riesgos y seguimiento</td>
+<td>Riesgos, supuestos y criterios para retomar documentados. Conformidades por sección registradas. La incorporación al futuro repositorio raíz sigue pendiente.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Punto de reanudación.</strong> I1-01 e I1-02 están validadas en diseño. En I1-03 se acordó el stack y queda pendiente validar Docker en la PC del responsable. Las tareas pendientes son <a href="roadmap.html#i1-04">I1-04, implementación del flujo</a>, e <a href="roadmap.html#i1-05">I1-05, revisión de la demo y cierre</a>.</p>
+<h2 id="acceso-individual-desde-el-chat">Acceso individual desde el chat</h2>
+<ul>
+<li><strong>A0 y A1</strong> · <a href="discovery-plan.html">DISCOVERY_PLAN.md</a> · <a href="problem-definition.html">PROBLEM_DEFINITION.md</a></li>
+<li><strong>A2</strong> · <a href="state-of-the-art.html">STATE_OF_THE_ART.md</a> · <a href="competitive-analysis.html">COMPETITIVE_ANALYSIS.md</a></li>
+<li><strong>A3 y A4</strong> · <a href="benchmarks.html">BENCHMARKS.md</a> · <a href="technical-exploration.html">TECHNICAL_EXPLORATION.md</a> · <a href="learning-path.html">LEARNING_PATH.md</a></li>
+<li><strong>A5</strong> · <a href="experiments.html">EXPERIMENTS.md</a></li>
+<li><strong>A6</strong> · <a href="product-vision.html">PRODUCT_VISION.md</a> · <a href="requirements.html">REQUIREMENTS.md</a> · <a href="mvp-definition.html">MVP_DEFINITION.md</a> · <a href="feasibility-and-risks.html">FEASIBILITY_AND_RISKS.md</a></li>
+<li><strong>A7</strong> · <a href="decisions.html">DECISIONS.md</a> · <a href="roadmap.html">ROADMAP.md</a></li>
+</ul>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="discovery-plan.html"><small>Siguiente</small>Plan de discovery</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

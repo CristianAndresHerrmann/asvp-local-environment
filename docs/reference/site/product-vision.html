@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Visión de producto · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc on" href="product-vision.html" aria-current="page">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Producto y viabilidad</div><div class="eyebrow">A6 · Producto y viabilidad</div><article><h1 id="a6--visión-preliminar-de-producto">A6 · Visión preliminar de producto</h1>
+<p><strong>Propósito del proyecto · Actualizado el 08/12/2026.</strong> Ayudar a quien revisa una entrega de software a decidir, con evidencia independiente, si implementa todo lo acordado, si el código y sus integraciones se comportan de manera robusta y qué riesgos de ciberseguridad o de calidad quedan abiertos. La plataforma debe poder reunir distintas pruebas sobre la misma versión del sistema y explicar el alcance de cada conclusión.</p>
+<h2 id="qué-significa-verificar-una-entrega-completa">Qué significa verificar una entrega completa</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Pregunta del revisor</th>
+<th>Qué contrastaría la plataforma</th>
+<th>Evidencia para decidir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>¿Se construyó todo lo pedido?</td>
+<td>Requerimientos, reglas de negocio, actores, permisos y criterios de aceptación contra el comportamiento observable.</td>
+<td>Matriz que incluye todos los criterios acordados, también los omitidos, ambiguos o sin prueba. Para cada obligación: expectativa, observación y veredicto.</td>
+</tr>
+<tr class="even">
+<td>¿El software es robusto?</td>
+<td>Código, componentes e integraciones frente al uso normal, límites, errores, reintentos y recuperación. Según el cambio, usar pruebas unitarias, de integración, API, E2E, regresión y análisis estático.</td>
+<td>Resultado de cada suite, versión del código, escenarios y efectos observados. Por ejemplo, comprobar si un reintento duplica una operación.</td>
+</tr>
+<tr class="odd">
+<td>¿Qué riesgos de seguridad se identificaron?</td>
+<td>Controles exigidos a la aplicación, como autorización por rol, y señales defensivas en código, dependencias o configuración de la versión revisada.</td>
+<td>Evidencia de controles probados y registro de hallazgos con regla o aviso, ubicación o componente, versión, severidad informada, aplicabilidad y estado de revisión.</td>
+</tr>
+<tr class="even">
+<td>¿Tiene las demás cualidades necesarias para su uso?</td>
+<td>Elegir atributos según usuarios, riesgos y contexto: rendimiento, confiabilidad, integridad de datos, mantenibilidad, accesibilidad, usabilidad o compatibilidad. Acordar criterio y método para cada atributo relevante.</td>
+<td>Por ejemplo, latencia p95 bajo una carga definida o finalización de un flujo con teclado. Cuando se necesita juicio humano, conservar la rúbrica y quién lo evaluó.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué le queda al revisor.</strong> Un informe por versión que muestra alcance acordado, cobertura real, contradicciones, hallazgos pendientes y evidencia faltante. “Completo” se evalúa respecto de una base de requerimientos identificada. Cuando falta una expectativa o un umbral, la plataforma debe señalar qué habría que precisar. Un resultado favorable de las pruebas funcionales puede coexistir con una vulnerabilidad pendiente de revisión.</p>
+<p><strong>Ejemplo ilustrativo.</strong> Si el ticket exige que solo un supervisor cancele una reserva y que las plazas se restituyan una sola vez, el control funcional observa la cancelación y el saldo. La prueba de robustez repite la operación y mide el saldo final. El control de seguridad compara los roles autorizados y verifica que el rechazo conserve el estado. Un aviso sobre una dependencia de esa versión se registra aparte, con su propia evidencia. Este ejemplo amplía la visión del producto y queda pendiente de ensayo.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Usuario potencial</th>
+<th>Situación</th>
+<th>Salida que usaría</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Desarrollador individual</td>
+<td>Revisa un cambio propio o generado por un agente.</td>
+<td>Informe por criterio con pasos de reproducción, expectativa original y lecturas.</td>
+</tr>
+<tr class="even">
+<td>Revisor de PR / SDET</td>
+<td>Necesita distinguir una regresión funcional de una prueba bloqueada o incompleta.</td>
+<td>Comparación entre versiones e intentos, obligaciones observadas y pendientes.</td>
+</tr>
+<tr class="odd">
+<td>Responsable del requisito</td>
+<td>Un ticket permite interpretaciones incompatibles.</td>
+<td>Pregunta concreta junto con el fragmento ambiguo y sus consecuencias para el veredicto.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flujo principal.</strong> Seleccionar versión del criterio y fixture, ejecutar un escenario, inspeccionar el primer resultado y repetir desde limpio. Flujos secundarios: registrar ambigüedad, ver una obligación pendiente de observación y comparar un intento posterior sin alterar el historial.</p>
+<p><strong>Objetivos.</strong> Reducir el costo de revisar efectos funcionales, conservar el vínculo entre requisito y evidencia y permitir que la prueba pueda salir de la plataforma. En el próximo incremento interesa medir tiempo de incorporación de un segundo criterio, reproducibilidad del defecto y número de expectativas corregidas por una persona. Los objetivos de ahorro no cuentan aún con una línea base humana.</p>
+<p><strong>Posicionamiento a contrastar.</strong> Plataforma web local o self-hosted para revisar funcionalidades con los requisitos, repositorios y PR que ya usa cada proyecto. Un runner o CLI puede alimentar el informe web. La integración de servicios de IA queda fuera de la versión actual. Publicar corpus, formato y ejemplos como OSS podría facilitar replicación y aprendizaje. Un servicio posterior podría cobrar por historial compartido y ejecución gestionada si hay demanda y si el aislamiento es suficiente. No hay usuarios entrevistados ni ingresos atribuidos al producto. <a href="mvp-definition.html">Alternativas</a> · <a href="competitive-analysis.html">Antecedentes</a></p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="experiments.html"><small>Anterior</small>Resultados y reproducción</a><a href="requirements.html"><small>Siguiente</small>Requerimientos</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

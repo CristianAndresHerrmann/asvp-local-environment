@@ -1,0 +1,58 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>run.py · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Archivos del piloto</div><h1>run.py</h1><p><a href="anexos/run.py" download>Descargar archivo original</a></p><pre><code>&quot;&quot;&quot;Una corrida completa en cinco procesos coordinadores. Solo Python estándar.&quot;&quot;&quot;
+import hashlib
+import json
+import platform
+import statistics
+import subprocess
+import sys
+import time
+from pathlib import Path
+from verifier import evaluate
+
+ROOT = Path(__file__).resolve().parent
+
+def round_cases():
+    rows = []
+    for case_id, variant, criterion, label in json.loads((ROOT / &quot;cases.json&quot;).read_text()):
+        with subprocess.Popen([sys.executable, str(ROOT / &quot;fixture.py&quot;), variant],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as fixture:
+            try:
+                port = fixture.stdout.readline().strip()
+                if not port:
+                    reason = fixture.stderr.read().strip()
+                    out = dict(veredicto=&quot;bloqueado&quot;, motivo=reason, intercambios=[], checks=[])
+                else:
+                    out = evaluate(f&quot;http://127.0.0.1:{int(port)}&quot;, criterion)
+            finally:
+                fixture.terminate()
+                fixture.wait(timeout=5)
+        rows.append(dict(caso=case_id, variante=variant, criterio=criterion, etiqueta=label, **out))
+    return rows
+
+def main():
+    if sys.argv[1:] == [&quot;--round&quot;]:
+        print(json.dumps(round_cases(), ensure_ascii=True))
+        return
+    if len(sys.argv) != 2:
+        sys.exit(&quot;Uso: python run.py ARCHIVO_NUEVO.json&quot;)
+    output = Path(sys.argv[1])
+    if output.exists():
+        sys.exit(&quot;Seleccioná un archivo nuevo para preservar corridas anteriores.&quot;)
+    durations, rounds = [], []
+    for _ in range(5):
+        start = time.perf_counter()
+        raw = subprocess.check_output([sys.executable, str(ROOT / &quot;run.py&quot;), &quot;--round&quot;])
+        durations.append(round(time.perf_counter() - start, 4))
+        rounds.append(json.loads(raw))
+    files = [&quot;run.py&quot;, &quot;fixture.py&quot;, &quot;verifier.py&quot;, &quot;cases.json&quot;]
+    digests = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in files}
+    result = dict(python=sys.version.split()[0], entorno=platform.platform(), arquitectura=platform.machine(),
+                  sha256=digests, segundos_por_ronda=durations, mediana_segundos=statistics.median(durations),
+                  rondas=rounds)
+    with output.open(&quot;x&quot;, encoding=&quot;utf-8&quot;) as stream:
+        json.dump(result, stream, ensure_ascii=False, indent=2)
+    print(output, durations, &quot;bytes&quot;, output.stat().st_size)
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>verifier.py · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Archivos del piloto</div><h1>verifier.py</h1><p><a href="anexos/verifier.py" download>Descargar archivo original</a></p><pre><code>&quot;&quot;&quot;Observa únicamente el criterio y la interfaz HTTP pública del fixture.&quot;&quot;&quot;
+import json
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+def evaluate(base, criterion):
+    exchanges, checks = [], []
+    def result(status, reason):
+        return dict(veredicto=status, motivo=reason, intercambios=exchanges, checks=checks)
+    def request(path, payload=None):
+        data = None if payload is None else json.dumps(payload).encode()
+        req = Request(base + path, data=data, headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+        try:
+            response = urlopen(req, timeout=3)
+        except HTTPError as err:
+            response = err
+        with response:
+            body = json.load(response)
+            exchanges.append(dict(metodo=req.get_method(), ruta=path, entrada=payload,
+                                  http=response.status, salida=body))
+            return body
+    def compare(label, expected, observed):
+        equal = None if observed is None else observed == expected
+        checks.append(dict(obligacion=label, esperado=expected, observado=observed, coincide=equal))
+
+    if criterion == &quot;ambiguo&quot;:
+        return result(&quot;inconcluso&quot;, &quot;El ticket carece de umbral autorizado&quot;)
+    if criterion == &quot;sin_prueba&quot;:
+        return result(&quot;no cubierto&quot;, &quot;Falta caso diseñado para el criterio&quot;)
+    if criterion not in (&quot;tres&quot;, &quot;cuatro&quot;):
+        raise ValueError(criterion)
+    try:
+        before = request(&quot;/disponibilidad&quot;).get(&quot;plazas&quot;)
+        if before != 10:
+            return result(&quot;bloqueado&quot;, &quot;Precondición de diez plazas sin confirmar&quot;)
+        boundary = criterion == &quot;tres&quot;
+        observed = request(&quot;/reservas&quot;, {&quot;plazas&quot;: 3 if boundary else 4})
+        compare(&quot;resultado de negocio&quot;, &quot;aceptada&quot; if boundary else &quot;rechazada&quot;,
+                observed.get(&quot;resultado&quot;))
+        if not boundary:
+            compare(&quot;conservación&quot;, before, request(&quot;/disponibilidad&quot;).get(&quot;plazas&quot;))
+    except (URLError, TimeoutError, ValueError) as exc:
+        if any(c[&quot;coincide&quot;] is False for c in checks):
+            return result(&quot;fallido&quot;, &quot;Contradicción observada antes de perder evidencia&quot;)
+        return result(&quot;inconcluso&quot;, &quot;Observación interrumpida: &quot; + type(exc).__name__)
+    if any(c[&quot;coincide&quot;] is False for c in checks):
+        return result(&quot;fallido&quot;, &quot;Contradicción con una obligación&quot;)
+    if any(c[&quot;coincide&quot;] is None for c in checks):
+        return result(&quot;inconcluso&quot;, &quot;Falta observación para una obligación&quot;)
+    return result(&quot;aprobado&quot;, &quot;Se verificaron las obligaciones del escenario&quot;)
+</code></pre><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

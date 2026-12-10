@@ -1,0 +1,76 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>I1-02 · Flujo de verificación · ASVP</title><link rel="stylesheet" href="styles.css"><style>.wire{padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.75rem;margin-block:1.25rem}.wire dt{font-weight:650}.wire dd{margin:0 0 .65rem}.wire details{margin:.5rem 0}.table-scroll{overflow-x:auto}</style></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc" href="roadmap.html">Roadmap</a><a class="navdoc" href="i1-01-plan-de-verificacion.html">I1-01 · Plan de verificación</a><a class="navdoc on" aria-current="page" href="i1-02-flujo-de-verificacion.html">I1-02 · Flujo de verificación</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Consolidación</div><div class="eyebrow">A7 · Consolidación</div><article><h1>I1-02 · Diseño del flujo de verificación web</h1>
+<p>Diseño validado para pasar a la selección del stack. Los bocetos usan datos ilustrativos de <a href="i1-01-plan-de-verificacion.html">I1-01</a>.</p>
+<nav aria-label="Secciones del diseño"><p><a href="#alta">Alta de verificación</a> · <a href="#informe">Informe</a> · <a href="#datos">Campos y reglas</a> · <a href="#cierre">Validación de cierre</a></p></nav>
+
+<h2 id="alta">Alta de verificación</h2>
+<p>Desde Proyectos, el revisor crea o selecciona uno. Abre Nueva verificación, carga el criterio, fija la revisión y confirma los controles. Al ejecutar, la pantalla muestra la corrida y lleva al informe cuando termina. El historial del proyecto permite volver a cualquier corrida.</p>
+<section class="wire" aria-label="Boceto del alta con datos de ejemplo">
+<h3>Nueva verificación</h3>
+<dl>
+<dt>Proyecto</dt><dd>Comercio de prueba</dd>
+<dt>Origen del criterio</dt><dd>Entrada manual o ticket/documento. En este ejemplo, ticket demo CUP-01, revisión 1.</dd>
+<dt>Criterio confirmado</dt><dd>CUP-01 · Primer uso aceptado con total ARS 9.000. Segundo uso rechazado con total ARS 9.000.</dd>
+<dt>Obligaciones verificables</dt><dd>CUP-01.1 Primera aplicación · CUP-01.2 Total inicial · CUP-01.3 Segundo intento · CUP-01.4 Total final.</dd>
+<dt>Revisión y entorno</dt><dd>Repositorio del fixture propio · Commit resuelto · Fixture y datos versionados · Perfil local.</dd>
+<dt>Controles</dt><dd>Cupón secuencial seleccionado. Suite técnica, autorización y dependencias registradas en el alcance con cobertura pendiente.</dd>
+</dl>
+<p><strong>Acción prevista</strong> · Ejecutar verificación</p>
+</section>
+<p>Al elegir entrada manual, aparecen texto y confirmación del revisor. Al elegir ticket/documento, aparecen referencia, revisión de la fuente y fragmento. En ambos casos el revisor confirma las obligaciones antes de ejecutar. Una PR o rama puede ayudar a localizar la revisión. El formulario verifica el commit resuelto junto con el repositorio y lo fija en la corrida.</p>
+<p>Un borrador puede guardarse incompleto. Si falta el criterio confirmado, la interfaz indica qué hay que aclarar y bloquea el lanzamiento de ese control. Si otro control está listo, puede lanzarse con la brecha visible. Si falla la preparación después de lanzar, el informe registra la corrida bloqueada y su causa.</p>
+
+<h2 id="informe">Informe de verificación</h2>
+<section class="wire" aria-label="Boceto del informe con el caso de rechazo con efecto indebido">
+<h3>CUP-01 · Rechazo con efecto indebido</h3>
+<p><strong>Resultado del criterio · Fallido</strong> · 3 de 4 obligaciones aprobadas. Ejemplo de diseño.</p>
+<p>La cabecera de una corrida real muestra proyecto, ID de corrida, repositorio y commit, perfil y versión de fixture/datos. El detalle muestra la fuente y revisión del criterio, el revisor y el estado de ejecución.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Obligación</th><th scope="col">Esperado</th><th scope="col">Observado</th><th scope="col">Veredicto</th><th scope="col">Evidencia de ejemplo</th></tr></thead>
+<tbody>
+<tr><td>CUP-01.1 · Primera aplicación</td><td>Aceptada</td><td>Aceptada</td><td>Aprobado</td><td><a href="#e1">Primera solicitud</a></td></tr>
+<tr><td>CUP-01.2 · Total inicial con descuento</td><td>ARS 9.000</td><td>ARS 9.000</td><td>Aprobado</td><td><a href="#e2">Primera lectura</a></td></tr>
+<tr><td>CUP-01.3 · Segundo intento</td><td>Rechazado</td><td>Rechazado</td><td>Aprobado</td><td><a href="#e3">Segunda solicitud</a></td></tr>
+<tr><td>CUP-01.4 · Total tras el segundo intento</td><td>ARS 9.000, igual al total anterior</td><td>ARS 8.000</td><td>Fallido</td><td><a href="#e2">Primera lectura</a> y <a href="#e4">lectura final</a></td></tr>
+</tbody></table></div>
+<details id="e1"><summary>Evidencia 1 · Primera solicitud</summary><p>Pedido de ejemplo P-01. Operación completada. Resultado de negocio aceptado.</p></details>
+<details id="e2"><summary>Evidencia 2 · Primera lectura</summary><p>Pedido P-01, después de la primera operación. Total ARS 9.000.</p></details>
+<details id="e3"><summary>Evidencia 3 · Segunda solicitud</summary><p>Mismo pedido y cupón. Operación completada. Resultado de negocio rechazado.</p></details>
+<details id="e4"><summary>Evidencia 4 · Lectura final</summary><p>Pedido P-01, después del intento rechazado. Total ARS 8.000.</p></details>
+<h4>Cobertura de la revisión</h4>
+<ul><li>Funcional y robustez ante reintento secuencial · Cubierto, con fallo en el estado final.</li><li>Suite técnica · No cubierta, pendiente de evidencia para el commit.</li><li>Autorización y dependencias · No cubiertas, pendientes de evidencia para el commit.</li></ul>
+<p>Desde el informe se puede consultar la configuración fijada y preparar una nueva corrida con ella. Cambiar el commit o el criterio crea una nueva corrida con referencias propias.</p>
+</section>
+
+<h2 id="datos">Campos y reglas</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Registro</th><th scope="col">Campos obligatorios</th></tr></thead>
+<tbody>
+<tr><td>Proyecto</td><td>ID y nombre. Repositorio identificado al asociar una revisión.</td></tr>
+<tr><td>Criterio versionado</td><td>ID, revisión, texto, origen, obligaciones con resultado esperado y revisor que confirma. Ticket/documento requiere referencia, versión o copia identificable y fragmento. Manual requiere el texto registrado en la web. Un cambio en la expectativa genera otra revisión.</td></tr>
+<tr><td>Revisión y entorno</td><td>Proyecto, repositorio, commit exacto y perfil si hay ejecución. Para el fixture local, versión del fixture y versión de los datos.</td></tr>
+<tr><td>Corrida</td><td>ID, proyecto, revisión de software, revisiones de los criterios, controles seleccionados y configuración fijada. Registrar estado, inicio, fin al concluir y motivo si se bloquea.</td></tr>
+<tr><td>Evidencia</td><td>ID, corrida y control, revisión del software, origen, observación o referencia al artefacto y momento de captura. Vincular cada observación con las obligaciones que respalda. Los reportes importados requieren además identificar herramienta y alcance.</td></tr>
+</tbody></table></div>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Control</th><th scope="col">Requisitos para evaluar</th><th scope="col">Evidencia mínima</th></tr></thead>
+<tbody>
+<tr><td>Cupón secuencial · I1</td><td>Criterio confirmado, commit, perfil local, versiones del fixture y de los datos, pedido elegible, cupón, actor y cuatro expectativas.</td><td>Dos resultados de solicitud y dos lecturas del mismo pedido en el orden previsto.</td></tr>
+<tr><td>Suite técnica · Importación en I1, ejecución conjunta en I2</td><td>Suite y alcance, commit y referencia del reporte.</td><td>Reporte con resultados y revisión verificable. Si difiere del commit evaluado, mostrar la discrepancia y mantener la cobertura pendiente.</td></tr>
+<tr><td>Autorización · I2</td><td>Criterio de permiso versionado, rol de prueba, operación, recurso y efecto permitido o prohibido.</td><td>Resultado y estado observado para cada rol probado, asociados al commit.</td></tr>
+<tr><td>Dependencias · I2</td><td>Commit, manifiesto o archivo de bloqueo, herramienta y fuente de avisos identificadas.</td><td>Reporte con alcance y, cuando haya hallazgo, paquete, versión, referencia del aviso y versión corregida si existe.</td></tr>
+</tbody></table></div>
+<p>La cobertura indica si se llegó a observar el control. Una obligación es aprobada o fallida cuando hay evidencia concluyente, e inconclusa si falta una observación decisiva. Un control planificado sin prueba o sin evidencia válida para la revisión figura como no cubierto. «Bloqueada» describe la corrida cuando falla una precondición para ejecutarla.</p>
+<p>Si falla la primera aplicación, se registra el fallo y las obligaciones que dependen de una primera aplicación válida quedan bloqueadas por esa precondición. El criterio completo aprueba cuando se acreditan todas sus obligaciones y falla en cuanto se demuestra que alguna se incumplió. Si falta una obligación y las observadas aprueban, queda inconcluso.</p>
+<p>Para comparar las dos entradas se fijan el mismo software, entorno y obligaciones. Se comparan expectativas, observaciones, veredictos y cobertura. Cada corrida conserva sus propias referencias de procedencia, identificadores y tiempos.</p>
+
+<h2 id="cierre">Validación de cierre</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Condición del roadmap</th><th scope="col">Comprobación del diseño</th></tr></thead>
+<tbody>
+<tr><td>Documentar proyecto, fuente y versión del criterio, revisión, controles, corrida y evidencia.</td><td>Conforme. El alta fija las entradas y el esquema del informe conserva sus referencias.</td></tr>
+<tr><td>Dibujar el alta y la lectura del informe.</td><td>Conforme. Los dos bocetos recorren el mismo caso. El informe permite abrir las cuatro observaciones.</td></tr>
+<tr><td>Indicar los campos exigidos por control.</td><td>Conforme. Se detallan los requisitos y evidencias para funcionalidad, suite técnica, autorización y dependencias.</td></tr>
+</tbody></table></div>
+<p>Comprobación de escritorio con I1-01. El control correcto produce cuatro aprobaciones. El rechazo con total de ARS 8.000 produce tres aprobaciones y un fallo. Sin la lectura final, la cuarta obligación queda inconclusa. Se recorrieron además el criterio sin confirmar, el fixture indisponible, la evidencia de otro commit y el control de seguridad sin evidencia.</p>
+<p><strong>Cierre de I1-02 · Cumplido en diseño.</strong> Sigue I1-03, preparación y validación del entorno local según la <a href="decisions.html#d-05-stack">arquitectura acordada</a>. Las ejecuciones y mediciones pertenecen a las tareas de implementación.</p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="i1-01-plan-de-verificacion.html"><small>Anterior</small>Plan de verificación</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

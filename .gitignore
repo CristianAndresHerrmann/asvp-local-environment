@@ -1,0 +1,21 @@
+# Component repositories (independent Git repos)
+/backend/
+/frontend/
+
+# Environment and secrets
+.env
+.env.*.local
+
+# Generated reports, artifacts, and local backups
+/artifacts/
+/reports/
+/backups/
+
+# E2E dependencies and outputs
+/tests/e2e/node_modules/
+/tests/e2e/test-results/
+/tests/e2e/playwright-report/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db

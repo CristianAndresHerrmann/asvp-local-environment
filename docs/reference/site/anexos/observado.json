@@ -1,0 +1,1811 @@
+{
+  "python": "3.12.16",
+  "entorno": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "arquitectura": "x86_64",
+  "sha256": {
+    "run.py": "d3e751df7ba5291268b5fc880a6d4a288d0e38728a19ffbdd88b47c751f0a30c",
+    "fixture.py": "721b9bec45fe6cf44f57aaeed2431897666c8262a409a8ca8405489275ece8f6",
+    "verifier.py": "37e83fa1354827eb400ae6952d6a3444682f1f495e6e3982f9312c7c5d1a5e61",
+    "cases.json": "3fe4360036428675dd4439d59b8e52d11832b866d29bbe5a452272295f6aa69e"
+  },
+  "segundos_por_ronda": [
+    0.4339,
+    0.3799,
+    0.3751,
+    0.3577,
+    0.3621
+  ],
+  "mediana_segundos": 0.3751,
+  "rondas": [
+    [
+      {
+        "caso": "C01",
+        "variante": "control",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C02",
+        "variante": "control",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C03",
+        "variante": "frontera",
+        "criterio": "tres",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "rechazada",
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C04",
+        "variante": "frontera",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C05",
+        "variante": "efecto",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C06",
+        "variante": "efecto",
+        "criterio": "cuatro",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 9
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 9,
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C07",
+        "variante": "control",
+        "criterio": "ambiguo",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "El ticket carece de umbral autorizado",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C08",
+        "variante": "indisponible",
+        "criterio": "cuatro",
+        "etiqueta": "bloqueado",
+        "veredicto": "bloqueado",
+        "motivo": "preparación interrumpida deliberadamente",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C09",
+        "variante": "lectura_parcial",
+        "criterio": "cuatro",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "Falta observación para una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": null
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": null,
+            "coincide": null
+          }
+        ]
+      },
+      {
+        "caso": "C10",
+        "variante": "control",
+        "criterio": "sin_prueba",
+        "etiqueta": "no cubierto",
+        "veredicto": "no cubierto",
+        "motivo": "Falta caso diseñado para el criterio",
+        "intercambios": [],
+        "checks": []
+      }
+    ],
+    [
+      {
+        "caso": "C01",
+        "variante": "control",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C02",
+        "variante": "control",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C03",
+        "variante": "frontera",
+        "criterio": "tres",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "rechazada",
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C04",
+        "variante": "frontera",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C05",
+        "variante": "efecto",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C06",
+        "variante": "efecto",
+        "criterio": "cuatro",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 9
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 9,
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C07",
+        "variante": "control",
+        "criterio": "ambiguo",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "El ticket carece de umbral autorizado",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C08",
+        "variante": "indisponible",
+        "criterio": "cuatro",
+        "etiqueta": "bloqueado",
+        "veredicto": "bloqueado",
+        "motivo": "preparación interrumpida deliberadamente",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C09",
+        "variante": "lectura_parcial",
+        "criterio": "cuatro",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "Falta observación para una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": null
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": null,
+            "coincide": null
+          }
+        ]
+      },
+      {
+        "caso": "C10",
+        "variante": "control",
+        "criterio": "sin_prueba",
+        "etiqueta": "no cubierto",
+        "veredicto": "no cubierto",
+        "motivo": "Falta caso diseñado para el criterio",
+        "intercambios": [],
+        "checks": []
+      }
+    ],
+    [
+      {
+        "caso": "C01",
+        "variante": "control",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C02",
+        "variante": "control",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C03",
+        "variante": "frontera",
+        "criterio": "tres",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "rechazada",
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C04",
+        "variante": "frontera",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C05",
+        "variante": "efecto",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C06",
+        "variante": "efecto",
+        "criterio": "cuatro",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 9
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 9,
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C07",
+        "variante": "control",
+        "criterio": "ambiguo",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "El ticket carece de umbral autorizado",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C08",
+        "variante": "indisponible",
+        "criterio": "cuatro",
+        "etiqueta": "bloqueado",
+        "veredicto": "bloqueado",
+        "motivo": "preparación interrumpida deliberadamente",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C09",
+        "variante": "lectura_parcial",
+        "criterio": "cuatro",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "Falta observación para una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": null
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": null,
+            "coincide": null
+          }
+        ]
+      },
+      {
+        "caso": "C10",
+        "variante": "control",
+        "criterio": "sin_prueba",
+        "etiqueta": "no cubierto",
+        "veredicto": "no cubierto",
+        "motivo": "Falta caso diseñado para el criterio",
+        "intercambios": [],
+        "checks": []
+      }
+    ],
+    [
+      {
+        "caso": "C01",
+        "variante": "control",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C02",
+        "variante": "control",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C03",
+        "variante": "frontera",
+        "criterio": "tres",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "rechazada",
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C04",
+        "variante": "frontera",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C05",
+        "variante": "efecto",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C06",
+        "variante": "efecto",
+        "criterio": "cuatro",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 9
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 9,
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C07",
+        "variante": "control",
+        "criterio": "ambiguo",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "El ticket carece de umbral autorizado",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C08",
+        "variante": "indisponible",
+        "criterio": "cuatro",
+        "etiqueta": "bloqueado",
+        "veredicto": "bloqueado",
+        "motivo": "preparación interrumpida deliberadamente",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C09",
+        "variante": "lectura_parcial",
+        "criterio": "cuatro",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "Falta observación para una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": null
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": null,
+            "coincide": null
+          }
+        ]
+      },
+      {
+        "caso": "C10",
+        "variante": "control",
+        "criterio": "sin_prueba",
+        "etiqueta": "no cubierto",
+        "veredicto": "no cubierto",
+        "motivo": "Falta caso diseñado para el criterio",
+        "intercambios": [],
+        "checks": []
+      }
+    ],
+    [
+      {
+        "caso": "C01",
+        "variante": "control",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C02",
+        "variante": "control",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C03",
+        "variante": "frontera",
+        "criterio": "tres",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "rechazada",
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C04",
+        "variante": "frontera",
+        "criterio": "cuatro",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 10,
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C05",
+        "variante": "efecto",
+        "criterio": "tres",
+        "etiqueta": "aprobado",
+        "veredicto": "aprobado",
+        "motivo": "Se verificaron las obligaciones del escenario",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 3
+            },
+            "http": 201,
+            "salida": {
+              "resultado": "aceptada"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "aceptada",
+            "observado": "aceptada",
+            "coincide": true
+          }
+        ]
+      },
+      {
+        "caso": "C06",
+        "variante": "efecto",
+        "criterio": "cuatro",
+        "etiqueta": "fallido",
+        "veredicto": "fallido",
+        "motivo": "Contradicción con una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 9
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": 9,
+            "coincide": false
+          }
+        ]
+      },
+      {
+        "caso": "C07",
+        "variante": "control",
+        "criterio": "ambiguo",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "El ticket carece de umbral autorizado",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C08",
+        "variante": "indisponible",
+        "criterio": "cuatro",
+        "etiqueta": "bloqueado",
+        "veredicto": "bloqueado",
+        "motivo": "preparación interrumpida deliberadamente",
+        "intercambios": [],
+        "checks": []
+      },
+      {
+        "caso": "C09",
+        "variante": "lectura_parcial",
+        "criterio": "cuatro",
+        "etiqueta": "inconcluso",
+        "veredicto": "inconcluso",
+        "motivo": "Falta observación para una obligación",
+        "intercambios": [
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": 10
+            }
+          },
+          {
+            "metodo": "POST",
+            "ruta": "/reservas",
+            "entrada": {
+              "plazas": 4
+            },
+            "http": 409,
+            "salida": {
+              "resultado": "rechazada"
+            }
+          },
+          {
+            "metodo": "GET",
+            "ruta": "/disponibilidad",
+            "entrada": null,
+            "http": 200,
+            "salida": {
+              "plazas": null
+            }
+          }
+        ],
+        "checks": [
+          {
+            "obligacion": "resultado de negocio",
+            "esperado": "rechazada",
+            "observado": "rechazada",
+            "coincide": true
+          },
+          {
+            "obligacion": "conservación",
+            "esperado": 10,
+            "observado": null,
+            "coincide": null
+          }
+        ]
+      },
+      {
+        "caso": "C10",
+        "variante": "control",
+        "criterio": "sin_prueba",
+        "etiqueta": "no cubierto",
+        "veredicto": "no cubierto",
+        "motivo": "Falta caso diseñado para el criterio",
+        "intercambios": [],
+        "checks": []
+      }
+    ]
+  ]
+}

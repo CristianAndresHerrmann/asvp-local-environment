@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>I1-01 · Plan de verificación · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc" href="roadmap.html">Roadmap</a><a class="navdoc on" aria-current="page" href="i1-01-plan-de-verificacion.html">I1-01 · Plan de verificación</a><a class="navdoc" href="i1-02-flujo-de-verificacion.html">I1-02 · Flujo de verificación</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Consolidación</div><div class="eyebrow">A7 · Consolidación</div><article><h1 id="i1-01--diseñar-la-primera-verificación-web">I1-01 · Diseñar la primera verificación web</h1>
+<p><strong>Iteración 1 · Ficha de planificación · 8 de diciembre de 2026</strong></p>
+<p>Como revisor, quiero verificar el mismo cambio a partir de un criterio cargado manualmente o tomado de un ticket o documento. Quiero poder comparar los resultados y rastrear cada expectativa, observación y veredicto hasta su fuente.</p>
+<p>Esta tarea entrega el diseño del caso y el informe de referencia que guiarán la implementación. El escenario propuesto es un cupón de un solo uso en un comercio ficticio. Usa un dominio distinto de reservas y permite observar si repetir una operación produce un efecto adicional. <a href="roadmap.html">Roadmap de I1</a></p>
+<h2 id="1-regla-de-negocio-y-precondiciones">1. Regla de negocio y precondiciones</h2>
+<p><strong>Criterio CUP-01, revisión 1.</strong> En un pedido abierto y elegible de ARS 10.000, aplicar por primera vez el cupón válido de ARS 1.000 debe aceptarse y dejar el total en ARS 9.000. Un segundo intento de aplicar el mismo cupón al mismo pedido debe rechazarse y conservar ese total.</p>
+<p>El fixture empieza con un pedido sin descuentos, un cupón válido asociado a ese escenario y un usuario de prueba con permiso para modificar el pedido. Cada caso comienza desde ese estado. Las operaciones son secuenciales. El fixture expone un resultado de negocio para cada solicitud y una lectura del total del pedido una vez completada la operación. La expectativa se fija antes de mirar la implementación. El diseño requiere observar aceptación o rechazo y el total, con libertad para decidir más adelante cómo representa esos resultados la API.</p>
+<p><strong>Alcance de la regla.</strong> Un uso por pedido, con descuento fijo y sin otros ajustes. La concurrencia, los vencimientos y la reutilización en otros pedidos se pueden evaluar con criterios propios si pasan a formar parte del caso.</p>
+<h2 id="2-dos-entradas-para-la-misma-verificación">2. Dos entradas para la misma verificación</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Entrada mediante ticket o documento</th>
+<th>Entrada manual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Procedencia</td>
+<td>Referencia al documento o ticket de ejemplo, revisión 1 y fragmento donde figura CUP-01. El usuario copia o selecciona el criterio y confirma las obligaciones.</td>
+<td>Criterio escrito en la web y confirmado por el revisor. La plataforma conserva el texto, quién lo confirmó y la revisión asignada.</td>
+</tr>
+<tr class="even">
+<td>Expectativa</td>
+<td>Primera aplicación aceptada con total de ARS 9.000. Segundo intento rechazado, conservando ARS 9.000.</td>
+<td>Las mismas obligaciones, con los mismos datos y unidades.</td>
+</tr>
+<tr class="odd">
+<td>Software y entorno</td>
+<td>Commit exacto del fixture propio, versión de los datos de prueba y configuración local.</td>
+<td>El mismo commit, los mismos datos y la misma configuración.</td>
+</tr>
+<tr class="even">
+<td>Resultado que se compara</td>
+<td>Obligaciones, observaciones, veredictos y brechas de cobertura.</td>
+<td>Debe coincidir en esos campos cuando las observaciones sean equivalentes. El identificador de corrida, los tiempos y la procedencia se conservan por corrida.</td>
+</tr>
+</tbody>
+</table></div>
+<p>El commit real se registrará al preparar el fixture. En esta ficha, «revisión de control» y «revisión con defecto» son referencias de diseño. Una PR puede ayudar a identificar el cambio cuando el equipo trabaja con PR. La evidencia de la ejecución queda asociada al commit que se probó.</p>
+<h2 id="3-secuencia-y-matriz-de-escenarios">3. Secuencia y matriz de escenarios</h2>
+<p>En cada corrida del caso principal, verificar las precondiciones, aplicar el cupón, observar el resultado y leer el total. Repetir la solicitud sobre el mismo pedido y volver a leer el total. Si la primera aplicación contradice el criterio, conservar el fallo y registrar que la segunda comprobación carece de la precondición prevista.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Caso</th>
+<th>Observación ilustrativa</th>
+<th>Resultado esperado del verificador</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Control correcto</td>
+<td>Primera aplicación aceptada, total ARS 9.000. Segundo intento rechazado, total ARS 9.000.</td>
+<td>Cuatro obligaciones aprobadas.</td>
+</tr>
+<tr class="even">
+<td>Rechazo con efecto indebido</td>
+<td>Primera aplicación aceptada, total ARS 9.000. Segundo intento rechazado, total ARS 8.000.</td>
+<td>El rechazo pasa. La conservación del total falla.</td>
+</tr>
+<tr class="odd">
+<td>Falta el criterio autorizado</td>
+<td>Hay una revisión identificada y falta acordar qué debe hacer un segundo intento.</td>
+<td>Cumplimiento inconcluso para esa regla. Registrar la aclaración requerida.</td>
+</tr>
+<tr class="even">
+<td>Falta la lectura final</td>
+<td>La segunda solicitud devuelve rechazo y el total final carece de una lectura concluyente.</td>
+<td>Rechazo aprobado y conservación inconclusa.</td>
+</tr>
+<tr class="odd">
+<td>Fixture indisponible</td>
+<td>La preparación falla antes de enviar la primera solicitud.</td>
+<td>Corrida bloqueada y causa identificada.</td>
+</tr>
+<tr class="even">
+<td>Evidencia de otro commit</td>
+<td>Se aporta el resultado de una suite para una revisión distinta de la evaluada.</td>
+<td>Identificar la discrepancia. La suite queda pendiente de evidencia válida para el commit actual.</td>
+</tr>
+<tr class="odd">
+<td>Control de seguridad pendiente</td>
+<td>El informe tiene registrado un control de autorización o dependencias que todavía carece de una prueba.</td>
+<td>Cobertura pendiente para ese control. Los resultados funcionales conservan su propio veredicto.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-informe-de-referencia">4. Informe de referencia</h2>
+<p>Ejemplo ilustrativo de la revisión con efecto indebido. Encabezado mínimo con proyecto, identificador de corrida, commit probado, fixture, criterio y procedencia. Cada fila enlaza la observación de esa corrida con la obligación correspondiente.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Obligación</th>
+<th>Esperado</th>
+<th>Observación de ejemplo</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CUP-01.1 · Primera aplicación</td>
+<td>Aceptada</td>
+<td>Aceptada</td>
+<td>Aprobado</td>
+</tr>
+<tr class="even">
+<td>CUP-01.2 · Total inicial con descuento</td>
+<td>ARS 9.000</td>
+<td>ARS 9.000</td>
+<td>Aprobado</td>
+</tr>
+<tr class="odd">
+<td>CUP-01.3 · Segundo intento</td>
+<td>Rechazado</td>
+<td>Rechazado</td>
+<td>Aprobado</td>
+</tr>
+<tr class="even">
+<td>CUP-01.4 · Total tras el segundo intento</td>
+<td>ARS 9.000, igual al total previo</td>
+<td>ARS 8.000</td>
+<td>Fallido</td>
+</tr>
+</tbody>
+</table></div>
+<p>El informe también debe mostrar el alcance técnico y de seguridad. Para este ejemplo, el control funcional incluye un escenario de robustez ante reintentos. La suite técnica independiente, el control de autorización y el análisis de dependencias figuran como pendientes cuando carecen de evidencia para esa revisión. El roadmap asigna su ejecución conjunta a I2.</p>
+<p>Para repetir el escenario se necesita el commit, la versión del fixture, los datos iniciales, la secuencia de operaciones y la revisión del criterio. La evidencia mínima incluye resultados de ambas solicitudes y lecturas de total, asociados al mismo pedido y corrida.</p>
+<h2 id="5-criterios-de-aceptación-de-la-tarea-de-diseño">5. Criterios de aceptación de la tarea de diseño</h2>
+<ul>
+<li>La regla es verificable sin interpretación adicional sobre importe, elegibilidad, cantidad de usos o efecto del reintento.</li>
+<li>Las dos formas de entrada fijan las mismas obligaciones y permiten rastrear su procedencia. Se declara qué campos se comparan entre informes.</li>
+<li>La matriz incluye el control correcto, la contradicción observable, la ambigüedad, la falta de evidencia, el bloqueo y la discrepancia de revisión.</li>
+<li>El informe de referencia permite identificar cuál obligación falló y muestra las brechas de cobertura técnica y de seguridad.</li>
+<li>El diseño es viable con un fixture propio, datos ficticios y ejecución local sin servicios de pago ni IA. El stack, las pantallas y la integración automática con gestores se resuelven en tareas posteriores.</li>
+</ul>
+<p><strong>Secuencia de trabajo.</strong> Esta ficha es el insumo para diseñar el formulario de verificación y la pantalla de informe. Después se define cómo registrar y repetir la corrida. Las clasificaciones de esta ficha son resultados esperados. Las mediciones se registrarán al ejecutar el fixture.</p>
+<p>Siguiente tarea. <a href="i1-02-flujo-de-verificacion.html">Diseño del flujo de verificación web</a>.</p></article><nav class="pager"><a href="roadmap.html">Volver al roadmap</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

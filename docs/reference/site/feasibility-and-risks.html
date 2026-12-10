@@ -1,0 +1,125 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Viabilidad y riesgos · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc on" href="feasibility-and-risks.html" aria-current="page">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Producto y viabilidad</div><div class="eyebrow">A6 · Producto y viabilidad</div><article><h1 id="a6--viabilidad-y-riesgos">A6 · Viabilidad y riesgos</h1>
+<p><strong>07/12/2026 · Juicio de discovery para revisión.</strong> La ejecución de E1/E2 confirma que una sola persona puede montar un benchmark de API local, inyectar dos defectos conocidos y conservar evidencia de los resultados. La viabilidad del piloto está observada. La viabilidad de una CLI reutilizable para varios dominios es condicional a generalizar los oráculos y la configuración del fixture.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Dimensión</th>
+<th>Base disponible</th>
+<th>Conclusión y próxima verificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Técnica</td>
+<td>HTTP local, dos obligaciones y lectura de estado. Cinco rondas idénticas.</td>
+<td>Suficiente para explorar un primer incremento API. Probar un segundo dominio y una regla distinta antes de elegir el modelo de especificación.</td>
+</tr>
+<tr class="even">
+<td>Operativa individual</td>
+<td>Scripts pequeños, sin cuentas, runtime estándar, datos ficticios reinicializados.</td>
+<td>Baja dependencia externa para el piloto. El costo dominante esperado en el MVP es escribir criterios y mantener fixtures. Medir minutos por nuevo escenario y por diagnóstico.</td>
+</tr>
+<tr class="odd">
+<td>Económica</td>
+<td>Cero llamadas de inferencia del verificador, cero servicios pagos invocados por el piloto, JSON de 45.152 bytes por cinco rondas.</td>
+<td>Estimación ilustrativa: mil paquetes del mismo tamaño ocuparían unos 45 MB decimales antes de comprimir. No extrapolar a videos o trazas. Energía, hardware y horas de trabajo tienen costo no medido.</td>
+</tr>
+<tr class="even">
+<td>Datos y validación</td>
+<td>Un autor preparó los casos, las etiquetas y la implementación experimental.</td>
+<td>Permite evaluar casos controlados sin clientes. Reservar un corpus antes de modificar el evaluador para reducir sesgo.</td>
+</tr>
+<tr class="odd">
+<td>Comercial</td>
+<td>Se identificaron ofertas pagas, funciones comparables y opciones locales.</td>
+<td>Hay sustitutos. Demanda, ahorro neto y disposición a pagar permanecen como hipótesis. La validación técnica puede continuar sin ventas.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="registro-inicial">Registro inicial</h2>
+<p>P e I estiman probabilidad e impacto en baja/media/alta. La prioridad refleja consecuencias para la validez del veredicto y la autonomía, sin atribuir frecuencias medidas. El responsable de seguimiento es el desarrollador del proyecto.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Riesgo y causa</th>
+<th>P / I / prioridad</th>
+<th>Mitigación y señal de control</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>Oráculo circular: se deriva la expectativa del código o se la suaviza tras un fallo.</td>
+<td>Alta / alta / crítica</td>
+<td>Congelar referencia por obligación, conservar intentos, revisar cambios de expectativa. Inyectar defecto que un test débil pasaría por alto.</td>
+<td>Mitigación parcial en E1.</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>Atribución errónea del efecto lateral por concurrencia o lectura desactualizada.</td>
+<td>Media / alta / alta</td>
+<td>Fixture exclusivo, observación del mismo recurso, condición explícita de finalización. Agregar actualización diferida y control con segundo escritor.</td>
+<td>Controlado solo en fixture sincrónico.</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>Confundir caída del fixture y defecto funcional.</td>
+<td>Media / alta / alta</td>
+<td>Separar preparación y operación, registrar la última observación válida. Inyectar caída antes y después del envío.</td>
+<td>Bloqueo previo ensayado en E2.</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>Excelente resultado en corpus conocido y mala transferencia.</td>
+<td>Alta / alta / crítica</td>
+<td>Congelar tickets y variantes de otro dominio, separar etiquetas de entradas y contar omisiones/abstenciones.</td>
+<td>Abierto; prioridad del siguiente incremento.</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>Código ajeno, red o secretos fuera del alcance de confianza previsto.</td>
+<td>Media si se amplía / alta / crítica</td>
+<td>Mantener modo local confiable, acciones acotadas y datos ficticios. Antes de ampliar, modelo de amenazas, evaluación de aislamiento y E3.</td>
+<td>Alcance restringido; aislamiento no validado.</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td>Agente inventa una obligación o interpreta texto observado como instrucción.</td>
+<td>Media / alta / alta</td>
+<td>Salida con esquema, procedencia obligatoria, abstención, herramientas restringidas y aprobación de cambios de oráculo.</td>
+<td>Diferido junto con E4.</td>
+</tr>
+<tr class="odd">
+<td>R7</td>
+<td>Sobrecarga para una persona por dashboard, workers o múltiples repositorios.</td>
+<td>Alta / media / alta</td>
+<td>Mantener un único flujo web local, formato exportable y raíz de coordinación. Extraer un componente solo por necesidad operativa demostrable.</td>
+<td>Propuesta de alcance.</td>
+</tr>
+<tr class="even">
+<td>R8</td>
+<td>Costo variable de inferencia y almacenamiento o dependencia del proveedor.</td>
+<td>Media / media / media</td>
+<td>Presupuesto antes de cada ensayo, límites por corrida, retención y exportación. Medir consumo efectivo en la misma carga.</td>
+<td>Gasto de inferencia del piloto nulo; futuro abierto.</td>
+</tr>
+<tr class="odd">
+<td>R9</td>
+<td>Un reporte expone datos de la aplicación.</td>
+<td>Media / alta / alta</td>
+<td>Datos ficticios y lista permitida de campos de evidencia. Probar redacción con valores centinela antes de integrar apps reales.</td>
+<td>Abierto para el producto.</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td>Duplicar una capacidad existente sin ahorrar trabajo al revisor.</td>
+<td>Media / media / media</td>
+<td>Comparar con un test manual y reporter existente usando tiempo de autoría y de reproducción.</td>
+<td>Demanda y diferenciación sin validar.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisión informada:</strong> el primer incremento web con verificación local de API presenta el menor número de dependencias para el primer incremento. Si no puede incorporar nuevas reglas sin cambios sustanciales de código, reducir alcance a una capa de reporte y trazabilidad sobre runners existentes. <a href="mvp-definition.html">MVP</a> · <a href="experiments.html">Resultados</a></p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="mvp-definition.html"><small>Anterior</small>Alternativas de MVP</a><a href="decisions.html"><small>Siguiente</small>Registro de decisiones</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

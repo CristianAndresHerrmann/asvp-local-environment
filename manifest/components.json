@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "status": "pinned",
+  "allow_floating_refs": false,
+  "notes": "URLs remotas y SHAs completos reales fijados tras el primer push de backend y frontend (2026-12-10). Ningun ref flotante (main, master, HEAD, tags) es aceptado.",
+  "components": {
+    "backend": {
+      "path": "backend",
+      "repository_url": "https://github.com/CristianAndresHerrmann/asvp-backend.git",
+      "commit": "e1d53fc937d65c9339b35da097465bf4012ae9e8"
+    },
+    "frontend": {
+      "path": "frontend",
+      "repository_url": "https://github.com/CristianAndresHerrmann/asvp-frontend.git",
+      "commit": "a53e12aacf3e8e3d8e47bfc5e77875f3ae973e4e"
+    }
+  }
+}

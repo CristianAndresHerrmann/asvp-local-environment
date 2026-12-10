@@ -1,0 +1,126 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Requerimientos · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc on" href="requirements.html" aria-current="page">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Producto y viabilidad</div><div class="eyebrow">A6 · Producto y viabilidad</div><article><h1 id="a6--requerimientos-preliminares">A6 · Requerimientos preliminares</h1>
+<p><strong>Borrador actualizado el 08/12/2026.</strong> U = aclaración del responsable del proyecto del 08/12. Orígenes: P = consigna o plan aprobado, D = análisis del dominio, E = evidencia del piloto, I = propuesta de diseño. La aprobación del plan de trabajo no equivale a aprobación individual de estos requisitos.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID y prioridad propuesta</th>
+<th>Capacidad o restricción</th>
+<th>Origen y motivo</th>
+<th>Comprobación para el incremento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RF-01 · esencial</td>
+<td>Registrar criterio, versión, obligaciones y fuente autorizada.</td>
+<td>P/Q2, D/S4. Evitar oráculos circulares.</td>
+<td>Cada assertion del informe apunta a la frase o regla que autoriza la expectativa.</td>
+</tr>
+<tr class="even">
+<td>RF-02 · esencial</td>
+<td>Aceptar escenario con precondiciones, acción y observaciones sobre el mismo recurso.</td>
+<td>D/S2–S3, E/C06. Una respuesta puede ocultar un efecto lateral.</td>
+<td>Leer disponibilidad antes/después e identificar la contradicción aunque la operación devuelva rechazo.</td>
+</tr>
+<tr class="odd">
+<td>RF-03 · esencial</td>
+<td>Asignar veredicto y motivo por obligación y conservar información parcial.</td>
+<td>P, D/S5–S6, E/C08–C10.</td>
+<td>Un rechazo observado con lectura incompleta produce resultado parcial e inconcluso sobre conservación.</td>
+</tr>
+<tr class="even">
+<td>RF-04 · esencial</td>
+<td>Exportar informe y manifiesto reproducible que vinculen criterio, test, fixture, versión de la aplicación y corrida.</td>
+<td>P/Q1 y Q4. Un revisor necesita repetir.</td>
+<td>Un checkout limpio reconstruye un fallo y permite identificar la revisión exacta.</td>
+</tr>
+<tr class="odd">
+<td>RF-05 · esencial</td>
+<td>Distinguir causas previas al envío, ambigüedades y huecos de cobertura.</td>
+<td>D/S4–S6, E/C07–C10.</td>
+<td>Mostrar cada estado explícitamente con el siguiente dato necesario para avanzar.</td>
+</tr>
+<tr class="even">
+<td>RF-06 · siguiente</td>
+<td>Comparar intentos conservando el original y cualquier cambio del oráculo.</td>
+<td>P, R1. La reparación puede ocultar defectos.</td>
+<td>Al cambiar una expectativa aparecen ambas revisiones y el primer fallo sigue consultable.</td>
+</tr>
+<tr class="odd">
+<td>RF-07 · diferido, fuera del MVP</td>
+<td>Posible asistencia auxiliar para estructurar tickets.</td>
+<td>Revisión del responsable. Solo se reconsiderará si resulta sencilla y de costo incremental cero.</td>
+<td>Ningún veredicto depende de IA.</td>
+</tr>
+<tr class="even">
+<td>RF-08 · producto</td>
+<td>Inventariar todos los criterios de la entrega y vincular las pruebas técnicas, incluidas las de regresión, con la revisión de código evaluada.</td>
+<td>U, P/Q1. La completitud exige un denominador identificable.</td>
+<td>Ante tres obligaciones y dos pruebas concluyentes, mostrar cuál quedó sin verificar y los resultados de las dos ejecutadas.</td>
+</tr>
+<tr class="odd">
+<td>RF-09 · producto</td>
+<td>Registrar escenarios de robustez con una propiedad observable y su condición de fallo o recuperación.</td>
+<td>U. Integridad ante errores y reintentos.</td>
+<td>Ante dos intentos de cancelar, comparar el saldo final y conservar ambos intentos.</td>
+</tr>
+<tr class="even">
+<td>RF-10 · producto</td>
+<td>Evaluar controles defensivos de la aplicación e incorporar hallazgos de análisis de código, dependencias o configuración.</td>
+<td>U. La seguridad del sistema evaluado constituye una capacidad distinta del aislamiento del ejecutor previsto en RNF-03.</td>
+<td>Vincular evidencia del control de permisos y, por separado, un aviso sobre una dependencia con versión y fuente. Distinguir coincidencia detectada, aplicabilidad revisada y corrección verificada.</td>
+</tr>
+<tr class="odd">
+<td>RF-11 · producto</td>
+<td>Definir un perfil de calidad por proyecto o entrega con atributos aplicables, criterios medibles o rúbricas, método y responsable.</td>
+<td>U, I. Las cualidades relevantes dependen del uso previsto.</td>
+<td>Si rendimiento es relevante y falta la carga objetivo, mostrar la brecha. Registrar una rúbrica humana cuando el atributo lo requiera.</td>
+</tr>
+<tr class="even">
+<td>RF-12 · producto</td>
+<td>Consolidar evidencia por dimensión y versión, incluidos controles sin ejecutar y resultados inconclusos.</td>
+<td>U, I. Una aprobación funcional puede coexistir con riesgo técnico abierto.</td>
+<td>Mostrar suite aprobada, control de autorización fallido, hallazgo pendiente y atributo sin evaluar en un mismo informe.</td>
+</tr>
+<tr class="odd">
+<td>RNF-01 · esencial</td>
+<td>Ejecución local en fixtures propios y datos ficticios; sin dependencia de cuentas externas para el flujo base.</td>
+<td>P y E1–E2. Autonomía individual.</td>
+<td>Repetir sin credenciales con red limitada a loopback.</td>
+</tr>
+<tr class="even">
+<td>RNF-02 · esencial</td>
+<td>Reproducibilidad y diagnóstico con estado inicial identificable y sin ocultar retries.</td>
+<td>P, E2, R2–R3.</td>
+<td>Cinco corridas limpias semánticamente equivalentes para casos determinísticos; conservar divergencias.</td>
+</tr>
+<tr class="odd">
+<td>RNF-03 · esencial</td>
+<td>Limitar confianza a acciones autorizadas, sanear artefactos y separar secretos del ejecutor.</td>
+<td>P/Q6, R5 y R9.</td>
+<td>Probar redacción con datos ficticios. E3 antes de ampliar a código ajeno.</td>
+</tr>
+<tr class="even">
+<td>RNF-04 · esencial</td>
+<td>Exportación legible y procesable con esquema versionado e instrucciones para repetir.</td>
+<td>P, D, I. Interoperabilidad y usabilidad.</td>
+<td>Un script lee el resultado y un revisor puede reconstruir el caso con los campos publicados.</td>
+</tr>
+<tr class="odd">
+<td>RNF-05 · siguiente</td>
+<td>Medir duración, tamaño y costo incremental por corrida, con unidad y entorno.</td>
+<td>P/Q5/Q7, E2.</td>
+<td>Registrar duración y bytes; si hay inferencia, proveedor, tokens, tarifa aplicable y costo. Fijar SLO con datos representativos.</td>
+</tr>
+<tr class="even">
+<td>RNF-06 · siguiente</td>
+<td>Mantener un núcleo evaluador independiente del transporte y del proveedor de IA.</td>
+<td>I/A4, R4/R7.</td>
+<td>Agregar una regla de otro dominio sin editar la clasificación central.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Requerimientos sujetos a cambio.</strong> Lo esencial acordado es revisar desde la web cumplimiento, calidad técnica y seguridad con evidencia. La lista se refina con uso y ensayos. Cuando cambie una regla de negocio, guardar su revisión, origen y criterio sustituido; marcar qué resultados pueden quedar desactualizados y abrir una nueva corrida. El informe histórico conserva la regla aplicada entonces.</p>
+<p><strong>Entrada del MVP.</strong> El usuario puede registrar una verificación desde ticket, PR, documento o carga manual y asociarla a la versión exacta de la implementación. Los conectores automáticos son opcionales. El flujo base debe funcionar con recursos locales, sin servicio de IA ni suscripciones obligatorias.</p>
+<p>Los campos de trazabilidad son requisitos propuestos del producto. El spike solo implementa un subconjunto para estudiar el oráculo. <a href="problem-definition.html">Dominio</a> · <a href="feasibility-and-risks.html">Riesgos</a></p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="product-vision.html"><small>Anterior</small>Visión de producto</a><a href="mvp-definition.html"><small>Siguiente</small>Alternativas de MVP</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

@@ -1,0 +1,27 @@
+# Excepcion temporal autorizada por el responsable el 2026-12-10
+# Alcance: unicamente asvp-node:local (imagen dev/build), paquete interno del CLI global npm:
+#          usr/local/lib/node_modules/npm/node_modules/tar@7.5.22 (fix en tar@8.0.0/8.0.2).
+# Motivo: ni npm@11.21.3 ni npm@12.2.3 han publicado aun version con tar@^8.0.2.
+# Revision obligatoria: retirar esta excepcion en cuanto npm actualice tar >= 8.0.2.
+CVE-2026-140118 exp:2027-01-10
+CVE-2026-140119 exp:2027-01-10
+CVE-2026-140229 exp:2027-01-10
+CVE-2026-140230 exp:2027-01-10
+CVE-2026-140231 exp:2027-01-10
+CVE-2026-140234 exp:2027-01-10
+CVE-2026-140235 exp:2027-01-10
+CVE-2026-140236 exp:2027-01-10
+CVE-2026-140238 exp:2027-01-10
+CVE-2026-140239 exp:2027-01-10
+CVE-2026-140240 exp:2027-01-10
+CVE-2026-140241 exp:2027-01-10
+CVE-2026-140242 exp:2027-01-10
+CVE-2026-140244 exp:2027-01-10
+CVE-2026-140245 exp:2027-01-10
+CVE-2026-140246 exp:2027-01-10
+CVE-2026-140247 exp:2027-01-10
+CVE-2026-140248 exp:2027-01-10
+CVE-2026-140249 exp:2027-01-10
+CVE-2026-140250 exp:2027-01-10
+CVE-2026-140251 exp:2027-01-10
+CVE-2026-140252 exp:2027-01-10

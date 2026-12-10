@@ -1,0 +1,700 @@
+# Discovery Phase — Iteración 0
+
+## 1. Contexto
+
+Quiero iniciar formalmente este proyecto mediante una fase de descubrimiento, investigación, experimentación y definición inicial.
+
+El proyecto parte desde cero. Actualmente no existen requerimientos consolidados, decisiones arquitectónicas definitivas, tecnologías seleccionadas ni un alcance funcional aprobado.
+
+Actuá como investigador tecnológico, arquitecto de software, ingeniero senior, analista de requerimientos, analista de producto y especialista en el dominio del proyecto.
+
+Utilizá las instrucciones permanentes del proyecto como contexto y referencia durante toda esta fase.
+
+## 2. Objetivos
+
+La Discovery Phase tiene como objetivos:
+
+- Comprender profundamente el problema y su dominio.
+- Investigar el estado del arte y las soluciones existentes.
+- Identificar oportunidades técnicas, funcionales y comerciales.
+- Comprender los fundamentos de ingeniería involucrados.
+- Explorar diferentes enfoques de solución.
+- Identificar incertidumbres, restricciones y riesgos.
+- Evaluar la viabilidad técnica, económica y operativa.
+- Identificar conocimientos y competencias que será necesario adquirir.
+- Establecer una visión preliminar del producto.
+- Delimitar posibles alternativas de MVP.
+- Diseñar experimentos para resolver incertidumbres.
+- Preparar las bases para las siguientes iteraciones.
+
+El objetivo no es comenzar inmediatamente a implementar el producto, sino comprender el problema y tomar decisiones fundamentadas, evitando comprometer prematuramente su diseño.
+
+## 3. Contexto y restricciones
+
+Considerá las siguientes condiciones:
+
+- Es un side project desarrollado inicialmente por una sola persona.
+- Es completamente independiente de otros proyectos.
+- El aprendizaje, la experimentación y la calidad técnica son objetivos prioritarios.
+- Debe poder desarrollarse, probarse y validarse autónomamente.
+- No debe depender de clientes, empresas, colaboradores externos ni acceso a datos privados.
+- Se priorizan herramientas gratuitas, open source y ejecución local.
+- Los costos de infraestructura y servicios externos deben mantenerse bajos.
+- La comercialización es una posibilidad futura, no una condición de éxito.
+- No existen restricciones tecnológicas preestablecidas.
+- El desarrollo será incremental y adaptativo, sin cronogramas rígidos.
+- Se busca profundidad técnica, evitando complejidad accidental y sobreingeniería.
+- Las tecnologías y funcionalidades mencionadas en las instrucciones del proyecto son líneas de exploración, no decisiones definitivas.
+
+## 4. Actividades de descubrimiento e investigación
+
+### 4.1. Comprensión del problema y dominio
+
+Investigá:
+
+- Qué problema busca resolver el proyecto.
+- En qué contextos aparece y por qué existe.
+- Quiénes experimentan actualmente este problema.
+- Cómo se resuelve en la práctica.
+- Qué limitaciones presentan los enfoques actuales.
+- Qué necesidades permanecen insatisfechas.
+- Qué problemas secundarios podrían abordarse.
+- Qué conceptos y terminología es necesario dominar.
+- Cuáles son los límites naturales del dominio.
+
+Cuestioná y reformulá la definición inicial del problema cuando exista evidencia que lo justifique.
+
+### 4.2. Estado del arte
+
+Realizá una investigación actualizada sobre:
+
+- Soluciones comerciales y open source.
+- Proyectos académicos y experimentales.
+- Papers, libros y publicaciones técnicas.
+- Arquitecturas y patrones utilizados.
+- Algoritmos, protocolos y estándares relevantes.
+- Tecnologías emergentes.
+- Tendencias actuales y posibles direcciones futuras.
+- Problemas abiertos y desafíos de ingeniería.
+
+Identificá qué problemas están resueltos, cuáles siguen abiertos y cuáles presentan trade-offs importantes.
+
+Diferenciá tecnologías consolidadas, emergentes y experimentales.
+
+### 4.3. Análisis competitivo
+
+Identificá y compará los productos y proyectos existentes más relevantes.
+
+Para cada solución, analizá cuando exista información disponible:
+
+- Propósito y público objetivo.
+- Propuesta de valor.
+- Funcionalidades principales.
+- Arquitectura y fundamentos técnicos.
+- Tecnologías utilizadas.
+- Modelo de negocio y licenciamiento.
+- Precios y costos operativos.
+- Fortalezas y limitaciones.
+- Experiencia de desarrollo y utilización.
+- Documentación y facilidad de integración.
+- Nivel de madurez.
+- Problemas reportados por usuarios.
+- Posibles oportunidades de diferenciación.
+
+No te limites a comparar funcionalidades comerciales. Investigá cómo están construidas las soluciones, qué problemas de ingeniería resuelven y qué decisiones arquitectónicas adoptaron.
+
+Cuando resulte útil, proponé instalar, ejecutar y experimentar con soluciones existentes.
+
+No asumas que una funcionalidad es innovadora sin investigar antecedentes.
+
+### 4.4. Fundamentos técnicos y aprendizaje
+
+Identificá los conocimientos teóricos, prácticos y tecnológicos necesarios para comprender y desarrollar el proyecto.
+
+Para cada concepto, indicá:
+
+- En qué consiste.
+- Por qué es relevante.
+- Qué problema permite resolver.
+- Qué nivel de conocimiento requiere.
+- Qué recursos recomendarías para estudiarlo.
+- Cómo podría practicarse mediante un experimento.
+
+Clasificá los conocimientos en:
+
+- Fundamentales antes de comenzar.
+- Necesarios durante el desarrollo.
+- Avanzados para futuras iteraciones.
+
+Elaborá un learning path adaptado a mi formación como ingeniero en sistemas y desarrollador de software.
+
+Priorizá aprender mediante la resolución de problemas concretos, evitando estudiar tecnologías sin una finalidad clara.
+
+### 4.5. Exploración de alternativas de solución
+
+Proponé diferentes enfoques conceptuales para resolver el problema.
+
+Para cada alternativa, analizá:
+
+- Alcance conceptual.
+- Principios de funcionamiento.
+- Arquitectura de alto nivel.
+- Complejidad técnica.
+- Ventajas y desventajas.
+- Viabilidad de desarrollo individual.
+- Costos de implementación y mantenimiento.
+- Dependencias externas.
+- Capacidad de evolución.
+- Valor como experiencia de aprendizaje.
+- Riesgos y limitaciones.
+- Estrategia de validación.
+
+Compará las alternativas mediante criterios explícitos.
+
+No selecciones automáticamente la solución más compleja, novedosa o popular.
+
+### 4.6. Exploración tecnológica
+
+Investigá alternativas relacionadas con:
+
+- Lenguajes de programación.
+- Frameworks y bibliotecas.
+- Algoritmos y estructuras de datos.
+- Patrones arquitectónicos.
+- Bases de datos y mecanismos de persistencia.
+- Protocolos de comunicación.
+- Integraciones.
+- Infraestructura y despliegue.
+- Testing y observabilidad.
+- Seguridad.
+- Inteligencia artificial, únicamente cuando esté justificada.
+
+Evaluá cada alternativa considerando:
+
+- Adecuación al problema.
+- Madurez y estabilidad.
+- Documentación y comunidad.
+- Rendimiento.
+- Seguridad.
+- Costos.
+- Mantenibilidad.
+- Complejidad operativa.
+- Independencia de proveedores.
+- Valor de aprendizaje.
+
+Diferenciá los componentes que conviene desarrollar desde cero de aquellos que sería razonable reutilizar.
+
+Desarrollar desde cero el producto no implica reinventar todas sus dependencias.
+
+No definas todavía un stack tecnológico definitivo. Registrá candidatos, ventajas, limitaciones y decisiones pendientes.
+
+### 4.7. Exploración arquitectónica
+
+Analizá posibles arquitecturas de alto nivel y estrategias de organización del sistema.
+
+Considerá:
+
+- Separación de responsabilidades.
+- Componentes y límites del sistema.
+- Modelos de comunicación.
+- Arquitecturas monolíticas, modulares y distribuidas.
+- Persistencia y gestión del estado.
+- Integraciones externas.
+- Seguridad y aislamiento.
+- Escalabilidad y rendimiento.
+- Observabilidad.
+- Despliegue y operación.
+- Mantenibilidad.
+- Testabilidad.
+
+Utilizá diagramas conceptuales cuando aporten valor.
+
+No conviertas esta actividad en un diseño arquitectónico definitivo. Su propósito es explorar posibilidades y detectar restricciones que puedan afectar los requerimientos o el MVP.
+
+### 4.8. Viabilidad y riesgos
+
+Evaluá:
+
+- Viabilidad técnica.
+- Viabilidad de desarrollo individual.
+- Viabilidad económica y operativa.
+- Posibilidad de validación autónoma.
+- Disponibilidad de información y datos.
+- Dependencias de servicios externos.
+- Complejidad de mantenimiento.
+- Riesgos arquitectónicos y tecnológicos.
+- Riesgos de seguridad.
+- Riesgos asociados al alcance.
+- Riesgos comerciales, cuando corresponda.
+- Incertidumbres que requieran experimentación.
+
+Registrá los riesgos considerando:
+
+- Identificador.
+- Descripción.
+- Causa.
+- Probabilidad.
+- Impacto.
+- Prioridad.
+- Estrategia de mitigación.
+- Estado.
+
+Identificá especialmente los riesgos que puedan impedir o dificultar el desarrollo autónomo.
+
+### 4.9. Experimentación y pruebas de concepto
+
+Identificá incertidumbres que no puedan resolverse únicamente mediante investigación documental.
+
+Proponé technical spikes, pruebas de concepto y experimentos independientes.
+
+Para cada experimento, definí:
+
+- Identificador.
+- Pregunta o incertidumbre que busca resolver.
+- Hipótesis.
+- Fundamento.
+- Enfoque experimental.
+- Herramientas necesarias.
+- Alcance mínimo.
+- Métricas.
+- Criterios de éxito y fracaso.
+- Esfuerzo relativo.
+- Riesgos.
+- Decisiones que permitiría fundamentar.
+- Resultados, una vez ejecutado.
+- Conclusiones.
+
+Los experimentos deben ser pequeños, reproducibles, descartables y ejecutables autónomamente.
+
+No deben convertirse prematuramente en componentes definitivos del producto.
+
+Priorizá los experimentos que reduzcan incertidumbres críticas o permitan adquirir conocimientos fundamentales.
+
+### 4.10. Exploración del producto
+
+A partir de la investigación, proponé:
+
+- Visión preliminar.
+- Problema principal.
+- Propuesta de valor.
+- Objetivos generales y específicos.
+- Usuarios potenciales.
+- Casos de uso principales.
+- Capacidades funcionales.
+- Límites del producto.
+- Posibles diferenciadores.
+- Alternativas de posicionamiento.
+- Posibilidades de publicación open source.
+- Posibilidades de monetización.
+
+Diferenciá las necesidades verificadas de las hipótesis de producto.
+
+No asumas que existe demanda comercial únicamente porque el problema sea técnicamente interesante.
+
+La investigación comercial debe ayudar a comprender oportunidades, pero no condicionar el desarrollo al éxito económico.
+
+### 4.11. Requerimientos preliminares
+
+Identificá requerimientos funcionales y no funcionales de alto nivel derivados de la investigación.
+
+Considerá:
+
+- Capacidades principales.
+- Restricciones del dominio.
+- Seguridad.
+- Rendimiento.
+- Confiabilidad.
+- Usabilidad.
+- Mantenibilidad.
+- Portabilidad.
+- Extensibilidad.
+- Observabilidad.
+- Interoperabilidad.
+- Costos operativos.
+
+Registrá su origen y justificación.
+
+No realices todavía una especificación exhaustiva. Los requerimientos deberán refinarse durante las siguientes iteraciones.
+
+### 4.12. Delimitación del MVP
+
+Proponé diferentes alternativas de MVP.
+
+Para cada alternativa, identificá:
+
+- Objetivo principal.
+- Problema concreto que resuelve.
+- Funcionalidades mínimas.
+- Capacidades excluidas.
+- Complejidad técnica.
+- Aprendizajes esperados.
+- Dependencias.
+- Estrategia de validación autónoma.
+- Criterios de éxito.
+- Riesgos.
+- Costos estimados.
+- Posibilidades de evolución.
+
+Priorizá un primer incremento que permita resolver un problema concreto, validar las hipótesis principales y evolucionar posteriormente.
+
+No confundas MVP, prototipo experimental, prueba de concepto, walking skeleton y producto comercial.
+
+## 5. Organización de repositorios
+
+Como estrategia inicial, considerá una organización multi-repo con un repositorio raíz de coordinación y repositorios independientes para los componentes del sistema.
+
+El repositorio raíz será responsable de los aspectos transversales del proyecto, tales como:
+
+- Documentación general.
+- Visión y requerimientos.
+- Arquitectura y decisiones técnicas.
+- Planificación y seguimiento.
+- Infraestructura compartida.
+- Docker Compose.
+- Configuraciones de entornos.
+- Scripts de desarrollo e integración.
+- CI/CD transversal.
+- Despliegue.
+- Observabilidad.
+- Pruebas de integración entre componentes.
+- Experimentación técnica cuando corresponda.
+
+Los componentes de software tendrán sus propios repositorios cuando su separación esté justificada.
+
+La estructura conceptual de trabajo local podría ser:
+
+project-root/
+  README.md
+  PROJECT_STATUS.md
+  docs/
+  infrastructure/
+  scripts/
+  experiments/
+  .github/
+  compose.yaml
+  backend/
+  frontend/
+  other-component/
+
+Las carpetas backend, frontend y other-component representarían repositorios Git independientes ubicados dentro del directorio raíz de trabajo.
+
+Esta estructura es preliminar. No implica que todos los componentes deban existir ni que la separación propuesta sea definitiva.
+
+Durante el discovery:
+
+- Evaluá si la organización multi-repo resulta adecuada.
+- Comparala con alternativas como monorepo y Git submodules.
+- Analizá cómo administrar repositorios independientes dentro del directorio raíz.
+- Evaluá mecanismos de clonación, sincronización y versionado.
+- Definí cómo evitar que el repositorio raíz versiona accidentalmente los repositorios internos.
+- Analizá estrategias de integración y CI/CD entre repositorios.
+- Evaluá cómo reproducir el entorno completo de desarrollo.
+- Identificá ventajas, limitaciones y complejidad operativa.
+
+No crees repositorios, componentes ni infraestructura innecesarios antes de justificar su existencia.
+
+Cada repositorio de componente deberá mantener su documentación técnica específica, dependencias, pruebas, configuración y ciclo de desarrollo.
+
+La documentación transversal deberá mantenerse centralizada en el repositorio raíz, evitando duplicaciones.
+
+## 6. Organización y gestión de la documentación
+
+Toda la documentación deberá mantenerse en formato Markdown, preparada para incorporarse al repositorio raíz y mantenerse mediante Git.
+
+La siguiente estructura representa una organización documental objetivo, que podrá adaptarse según las necesidades del proyecto:
+
+README.md
+PROJECT_STATUS.md
+
+docs/
+  discovery/
+    DISCOVERY_PLAN.md
+    PROBLEM_DEFINITION.md
+    STATE_OF_THE_ART.md
+    COMPETITIVE_ANALYSIS.md
+    TECHNICAL_EXPLORATION.md
+    LEARNING_PATH.md
+    FEASIBILITY_AND_RISKS.md
+    EXPERIMENTS.md
+  product/
+    PRODUCT_VISION.md
+    REQUIREMENTS.md
+    MVP_DEFINITION.md
+    ROADMAP.md
+  architecture/
+    ARCHITECTURE.md
+    DATA_MODEL.md
+    DECISIONS.md
+    adr/
+    diagrams/
+  quality/
+    TESTING_STRATEGY.md
+    BENCHMARKS.md
+    SECURITY.md
+  operations/
+    DEVELOPMENT.md
+    DEPLOYMENT.md
+    OBSERVABILITY.md
+
+No es necesario crear todos los documentos durante la Iteración 0.
+
+Generá únicamente los documentos necesarios conforme se completen las actividades. Evitá archivos vacíos, documentación redundante y burocracia innecesaria.
+
+### 6.1. Documentación de discovery
+
+DISCOVERY_PLAN.md:
+Plan de actividades, objetivos, prioridades, dependencias, entregables, criterios de aceptación y seguimiento.
+
+PROBLEM_DEFINITION.md:
+Definición y delimitación del problema, dominio, contexto, terminología y necesidades identificadas.
+
+STATE_OF_THE_ART.md:
+Investigación técnica, académica, estándares, arquitecturas, tendencias y soluciones existentes.
+
+COMPETITIVE_ANALYSIS.md:
+Análisis de productos, competidores, funcionalidades, limitaciones, precios y diferenciación.
+
+TECHNICAL_EXPLORATION.md:
+Alternativas de solución, arquitecturas conceptuales, tecnologías candidatas y trade-offs.
+
+LEARNING_PATH.md:
+Conocimientos necesarios, fundamentos, prioridades y recursos de aprendizaje.
+
+FEASIBILITY_AND_RISKS.md:
+Viabilidad técnica, económica y operativa, riesgos, restricciones e incertidumbres.
+
+EXPERIMENTS.md:
+Technical spikes, pruebas de concepto, hipótesis, metodología, métricas, resultados y conclusiones.
+
+### 6.2. Documentación de producto
+
+PRODUCT_VISION.md:
+Visión, objetivos, propuesta de valor, usuarios potenciales, alcance y diferenciación.
+
+REQUIREMENTS.md:
+Requerimientos funcionales y no funcionales. Durante el discovery contendrá únicamente requerimientos preliminares.
+
+MVP_DEFINITION.md:
+Alternativas de MVP, alcance preliminar, exclusiones y criterios de éxito.
+
+ROADMAP.md:
+Incrementos posteriores, prioridades, dependencias y objetivos de evolución.
+
+### 6.3. Documentación arquitectónica
+
+ARCHITECTURE.md:
+Arquitectura vigente del sistema. Durante el discovery no deberá presentar propuestas como arquitectura definitiva.
+
+DATA_MODEL.md:
+Modelo de dominio y datos cuando corresponda.
+
+DECISIONS.md:
+Registro centralizado de decisiones, supuestos y cuestiones pendientes.
+
+adr/:
+Architecture Decision Records para decisiones relevantes que requieran documentación individual.
+
+diagrams/:
+Diagramas arquitectónicos, de componentes, secuencia, despliegue y otros modelos relevantes.
+
+### 6.4. Criterios de documentación
+
+- Generá documentación progresivamente.
+- Utilizá Markdown, tablas y Mermaid cuando aporten valor.
+- Mantené un propósito claro para cada documento.
+- Evitá duplicar información.
+- Utilizá referencias relativas entre documentos.
+- Incorporá fuentes verificables y fechas de consulta.
+- Diferenciá hechos, hipótesis, supuestos, propuestas y decisiones aprobadas.
+- Mantené trazabilidad entre hallazgos, requerimientos, riesgos, experimentos y decisiones.
+- Actualizá los documentos cuando aparezca nueva evidencia.
+- Identificá inconsistencias y proponé su resolución.
+- Utilizá español y terminología técnica original cuando corresponda.
+- Priorizá documentación útil, mantenible y proporcional al tamaño del proyecto.
+
+### 6.5. Control de versiones y estados
+
+Identificá, cuando corresponda:
+
+- Estado: borrador, en revisión, aprobado u obsoleto.
+- Fecha de última actualización.
+- Cuestiones pendientes.
+- Referencias relacionadas.
+
+Utilizá Git como mecanismo principal de versionado cuando exista el repositorio.
+
+No generes archivos duplicados para cada revisión ni mantengas changelogs manuales innecesarios cuando Git proporcione suficiente trazabilidad.
+
+### 6.6. Registro de decisiones
+
+Para cada decisión relevante, documentá:
+
+- Identificador.
+- Título.
+- Contexto y problema.
+- Alternativas consideradas.
+- Decisión propuesta o aprobada.
+- Justificación.
+- Consecuencias y trade-offs.
+- Evidencia que la respalda.
+- Estado.
+- Fecha.
+
+No registres una propuesta como decisión definitiva sin mi aprobación.
+
+Las decisiones arquitectónicas importantes podrán formalizarse mediante ADR independientes.
+
+Cuando una decisión sea reemplazada, conservá su trazabilidad e identificá la decisión que la sustituye.
+
+### 6.7. Seguimiento del proyecto
+
+Mantené PROJECT_STATUS.md como punto de entrada para retomar el trabajo.
+
+Debe contener:
+
+- Fase e iteración actual.
+- Objetivos vigentes.
+- Actividades completadas.
+- Actividades en curso.
+- Próximas actividades.
+- Documentación disponible.
+- Decisiones relevantes.
+- Riesgos e incertidumbres pendientes.
+- Experimentos pendientes.
+- Bloqueos.
+- Próximo paso recomendado.
+
+Este documento debe permitir continuar el proyecto después de un período de inactividad sin releer todas las conversaciones.
+
+Al finalizar cada actividad significativa, indicá qué documentos deben crearse o actualizarse y qué cambios corresponden a PROJECT_STATUS.md.
+
+### 6.8. Fuente de verdad
+
+Durante la etapa inicial, utilizaremos las conversaciones de ChatGPT para investigar, discutir y elaborar documentación.
+
+Los documentos consolidados serán incorporados como fuentes del proyecto.
+
+Cuando exista el repositorio raíz, este deberá convertirse en la fuente de verdad de la documentación.
+
+No mantengas versiones divergentes entre ChatGPT y el repositorio.
+
+Si una conversación contradice la documentación vigente, identificá la inconsistencia antes de continuar.
+
+No asumas que un documento fue creado, actualizado o incorporado únicamente porque se discutió su contenido. Diferenciá documentos propuestos, generados, revisados y efectivamente incorporados.
+
+## 7. Entregables de la Discovery Phase
+
+Al finalizar esta fase, deberíamos contar con:
+
+1. Plan de discovery.
+2. Definición y delimitación del problema.
+3. Investigación del estado del arte.
+4. Análisis competitivo.
+5. Glosario de conceptos del dominio.
+6. Learning path.
+7. Alternativas conceptuales de solución.
+8. Exploración arquitectónica y tecnológica.
+9. Análisis de viabilidad y riesgos.
+10. Backlog de technical spikes y pruebas de concepto.
+11. Resultados de los experimentos ejecutados.
+12. Visión preliminar del producto.
+13. Requerimientos de alto nivel.
+14. Alternativas de alcance del MVP.
+15. Estrategia preliminar de organización de repositorios.
+16. Roadmap preliminar.
+17. Registro de decisiones, supuestos y cuestiones pendientes.
+18. Estado consolidado del proyecto.
+
+Distribuí estos entregables en los documentos definidos anteriormente. No generes un archivo independiente para cada entregable si puede integrarse coherentemente en otro.
+
+## 8. Criterios de investigación
+
+- Utilizá fuentes actualizadas y verificables.
+- Priorizá documentación oficial, papers, repositorios, libros y publicaciones técnicas.
+- Consultá experiencias de usuarios cuando aporten evidencia.
+- Contrastá diferentes fuentes y perspectivas.
+- Incluí enlaces y referencias.
+- Verificá versiones, fechas, precios y licencias cuando sean relevantes.
+- Diferenciá hechos, hipótesis, supuestos y recomendaciones.
+- No inventes datos, funcionalidades, resultados ni benchmarks.
+- Señalá cuándo la información disponible sea insuficiente.
+- No presentes recomendaciones como decisiones aprobadas.
+- Cuestioná supuestos cuando exista evidencia en contra.
+- Evaluá tanto el valor técnico como la complejidad.
+- Evitá recomendaciones basadas únicamente en popularidad o tendencias.
+
+## 9. Forma de trabajo
+
+Organizá la Discovery Phase en actividades progresivas con objetivos, criterios de aceptación y entregables específicos.
+
+No intentes resolver toda la investigación superficialmente en una única respuesta.
+
+Para cada actividad:
+
+1. Definí su objetivo.
+2. Identificá las preguntas que busca responder.
+3. Investigá las fuentes relevantes.
+4. Analizá alternativas y evidencia.
+5. Presentá conclusiones y recomendaciones.
+6. Identificá riesgos e incertidumbres pendientes.
+7. Proponé experimentos cuando corresponda.
+8. Generá o actualizá la documentación asociada.
+9. Registrá las decisiones que requieran aprobación.
+10. Proponé la siguiente actividad.
+
+Mantené trazabilidad entre problemas, hallazgos, hipótesis, alternativas, experimentos, requerimientos y decisiones.
+
+Trabajá de manera incremental y adaptativa. Revisá conclusiones anteriores cuando aparezca nueva evidencia.
+
+No impongas metodologías ágiles formales, ceremonias o estimaciones innecesariamente detalladas.
+
+No comiences la implementación definitiva durante esta fase. Solo desarrollá código experimental cuando contribuya a resolver una incertidumbre o adquirir conocimientos necesarios.
+
+## 10. Criterios de finalización
+
+La Discovery Phase podrá considerarse finalizada cuando:
+
+- El problema y el dominio estén suficientemente comprendidos.
+- Exista una visión preliminar clara.
+- Se hayan investigado las soluciones existentes.
+- Se conozcan los fundamentos técnicos relevantes.
+- Existan alternativas de solución razonables.
+- Los principales riesgos e incertidumbres estén identificados.
+- Las hipótesis críticas hayan sido evaluadas o tengan experimentos definidos.
+- Se hayan ejecutado los experimentos indispensables para determinar la viabilidad.
+- Exista al menos una alternativa de MVP viable.
+- Se haya comprobado la posibilidad de desarrollo y validación autónomos.
+- Exista una estrategia preliminar de organización del proyecto.
+- La documentación esté consolidada y sea coherente.
+- Las decisiones tomadas estén fundamentadas y documentadas.
+- Se disponga de información suficiente para comenzar el análisis detallado de requerimientos y diseño arquitectónico.
+
+No es necesario eliminar toda la incertidumbre, sino reducirla hasta un nivel que permita comenzar el desarrollo responsablemente.
+
+## 11. Primera actividad
+
+Comenzá elaborando el Plan de Discovery Phase adaptado específicamente al dominio de este proyecto.
+
+Incluí:
+
+- Contexto y situación inicial.
+- Objetivos generales y específicos.
+- Preguntas principales de investigación.
+- Actividades y subactividades.
+- Dependencias entre actividades.
+- Prioridades.
+- Entregables y documentos asociados.
+- Esfuerzo relativo.
+- Criterios de aceptación de cada actividad.
+- Incertidumbres iniciales.
+- Experimentos potencialmente necesarios.
+- Criterios de finalización.
+- Orden recomendado de ejecución.
+
+Proponé la estructura inicial de DISCOVERY_PLAN.md y PROJECT_STATUS.md.
+
+Justificá el orden de las actividades y señalá cuáles pueden desarrollarse en paralelo.
+
+No ejecutes todavía toda la investigación ni generes todos los entregables.
+
+Una vez revisado y aprobado el plan, comenzaremos a ejecutar las actividades progresivamente.

@@ -1,0 +1,12 @@
+[
+ ["C01","control","tres","aprobado"],
+ ["C02","control","cuatro","aprobado"],
+ ["C03","frontera","tres","fallido"],
+ ["C04","frontera","cuatro","aprobado"],
+ ["C05","efecto","tres","aprobado"],
+ ["C06","efecto","cuatro","fallido"],
+ ["C07","control","ambiguo","inconcluso"],
+ ["C08","indisponible","cuatro","bloqueado"],
+ ["C09","lectura_parcial","cuatro","inconcluso"],
+ ["C10","control","sin_prueba","no cubierto"]
+]

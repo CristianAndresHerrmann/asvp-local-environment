@@ -1,0 +1,1 @@
+const btn=document.getElementById('menu');btn.addEventListener('click',()=>{const opened=document.body.classList.toggle('nav-open');btn.setAttribute('aria-expanded',String(opened))});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')){btn.click();btn.focus()}});

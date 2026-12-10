@@ -1,0 +1,80 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Registro de decisiones · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc " href="discovery-plan.html">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc on" href="decisions.html" aria-current="page">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Consolidación</div><div class="eyebrow">A7 · Consolidación</div><article><h1 id="a7--registro-de-decisiones-supuestos-y-cuestiones-abiertas">A7 · Registro de decisiones, supuestos y cuestiones abiertas</h1>
+<p><strong>Actualizado el 08/12/2026.</strong> El responsable dio conformidad a A0–A7 como base para iniciar I1. En A4 la adaptabilidad se aplica a todas las dimensiones de verificación; en A5 la evidencia obtenida corresponde al piloto y la cobertura integral queda como trabajo posterior. A6 y la secuencia de A7 son revisables ante nueva evidencia. El stack quedó acordado en D-05. Los conectores concretos siguen abiertos.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID / estado / fecha</th>
+<th>Contexto y alternativas</th>
+<th>Propuesta o decisión y justificación</th>
+<th>Consecuencia y evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D-00 · Aprobada · 07/12/2026</td>
+<td>Proyecto desde cero; comenzar implementando o investigar primero.</td>
+<td>Ejecutar el plan de discovery y su secuencia de actividades.</td>
+<td>La aprobación habilita la investigación. <a href="discovery-plan.html">Plan aprobado</a></td>
+</tr>
+<tr class="even">
+<td>D-01 · Sustituida por D-06 · 08/12/2026</td>
+<td>Primera propuesta de CLI API-first.</td>
+<td>El piloto aportó evidencia sobre el oráculo local. La devolución de A4 fija la web como interfaz principal.</td>
+<td>Conservar la CLI como posible adaptador de ejecución o CI.</td>
+</tr>
+<tr class="odd">
+<td>D-02 · Propuesta · 07/12/2026</td>
+<td>Un único verde/rojo pierde información cuando el rechazo pasa y la conservación falla.</td>
+<td>Conservar veredicto y evidencia por obligación con revisión del criterio y estados de abstención.</td>
+<td>Más detalle de informe; hace explicable C06 y distingue C09 de C10. <a href="experiments.html">Experimentos</a></td>
+</tr>
+<tr class="even">
+<td>D-03 · Propuesta · 07/12/2026</td>
+<td>Raíz con clones, raíz única temporal o submodules.</td>
+<td>Una raíz para el primer incremento. Extraer componentes con ciclo de vida independiente; entonces fijar revisiones en un manifiesto o gitlinks.</td>
+<td>Menor CI inicial; posible migración posterior. <a href="technical-exploration.html">Exploración</a></td>
+</tr>
+<tr class="odd">
+<td>D-04 · Propuesta · 07/12/2026</td>
+<td>Admitir código arbitrario o limitar acciones y fixtures.</td>
+<td>Mantener la primera versión dentro del modelo confiable. Exigir evidencia de aislamiento para ampliar.</td>
+<td>Limita integraciones iniciales y evita equiparar un proceso local con una sandbox. <a href="feasibility-and-risks.html">Riesgo R5</a></td>
+</tr>
+<tr class="even">
+<td>D-05 · Acordada · 08/12/2026</td>
+<td>Stack y entorno reproducible del MVP.</td>
+<td>Laravel, React con Inertia, PostgreSQL y Docker Compose.</td>
+<td>Cola de base de datos y worker separado. <a href="#d-05-stack">Fundamento y criterio de validación</a></td>
+</tr>
+<tr class="odd">
+<td>D-06 · Dirección acordada · 08/12/2026</td>
+<td>Plataforma adaptable al flujo interno del proyecto.</td>
+<td>Interfaz web, requisitos y revisión del software como entradas diferenciadas. Ticket, documento, PR o carga manual según contexto.</td>
+<td>Diseño de conectores, runner y persistencia propuesto en <a href="technical-exploration.html">A4</a>.</td>
+</tr>
+<tr class="even">
+<td>D-07 · Restricción acordada · 08/12/2026</td>
+<td>Priorizar costos tendiendo a cero.</td>
+<td>Flujo local sin servicios de IA ni suscripciones obligatorias. Solo reconsiderar IA auxiliar si fuera sencilla y de costo incremental cero.</td>
+<td>Verificación determinística y decisiones humanas explícitas.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Alcance expresado por el responsable · 08/12/2026.</strong> La plataforma debe verificar cumplimiento y completitud frente a los requisitos, calidad técnica y robustez, ciberseguridad de la aplicación y las demás cualidades necesarias en el contexto de uso. El alcance se concreta mediante D-06 y D-07. La aclaración define el propósito del proyecto y permite revisar en futuras iteraciones la secuencia adoptada, las herramientas y los umbrales.</p>
+<p><strong>Supuestos a revisar.</strong> S-01: existe una lectura autorizada y suficientemente actual del estado final en el sistema objetivo; validar con segundo dominio. S-02: escribir y versionar obligaciones manualmente es asumible para el usuario; medir tiempo de autoría frente a test ordinario. S-03: un revisor puede reproducir un fallo con el paquete sin conocimiento del autor; se probó repetición técnica, falta validación de usabilidad. S-04: existe demanda para un producto separado; sin evidencia comercial.</p>
+<p><strong>Cambio de decisión.</strong> Si se aprueba, modifica o reemplaza una propuesta, registrar la decisión del responsable, fecha y efecto sobre requisitos, roadmap y punto de reanudación. Si se sustituye una decisión, mantener su ID y referenciar a la sucesora. <a href="project-status.html">Estado y revisión</a></p>
+
+<h2 id="d-05-stack">D-05 · Arquitectura del MVP</h2>
+<p><strong>Decisión acordada el 08/12/2026.</strong> ASVP parte de un monolito modular Laravel con React, TypeScript e Inertia, PostgreSQL y Docker Compose. La web y el worker usan el mismo código Laravel y corren como servicios separados. El fixture confiable corre en otro servicio local.</p>
+<table>
+<thead><tr><th scope="col">Decisión</th><th scope="col">Fundamento y alternativa</th></tr></thead>
+<tbody>
+<tr><td>Laravel con React e Inertia</td><td>Laravel aporta validación, migraciones, persistencia, jobs y pruebas HTTP. Express requiere seleccionar e integrar más piezas. AdonisJS facilita mantener TypeScript en toda la aplicación. Laravel ofrece un flujo de jobs y workers integrado para el primer incremento. Inertia reutiliza las rutas y la sesión del servidor con pantallas React. Una API independiente se justifica cuando haya consumidores concretos, como una CLI o un proveedor de CI.</td></tr>
+<tr><td>PostgreSQL desde I1</td><td>La web crea y encola corridas mientras el worker actualiza estados y resultados. SQLite simplifica una demo con pocas escrituras y serializa escritores. PostgreSQL da margen para ese trabajo simultáneo y evita introducir un cambio de motor al ampliar el MVP. En Compose agrega un servicio y un volumen persistente.</td></tr>
+<tr><td>Worker y cola de Laravel respaldada por PostgreSQL</td><td>La web registra la corrida y responde mientras el worker la procesa. Los jobs, reintentos y fallos quedan a cargo del framework. Redis se puede evaluar si la cola compite con la carga de la base. Una separación adicional del ejecutor se puede evaluar si requiere otro despliegue o permisos propios.</td></tr>
+<tr><td>Docker Compose obligatorio</td><td>El bootstrap, PHP, Composer, Node, Vite, Artisan, migraciones, pruebas, worker, base y fixtures se ejecutan en contenedores. Laravel Sail sirve de base para el entorno local. La imagen se reconstruye o los servicios se recrean cuando el cambio lo requiere. PostgreSQL y la evidencia usan volúmenes persistentes.</td></tr>
+</tbody></table>
+<p><strong>Límite entre ejecución y evaluación.</strong> El ejecutor entrega observaciones versionadas. El evaluador las contrasta con las obligaciones fijadas para esa corrida. Un job completado puede producir un criterio fallido. El informe vincula cada veredicto con su evidencia y el commit probado.</p>
+<p><strong>Continuidad después del MVP.</strong> El stack se elige para sostener I1 e I2 y seguir en uso después. Una migración es una posibilidad posterior al MVP, condicionada a evidencia de saturación, nuevas necesidades de aislamiento o consumidores externos. Primero se evalúa un cambio acotado en el componente afectado. Se conservan los contratos de criterios, corridas y evidencia para que esa decisión pueda tomarse sin reescribir el dominio completo.</p>
+<p><strong>Validación pendiente en I1-03.</strong> Desde un checkout limpio con Docker, construir el entorno, instalar dependencias, aplicar migraciones y levantar web, worker, base y fixture. Hacer una corrida de prueba que vincule commit, criterio y evidencia. Recrear los contenedores y comprobar que el historial y la evidencia siguen disponibles. <a href="roadmap.html">Roadmap de I1</a></p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="feasibility-and-risks.html"><small>Anterior</small>Viabilidad y riesgos</a><a href="roadmap.html"><small>Siguiente</small>Roadmap</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>

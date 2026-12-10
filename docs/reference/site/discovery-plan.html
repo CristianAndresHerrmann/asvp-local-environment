@@ -1,0 +1,209 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Plan de discovery · ASVP</title><link rel="stylesheet" href="styles.css"></head><body><a href="#main" class="skip">Ir al contenido</a><header><a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a><span class="head-label">Documentación</span><div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div></header><div class="layout"><aside id="side"><div class="side-title">Iteración 0</div><nav aria-label="Documentos"><a class="navtop " href="index.html">Índice general</a><a class="navdoc " href="project-status.html">Estado del proyecto</a><div class="group"><b>A0</b> Plan de discovery</div><a class="navdoc on" href="discovery-plan.html" aria-current="page">Plan de discovery</a><div class="group"><b>A1</b> Problema y dominio</div><a class="navdoc " href="problem-definition.html">Definición del problema</a><div class="group"><b>A2</b> Antecedentes</div><a class="navdoc " href="state-of-the-art.html">Estado del arte</a><a class="navdoc " href="competitive-analysis.html">Análisis competitivo</a><div class="group"><b>A3</b> Evaluación</div><a class="navdoc " href="benchmarks.html">Protocolo de evaluación</a><div class="group"><b>A4</b> Diseño técnico</div><a class="navdoc " href="technical-exploration.html">Alternativas y arquitectura</a><a class="navdoc " href="learning-path.html">Recorrido de aprendizaje</a><div class="group"><b>A5</b> Experimentos</div><a class="navdoc " href="experiments.html">Resultados y reproducción</a><div class="group"><b>A6</b> Producto y viabilidad</div><a class="navdoc " href="product-vision.html">Visión de producto</a><a class="navdoc " href="requirements.html">Requerimientos</a><a class="navdoc " href="mvp-definition.html">Alternativas de MVP</a><a class="navdoc " href="feasibility-and-risks.html">Viabilidad y riesgos</a><div class="group"><b>A7</b> Consolidación</div><a class="navdoc " href="decisions.html">Registro de decisiones</a><a class="navdoc " href="roadmap.html">Roadmap</a><a class="navtop" href="anexos.html">Archivos del piloto</a></nav></aside><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Documentación</a> <span>/</span> Plan de discovery</div><div class="eyebrow">A0 · Plan de discovery</div><article><h1 id="plan-de-descubrimiento-de-autonomous-software-verification-platform">Plan de descubrimiento de Autonomous Software Verification Platform</h1><details class="outline"><summary>En este documento</summary><a href="#1-punto-de-partida-y-objetivo">1. Punto de partida y objetivo</a><a href="#2-preguntas-que-guían-la-investigación">2. Preguntas que guían la investigación</a><a href="#3-secuencia-de-actividades">3. Secuencia de actividades</a><a href="#4-incertidumbres-y-experimentos-candidatos">4. Incertidumbres y experimentos candidatos</a><a href="#5-investigación-y-decisiones-abiertas">5. Investigación y decisiones abiertas</a><a href="#6-cierre-y-revisión">6. Cierre y revisión</a></details>
+<p><strong>Iteración 0 · Plan aprobado por el responsable del proyecto · 7 de diciembre de 2026</strong><br />
+Seguimiento y punto de reanudación en <a href="project-status.html">PROJECT_STATUS.md</a>.</p>
+<h2 id="1-punto-de-partida-y-objetivo">1. Punto de partida y objetivo</h2>
+<p>El proyecto parte de una pregunta de ingeniería. Ante una implementación y un requisito escrito por separado, ¿podemos producir una prueba ejecutable que permita a otra persona revisar el veredicto y repetirlo? Un test que siempre pasa, una captura de la pantalla final y un agente que declara haber completado la tarea aportan información distinta. El discovery debe precisar cuándo esa información alcanza para sostener una conclusión sobre un criterio concreto.</p>
+<p>El objetivo general es determinar si un desarrollador individual puede construir y validar autónomamente una primera capacidad de verificación independiente. Los insumos disponibles por diseño son requisitos controlados, aplicaciones propias o públicas, errores funcionales sembrados y datos ficticios. El aprendizaje y el costo de mantenimiento pesan en la elección. La disposición de terceros a pagar queda como hipótesis comercial.</p>
+<p><strong>Objetivos específicos</strong></p>
+<ol type="1">
+<li>Delimitar qué afirmaciones de cumplimiento admiten un oráculo independiente y qué hacer con las ambiguas.</li>
+<li>Identificar qué capacidades se pueden reutilizar y dónde una integración propia produciría valor verificable.</li>
+<li>Determinar cómo probar al propio verificador y distinguir un defecto del producto de un error de la prueba.</li>
+<li>Medir la viabilidad local y el aporte incremental de IA cuando haya una tarea que justifique su uso.</li>
+<li>Dejar al menos una alternativa de MVP acotada con evidencia, costos, restricciones y una ruta de evolución.</li>
+</ol>
+<p>La salida de esta fase es una recomendación fundamentada para análisis detallado. El stack, los límites de los repositorios, el uso de agentes y el alcance funcional permanecen abiertos.</p>
+<h2 id="2-preguntas-que-guían-la-investigación">2. Preguntas que guían la investigación</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Pregunta</th>
+<th>Cómo se resolvería</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>¿Qué necesita saber quien revisa un cambio, y qué parte puede expresarse como comportamiento observable?</td>
+<td>Casos de uso y contraejemplos. Separar necesidad técnica documentada de hipótesis sobre usuarios.</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td>¿Quién establece el resultado esperado? ¿Qué pasa si el ticket admite dos interpretaciones?</td>
+<td>Derivar oráculos desde criterios independientes, documentar ambigüedades y ensayar abstención.</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td>¿Qué ofrecen ya los runners, plataformas y agentes? ¿Qué evidencia entregan y se puede exportar?</td>
+<td>Contrastar documentación, ejemplos reproducibles y condiciones de uso en una matriz común.</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td>¿Cómo saber si el verificador detecta defectos reales y cuánto se equivoca?</td>
+<td>Comparar su salida contra casos de referencia etiquetados antes de ejecutar y controles correctos.</td>
+</tr>
+<tr class="odd">
+<td>Q5</td>
+<td>¿Qué combinación de API, UI y asistencia de un modelo agrega información suficiente para justificar su costo?</td>
+<td>Comparar alternativas sobre un mismo criterio y registrar qué puede observar cada una.</td>
+</tr>
+<tr class="even">
+<td>Q6</td>
+<td>¿Qué entradas podrían tratarse localmente y bajo qué restricciones de confianza, recursos y acceso?</td>
+<td>Separar control y ejecución, modelar amenazas y probar límites con cargas benignas.</td>
+</tr>
+<tr class="odd">
+<td>Q7</td>
+<td>¿Qué unidad puede desarrollar, versionar y mantener una sola persona?</td>
+<td>Comparar complejidad operativa, sincronización entre repositorios, costo por corrida y capacidad de repetir el entorno.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Caso guía propuesto.</strong> Una API ficticia de reservas acepta solicitudes de hasta tres plazas inclusive. Para una cuarta plaza debe rechazar la operación y conservar la disponibilidad. Este criterio permite distinguir dos observaciones independientes: la respuesta que recibe el usuario y el estado posterior. Una variante defectuosa puede responder con el rechazo esperado y aun así descontar una plaza. Un segundo ticket que diga únicamente «limitar las reservas grandes» permite comprobar si el verificador declara la ambigüedad. El caso es un instrumento de investigación reemplazable.</p>
+<h2 id="3-secuencia-de-actividades">3. Secuencia de actividades</h2>
+<p>Esfuerzo relativo para una persona: <strong>B</strong> indica trabajo documental acotado, <strong>M</strong> requiere contraste de fuentes o un ensayo local y <strong>A</strong> requiere varias corridas o reconciliar evidencia de distintas actividades. <strong>P0</strong> identifica trabajo necesario para decidir viabilidad, <strong>P1</strong> profundiza una alternativa y <strong>P2</strong> puede diferirse si no influye en el MVP. No son duraciones ni compromisos de calendario. Las rutas de la tabla son destinos previstos, relativos a la raíz.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Orden</th>
+<th>Actividad y subactividades</th>
+<th>Requiere</th>
+<th>Prioridad / esfuerzo</th>
+<th>Entregable y criterio de aceptación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A0</td>
+<td>Planificar el discovery. Fijar preguntas, dependencias, ensayos y condiciones de cierre.</td>
+<td>Consigna de proyecto</td>
+<td>P0 / B</td>
+<td>Este plan y el estado inicial están disponibles para revisión. La ejecución comienza con aprobación explícita del plan.</td>
+</tr>
+<tr class="even">
+<td>A1</td>
+<td>Delimitar el problema. Describir quién verifica, qué recibe y qué decisión debe tomar. Trabajar un caso claro, uno ambiguo y un fallo de entorno. Definir requisito, criterio, oráculo, observación, evidencia y veredicto.</td>
+<td>A0 aprobado</td>
+<td>P0 / M</td>
+<td>docs/discovery/PROBLEM_DEFINITION.md con glosario. Para cada caso se identifican expectativa, fuente, observación posible y límite de la conclusión.</td>
+</tr>
+<tr class="odd">
+<td>A2</td>
+<td>Investigar antecedentes. Revisar literatura sobre oráculos, generación de pruebas, mutation testing y flakiness. Contrastar ejecutores, plataformas comerciales, agentes y análisis estático.</td>
+<td>A1 para fijar criterios de comparación</td>
+<td>P0 / M</td>
+<td>docs/discovery/STATE_OF_THE_ART.md y COMPETITIVE_ANALYSIS.md. Una matriz distingue capacidad demostrada, afirmación del proveedor y dato desconocido. Cada alternativa relevante tiene fuente, fecha, alcance, integración, evidencia exportable, licencia o condiciones y costo conocido.</td>
+</tr>
+<tr class="even">
+<td>A3</td>
+<td>Diseñar cómo evaluar al verificador. Elaborar fixtures, etiquetar variantes, fijar checks esperados, condiciones de repetición y reglas de cómputo. Registrar hipótesis y criterios antes de correr.</td>
+<td>A1</td>
+<td>P0 / M</td>
+<td>docs/quality/BENCHMARKS.md y docs/discovery/EXPERIMENTS.md. Cada caso tiene un resultado esperado independiente. El protocolo indica cómo computar errores, abstenciones y cobertura y cómo repetir la corrida.</td>
+</tr>
+<tr class="odd">
+<td>A4</td>
+<td>Explorar diseños. Comparar API-first, navegador y asistencia para interpretar criterios. Separar planificación, generación, ejecución y evaluación. Examinar persistencia, aislamiento, telemetría y organización Git. Identificar capacidades a aprender o reutilizar.</td>
+<td>A1; incorporar resultados de A2 y protocolo de A3 al cerrar</td>
+<td>P0 / M</td>
+<td>docs/discovery/TECHNICAL_EXPLORATION.md y LEARNING_PATH.md. Al menos dos diseños se comparan por observabilidad, autonomía, costo y operación. Cada elección sensible queda vinculada a evidencia o a un ensayo pendiente.</td>
+</tr>
+<tr class="even">
+<td>A5</td>
+<td>Ejecutar los spikes indispensables sobre fixtures propios. Establecer línea base determinística, introducir fallos conocidos, repetir desde estado limpio y contrastar con etiquetas. Incorporar spikes opcionales según la alternativa.</td>
+<td>A3; límites de ejecución definidos en A4</td>
+<td>P0 / A para la línea base; P1–P2 para extensiones</td>
+<td>Actualizar EXPERIMENTS.md y BENCHMARKS.md. Conservar instrucciones, versiones, resultados brutos y limitaciones. Un experimento que refuta su hipótesis también se considera completado si otra persona puede reproducirlo.</td>
+</tr>
+<tr class="odd">
+<td>A6</td>
+<td>Sintetizar viabilidad, producto y riesgos. Comparar un MVP de verificación de API con al menos otra alternativa. Derivar requerimientos preliminares y separar necesidades técnicas de demanda comercial.</td>
+<td>A2, A4 y resultados críticos de A5</td>
+<td>P0 / M</td>
+<td>docs/discovery/FEASIBILITY_AND_RISKS.md y docs/product/{PRODUCT_VISION,REQUIREMENTS,MVP_DEFINITION}.md. Cada MVP declara usuario, flujo completo mínimo, exclusiones, costo estimado, riesgo principal y cómo demostrar utilidad con recursos propios.</td>
+</tr>
+<tr class="even">
+<td>A7</td>
+<td>Consolidar la salida. Revisar contradicciones, elegir qué recomendar, definir primer incremento y dependencias posteriores. Someter las decisiones al responsable del proyecto.</td>
+<td>A6</td>
+<td>P0 / B</td>
+<td>docs/product/ROADMAP.md, docs/architecture/DECISIONS.md y PROJECT_STATUS.md. Cada decisión indica estado y fundamento. Los criterios de cierre se revisan uno por uno con evidencia o una brecha explícita.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Orden y trabajo en paralelo.</strong> A1 va primero porque una comparación de herramientas carece de referencia hasta identificar qué decisión debe sostener una prueba. Después de A1, A2 y A3 son independientes: se puede investigar el mercado mientras se prepara el benchmark sin adoptar la semántica de una herramienta. A4 puede empezar en ese mismo tramo con un boceto de límites de confianza. Se completa al contrastarlo con A2 y A3. A5 espera el protocolo para evitar ajustar las expectativas al resultado observado. En un proyecto individual, estas dependencias habilitan alternar trabajo; no requieren varios equipos. El producto y el roadmap se consolidan tras conocer los resultados críticos.</p>
+<h2 id="4-incertidumbres-y-experimentos-candidatos">4. Incertidumbres y experimentos candidatos</h2>
+<p>Todos los experimentos están <strong>propuestos, sin ejecutar</strong>. Los tamaños y umbrales siguientes son criterios sugeridos para un piloto y requieren revisión antes de medir. Un corpus pequeño sirve para refutar una alternativa o habilitar el incremento siguiente. La precisión en otros sistemas requerirá una evaluación posterior.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Ensayo</th>
+<th>Incertidumbre e hipótesis</th>
+<th>Protocolo mínimo</th>
+<th>Señal de decisión</th>
+<th>Prioridad / esfuerzo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1 · Oráculo y defectos funcionales</td>
+<td>¿El criterio basta para distinguir cumplimiento, defecto y ambigüedad? Un oráculo escrito antes de mirar las variantes podría hacerlo.</td>
+<td>Usar fixture local y cliente HTTP. Ejecutar el caso guía contra control correcto y dos variantes, una con error en el límite y otra con efecto lateral indebido. Agregar ticket ambiguo. Conservar solicitud, respuesta saneada, estado antes/después y assertion.</td>
+<td>Se espera que pase el control, se detecten ambos defectos y se declare inconcluso el ticket ambiguo si no hay otra fuente autorizada. Si falla una condición, identificar si el problema está en el criterio, la observación o el evaluador.</td>
+<td>P0 / M</td>
+</tr>
+<tr class="even">
+<td>E2 · Reproducción y diagnóstico</td>
+<td>¿El mismo caso produce el mismo veredicto desde cero? ¿El sistema diferencia una falla del entorno?</td>
+<td>Repetir E1 en cinco procesos limpios con fixture reinicializado, mismo artefacto y semilla. En otra corrida dejar indisponible el fixture. Reproducir desde el manifiesto local.</td>
+<td>Se espera concordancia en las cinco repeticiones y estado bloqueado al perder el fixture. Una discrepancia obliga a revisar aislamiento de estado o clasificación. Cinco corridas estables son evidencia limitada.</td>
+<td>P0 / M</td>
+</tr>
+<tr class="odd">
+<td>E3 · Aislamiento mínimo</td>
+<td>¿Se pueden imponer desde afuera límites locales para el tipo de carga admitida?</td>
+<td>Ejecutar una carga benigna que intente leer un archivo centinela ficticio fuera de su directorio permitido y otra que exceda el tiempo asignado. Observar permisos, terminación, residuos y limpieza.</td>
+<td>Acceso al centinela denegado, timeout aplicado por el supervisor y directorio efímero retirado. Si falla, restringir el tipo de carga y revisar el diseño. Estos controles puntuales tienen alcance limitado.</td>
+<td>P0 si se admite código ajeno o generado; M</td>
+</tr>
+<tr class="even">
+<td>E4 · Interpretación asistida</td>
+<td>¿Un modelo recupera checks esperados que una plantilla omite, con un costo tolerable?</td>
+<td>Comparar plantilla y un modelo sobre los mismos tickets reservados, incluyendo uno ambiguo. Fijar rúbrica, prompts, límite de gasto y criterios antes de la corrida. Usar el evaluador determinístico de A3.</td>
+<td>Medir checks correctos adicionales, expectativas inventadas, abstenciones, tokens, latencia y costo por ticket. Conservar asistencia solo si aporta cobertura correcta bajo el límite acordado y evita inventar expectativas críticas.</td>
+<td>P1 si se considera IA / M</td>
+</tr>
+<tr class="odd">
+<td>E5 · Valor adicional de UI</td>
+<td>¿Qué defecto visible al usuario escaparía a validar la API?</td>
+<td>Comparar cliente HTTP y un runner de navegador con una UI mínima que muestre una confirmación incorrecta ante una respuesta de rechazo. Repetir con la UI correcta.</td>
+<td>El E2E distingue las dos UI y puede repetirse. Registrar tiempo de ejecución y mantenimiento agregado para decidir si conviene incluirlo en el MVP.</td>
+<td>P2, o P0 si se recomienda UI como núcleo / M</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cómo leer las métricas.</strong> La unidad de análisis propuesta es el par criterio–variante. Registrar por separado los defectos detectados y omitidos, los controles correctos señalados como defectuosos, y los pares bloqueados, inconclusos o no cubiertos. Publicar conteos y denominadores junto con cualquier tasa. Un <em>retry</em> conserva el primer resultado. Los veredictos propuestos significan: <em>aprobado</em> cuando las observaciones exigidas satisfacen el oráculo, <em>fallido</em> ante una contradicción observada, <em>bloqueado</em> si un prerrequisito impide ejecutar, <em>inconcluso</em> cuando falta base para decidir y <em>no cubierto</em> cuando todavía no existe una prueba para ese criterio.</p>
+<p><strong>Trazabilidad a comprobar.</strong> Para el efecto lateral del caso guía, el recorrido sería Q2 → criterio «el rechazo conserva disponibilidad» → comparación del estado antes/después → E1 → evidencia de esa corrida → decisión sobre el alcance API. Si la API solo expone el código de respuesta y no permite observar la disponibilidad por un medio aceptado, ese aspecto del criterio queda inconcluso. Guardar el identificador y versión del criterio, prueba, fixture, implementación y corrida permitirá inspeccionar el vínculo.</p>
+<h2 id="5-investigación-y-decisiones-abiertas">5. Investigación y decisiones abiertas</h2>
+<ul>
+<li><strong>Antecedentes.</strong> Examinar Playwright y sus Test Agents, Selenium y Cypress como candidatos de automatización; TestSprite, QA.tech, Momentic, QA Wolf, mabl y Meticulous como alternativas a caracterizar; Sonar como referencia de análisis estático. Comprobar para cada uno qué problema cubre, quién define el oráculo, qué se ejecuta, qué se exporta y qué se paga. Verificar nombre, disponibilidad y condiciones al realizar A2. Indicar «sin evidencia pública suficiente» cuando corresponda.</li>
+<li><strong>Puntos de partida consultados el 07/12/2026.</strong> Para A1, la revisión de Barr et al. introduce el problema de distinguir comportamiento correcto e incorrecto. Para A2 y A5, la documentación de Playwright permite investigar qué contiene una traza y qué se necesita además para emitir un veredicto. <a href="https://doi.org/10.1109/TSE.2014.2372785">The Oracle Problem in Software Testing: A Survey</a> · <a href="https://playwright.dev/docs/trace-viewer">Playwright Trace Viewer</a>.</li>
+<li><strong>Organización Git.</strong> A4 comparará raíz de coordinación con clones independientes, monorepo y submodules. Para la primera opción se evaluarán exclusiones explícitas de carpetas de componentes, manifiesto de URL y revisión, bootstrap repetible y CI de integración contra revisiones fijadas. La prueba de suficiencia será explicar cómo un checkout limpio reproduce una combinación conocida y cómo se integra un cambio transversal. Crear un componente separado requerirá justificar su ciclo de vida.</li>
+<li><strong>Aprendizaje.</strong> Partir de experiencia previa en APIs, desarrollo full-stack y CI. En A1–A3 priorizar oráculos, diseño de casos y medición del verificador. En A4–A5 incorporar aislamiento y reproducibilidad mediante ensayos. Reservar agentes múltiples, análisis de impacto o microVMs para una restricción observada que motive estudiarlos.</li>
+<li><strong>Riesgos iniciales.</strong> Prioridad alta para oráculos derivados del mismo código evaluado (Q2/E1), fallos de entorno confundidos con defectos (Q4/E2) y ejecución con permisos excesivos (Q6/E3). Prioridad media para sobreajuste al corpus propio (A3, separar desarrollo y evaluación), crecimiento del alcance (A6, comparar exclusiones) y costo variable de inferencia (Q5/E4). Son apreciaciones preliminares. A6 registrará causa, probabilidad, impacto, mitigación, estado y evidencia.</li>
+<li><strong>Economía y autonomía.</strong> En A5 se distinguirán gastos monetarios, consumo local y tiempo del desarrollador. Registrar hardware, duración, almacenamiento por corrida y, si aplica, tarifa fechada y uso de tokens. En A6 estimar costo por validación con supuestos explícitos. Una demo reproducible con datos propios puede validar factibilidad técnica; la demanda comercial queda pendiente de evidencia independiente.</li>
+</ul>
+<h2 id="6-cierre-y-revisión">6. Cierre y revisión</h2>
+<p>El discovery podrá cerrarse cuando se pueda responder afirmativamente y con referencia documental a cada condición aplicable.</p>
+<ul>
+<li>¿El dominio tiene límites, actores y al menos un caso cuya expectativa, observación y evidencia pueden explicarse de punta a punta?</li>
+<li>¿Se compararon antecedentes técnicos y comerciales, al menos dos enfoques/MVP y sus límites, con fuentes fechadas?</li>
+<li>¿Se ejecutaron E1 y E2, y los ensayos que sean críticos para el MVP recomendado? ¿Se conocen sus resultados, fallas y condiciones de reproducción?</li>
+<li>¿La evidencia permite sostener que una persona puede validar al menos un MVP con datos y herramientas accesibles, dentro de un costo explicado?</li>
+<li>¿Hay una visión, requerimientos preliminares con origen, estrategia de repositorios, learning path y primer incremento verificable?</li>
+<li>¿Las incertidumbres residuales tienen consecuencia, ensayo o criterio para diferirlas? ¿Riesgos, decisiones y estado del proyecto son coherentes?</li>
+</ul>
+<p>Si una condición crítica falla, registrar qué alternativa queda descartada o qué experimento adicional permitiría revisar el resultado. La aprobación del plan autoriza iniciar A1. Las decisiones posteriores de producto y arquitectura se presentan por separado para aprobación.</p>
+<p><strong>Mantenimiento.</strong> Al terminar una actividad, actualizar el documento de su fila y el estado del proyecto con evidencia obtenida, preguntas pendientes y siguiente dependencia habilitada. Consolidar en el repositorio raíz cuando exista. Los documentos previstos en este plan se crean al producir contenido para ellos.</p>
+</article><nav class="pager" aria-label="Continuar lectura"><a href="project-status.html"><small>Anterior</small>Estado del proyecto</a><a href="problem-definition.html"><small>Siguiente</small>Definición del problema</a></nav><footer>Autonomous Software Verification Platform <span>Discovery · Iteración 0</span></footer></main></div><script src="menu.js"></script></body></html>
