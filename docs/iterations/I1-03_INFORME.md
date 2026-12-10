@@ -8,7 +8,7 @@
 
 ## 1. Declaraciones de alcance y entorno
 
-- **Validación local vs CI remota:** Todas las comprobaciones aprobadas abajo se ejecutaron en la PC Windows del responsable (`Docker 28.4.0`, `Docker Compose v2.39.2-desktop.1`). Los workflows de GitHub Actions fueron validados sintácticamente con `actionlint` localmente; su ejecución en el proveedor remoto queda pendiente del primer push.
+- **Validación local vs CI remota:** Todas las comprobaciones aprobadas abajo se ejecutaron en la PC Windows del responsable (`Docker 28.4.0`, `Docker Compose v2.39.2-desktop.1`). Los workflows de GitHub Actions fueron validados sintácticamente con `actionlint` localmente; la validación remota posterior al primer push está enlazada en el [estado del proyecto](../../PROJECT_STATUS.md).
 - **Repositorio temporal del fixture:** Como los repositorios del responsable no tienen primer commit ni remotos (y no se crearon commits en ellos), el smoke técnico usó un repositorio Git temporal en `%TEMP%` con commit real `381f512ff7fbd0ba05ad78fbdfd68641e534f2f9`. La prueba de checkout limpio y ensamblado por manifiesto usó repositorios bare temporales aislados en `%TEMP%`.
 - **Separación de estado técnico vs cumplimiento del criterio:** El smoke `ok` produjo `execution_status=completed` y `criterion_verdict=passed`; el smoke `mismatch` produjo `execution_status=completed` y `criterion_verdict=failed`, acreditando que la finalización técnica del job es independiente del veredicto funcional/criterio.
 - **Puerto en Windows:** Hyper-V/WinNAT excluye el rango TCP `8080-8179` en este host; se configuró `APP_PORT=8888` en loopback (`127.0.0.1:8888`).

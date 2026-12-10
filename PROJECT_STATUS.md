@@ -14,7 +14,7 @@ En este documento
 
 El producto será una plataforma web adaptada al flujo de cada proyecto. Se prioriza el costo cercano a cero y se excluyen servicios de IA del alcance actual. El objetivo es determinar si una entrega cumple los requerimientos, si está completa frente al alcance acordado y si ofrece la robustez, seguridad y demás atributos de calidad necesarios para su uso. El informe debe mostrar tanto lo comprobado como lo pendiente. La [visión de producto](docs/product/PRODUCT_VISION.md) desarrolla las tres perspectivas y un ejemplo de cancelación de reservas. Los [requerimientos RF-08 a RF-12](docs/product/REQUIREMENTS.md) traducen esta aclaración en capacidades preliminares.
 
-**Cambio respecto del piloto.** E1/E2 midieron únicamente verificación funcional y reproducción. El [ensayo E6](docs/discovery/EXPERIMENTS.md) propone reunir resultados técnicos, funcionales y de seguridad en una misma revisión. Está diseñado y pendiente de ejecución. El sitio y los Markdown incorporan esta actualización. El ZIP corresponde a la entrega original del 07/12.
+**Cambio respecto del piloto.** E1/E2 midieron únicamente verificación funcional y reproducción. El [ensayo E6](docs/discovery/EXPERIMENTS.md) propone reunir resultados técnicos, funcionales y de seguridad en una misma revisión. Está diseñado y pendiente de ejecución. El ZIP corresponde a la entrega original del 07/12.
 
 <a id="revisión-por-sección"></a>
 
@@ -60,7 +60,9 @@ Se abordaron los entregables del plan y se ejecutaron E1 y E2 con un fixture pro
 
 </div>
 
-**Actualizado el 10 de diciembre de 2026.** Iteración 0 revisada y aceptada como base evolutiva para arrancar. **I1-01** e **I1-02** están validadas en diseño. **I1-03** fue ejecutada y validada localmente en la PC del responsable (entorno Docker Compose de 3 repositorios, Laravel 13.46 + Inertia 3.8 + React 19 + Vite 8 + PostgreSQL 18.7, HMR, assets compilados, smoke técnico, persistencia tras recreación de contenedores, Playwright E2E, backup/restore, checkout limpio y scanners CI con excepción temporal autorizada en `.trivyignore` hasta `2027-01-10` para `tar@7.5.22` en `npm` global de `asvp-node:local`), quedando pendiente la ejecución remota en GitHub Actions tras el primer push. Las tareas pendientes son [I1-04, implementación del flujo](docs/product/ROADMAP.md#i1-04), e [I1-05, revisión de la demo y cierre](docs/product/ROADMAP.md#i1-05).
+**Actualizado el 10 de diciembre de 2026.** Iteración 0 revisada y aceptada como base evolutiva. **I1-01** e **I1-02** están validadas en diseño. **I1-03** tiene el entorno Docker Compose y la validación técnica local informados, con smoke, persistencia tras recrear contenedores, Playwright E2E, backup y restauración. GitHub Actions registró ejecuciones exitosas de las CI principales de [raíz](https://github.com/CristianAndresHerrmann/asvp-local-environment/actions/runs/48528709769), [backend](https://github.com/CristianAndresHerrmann/asvp-backend/actions/runs/48528552430) y [frontend](https://github.com/CristianAndresHerrmann/asvp-frontend/actions/runs/48527703243). Para cerrar I1 sigue pendiente la demo de producto de [I1-04](docs/product/ROADMAP.md#i1-04) y su revisión en [I1-05](docs/product/ROADMAP.md#i1-05).
+
+El [plan propuesto de I2](docs/iterations/I2_PLAN_DEL_INCREMENTO.md) define cómo evaluar una misma revisión con pruebas funcionales y técnicas, controles de autorización y hallazgos de dependencias. E6 y la evaluación ampliada de A3 siguen pendientes de ejecución.
 
 - **Informe de I1-03:** [I1-03_INFORME.md](docs/iterations/I1-03_INFORME.md) · [TECHNOLOGY_VERSIONS.md](docs/architecture/TECHNOLOGY_VERSIONS.md) · [CI_POLICY.md](docs/architecture/CI_POLICY.md)
 

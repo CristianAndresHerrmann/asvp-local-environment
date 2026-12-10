@@ -42,7 +42,7 @@
 
 **Continuidad después del MVP.** El stack se elige para sostener I1 e I2 y seguir en uso después. Una migración es una posibilidad posterior al MVP, condicionada a evidencia de saturación, nuevas necesidades de aislamiento o consumidores externos. Primero se evalúa un cambio acotado en el componente afectado. Se conservan los contratos de criterios, corridas y evidencia para que esa decisión pueda tomarse sin reescribir el dominio completo.
 
-**Validación pendiente en I1-03.** Desde un checkout limpio con Docker, construir el entorno, instalar dependencias, aplicar migraciones y levantar web, worker, base y fixture. Hacer una corrida de prueba que vincule commit, criterio y evidencia. Recrear los contenedores y comprobar que el historial y la evidencia siguen disponibles. [Roadmap de I1](../product/ROADMAP.md)
+**Validación de I1-03.** El [informe técnico](../iterations/I1-03_INFORME.md) documenta la construcción desde limpio, el smoke y la persistencia tras recrear los contenedores. La demo del recorrido de producto sigue en [I1-04](../product/ROADMAP.md#i1-04).
 
 <a id="d-03-precision-repositorios"></a>
 
