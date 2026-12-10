@@ -7,7 +7,7 @@
     "backend": {
       "path": "backend",
       "repository_url": "https://github.com/CristianAndresHerrmann/asvp-backend.git",
-      "commit": "e1d53fc937d65c9339b35da097465bf4012ae9e8"
+      "commit": "89befc31d7a4da4d0fd3bb76cf4a9d9ca1f7a826"
     },
     "frontend": {
       "path": "frontend",
