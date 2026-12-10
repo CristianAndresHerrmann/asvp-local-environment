@@ -35,6 +35,8 @@ En Windows también puede usarse `py -3.12` en lugar de `python`. Se necesita pe
 
 ## Ensayo propuesto tras la aclaración de alcance · 08/12/2026
 
+<a id="e6"></a>
+
 **E6 · Informe de calidad de una misma revisión · Pendiente de ejecución.** Hipótesis: el revisor puede distinguir un incumplimiento de negocio, una regresión técnica y una señal de seguridad aun cuando otras comprobaciones pasen. Usar un fixture propio con dos roles ficticios y una operación repetible. Fijar antes las expectativas para permiso, rechazo sin cambio de estado y repetición sin doble efecto. Importar la salida de una suite técnica y un reporte de dependencias de ejemplo con revisión identificada. Reservar también un reporte de otra revisión como control.
 
 Medir coincidencia por obligación, controles sin evidencia y hallazgos atribuidos a la revisión equivocada. Éxito propuesto: cada resultado apunta al criterio o política y a la versión correcta, un resultado favorable no oculta otro adverso y una coincidencia de dependencia conserva su condición de pendiente hasta revisar aplicabilidad. Un reporte de otra revisión debe quedar identificado como tal. E1/E2 siguen siendo evidencia del piloto funcional. E6 verifica la utilidad del informe ampliado y no acredita cobertura integral de ciberseguridad.

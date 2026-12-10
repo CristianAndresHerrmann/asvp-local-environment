@@ -1,0 +1,35 @@
+{
+  "Proyecto": {
+    "index.html": "docs/README.md",
+    "project-status.html": "PROJECT_STATUS.md",
+    "product-vision.html": "docs/product/PRODUCT_VISION.md",
+    "requirements.html": "docs/product/REQUIREMENTS.md",
+    "mvp-definition.html": "docs/product/MVP_DEFINITION.md",
+    "roadmap.html": "docs/product/ROADMAP.md"
+  },
+  "Incrementos": {
+    "i1-01-plan-de-verificacion.html": "docs/iterations/I1-01_PLAN_DE_VERIFICACION.md",
+    "i1-02-flujo-de-verificacion.html": "docs/iterations/I1-02_FLUJO_DE_VERIFICACION.md",
+    "i1-03-informe.html": "docs/iterations/I1-03_INFORME.md",
+    "i2-plan-del-incremento.html": "docs/iterations/I2_PLAN_DEL_INCREMENTO.md"
+  },
+  "Arquitectura y operación": {
+    "decisions.html": "docs/architecture/DECISIONS.md",
+    "technology-versions.html": "docs/architecture/TECHNOLOGY_VERSIONS.md",
+    "ci-policy.html": "docs/architecture/CI_POLICY.md",
+    "bootstrap-powershell.html": "docs/operations/BOOTSTRAP_POWERSHELL.md",
+    "backup-restore.html": "docs/operations/BACKUP_RESTORE.md",
+    "documentacion-y-publicacion.html": "docs/operations/DOCUMENTACION_Y_PUBLICACION.md"
+  },
+  "Discovery": {
+    "discovery-plan.html": "docs/discovery/DISCOVERY_PLAN.md",
+    "problem-definition.html": "docs/discovery/PROBLEM_DEFINITION.md",
+    "state-of-the-art.html": "docs/discovery/STATE_OF_THE_ART.md",
+    "competitive-analysis.html": "docs/discovery/COMPETITIVE_ANALYSIS.md",
+    "benchmarks.html": "docs/quality/BENCHMARKS.md",
+    "experiments.html": "docs/discovery/EXPERIMENTS.md",
+    "technical-exploration.html": "docs/discovery/TECHNICAL_EXPLORATION.md",
+    "feasibility-and-risks.html": "docs/discovery/FEASIBILITY_AND_RISKS.md",
+    "learning-path.html": "docs/discovery/LEARNING_PATH.md"
+  }
+}

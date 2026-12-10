@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>$title · ASVP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip">Ir al contenido</a>
+  <header>
+    <a class="brand" href="index.html"><span class="brandicon" aria-hidden="true"><i></i><i></i><i></i></span> ASVP</a>
+    <span class="head-label">Documentación</span>
+    <div class="head-end"><span class="privacy">Acceso privado</span><button id="menu" aria-expanded="false" aria-controls="side">Índice</button></div>
+  </header>
+  <div class="layout">
+    <aside id="side"><div class="side-title">ASVP</div><nav aria-label="Documentos">$navigation</nav></aside>
+    <main id="main" tabindex="-1">
+      $breadcrumb
+      <article>
+        $article
+      </article>
+      <footer>Autonomous Software Verification Platform <span>Fuente <a href="$commit_url"><code>$short_commit</code></a></span></footer>
+    </main>
+  </div>
+  <script src="menu.js"></script>
+</body>
+</html>

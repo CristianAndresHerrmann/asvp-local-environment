@@ -1,11 +1,13 @@
 # Documentación de ASVP
 
-Para iniciar I1-03, leé [estado del proyecto](../PROJECT_STATUS.md), [decisión D-05](architecture/DECISIONS.md#d-05-stack), [roadmap](product/ROADMAP.md), [I1-01](iterations/I1-01_PLAN_DE_VERIFICACION.md) e [I1-02](iterations/I1-02_FLUJO_DE_VERIFICACION.md). El [prompt de I1-03](iterations/ASVP_I1-03_Antigravity.md) reúne la tarea, las versiones de partida y las verificaciones del bootstrap. Su disposición de tres repositorios refleja la instrucción posterior a la propuesta D-03.
+El [estado del proyecto](../PROJECT_STATUS.md) resume la evidencia disponible y las tareas pendientes. El [roadmap](product/ROADMAP.md) muestra la secuencia de incrementos.
 
-- [Discovery](discovery/DISCOVERY_PLAN.md) reúne el problema, los antecedentes, la exploración técnica, la viabilidad, los riesgos y los experimentos.
-- [Producto y requerimientos](product/PRODUCT_VISION.md) reúne la visión, los requerimientos, el MVP y el roadmap.
-- [Protocolo de evaluación](quality/BENCHMARKS.md) y [piloto de reservas](../experiments/reservas/) conservan el diseño y la evidencia de Discovery.
-- [Copia navegable del Site](reference/site/index.html) incluye las páginas originales y los anexos. Abrí el HTML localmente. Los enlaces a proveedores externos requieren conexión.
-- [Prompt original de Discovery](reference/PROMPT_DISCOVERY_ORIGINAL.txt) conserva el encargo histórico.
+- **Producto** · [Visión](product/PRODUCT_VISION.md), [requerimientos](product/REQUIREMENTS.md) y [MVP](product/MVP_DEFINITION.md).
+- **Iteración 1** · [Plan de verificación](iterations/I1-01_PLAN_DE_VERIFICACION.md), [diseño del flujo](iterations/I1-02_FLUJO_DE_VERIFICACION.md) e [informe técnico del entorno](iterations/I1-03_INFORME.md).
+- **Iteración 2** · [Plan propuesto, casos de aceptación y criterios de cierre](iterations/I2_PLAN_DEL_INCREMENTO.md).
+- **Arquitectura y operación** · [Decisiones](architecture/DECISIONS.md), [versiones](architecture/TECHNOLOGY_VERSIONS.md), [CI](architecture/CI_POLICY.md), [bootstrap](operations/BOOTSTRAP_POWERSHELL.md) y [publicación de documentación](operations/DOCUMENTACION_Y_PUBLICACION.md).
+- **Discovery y evidencia** · [Plan](discovery/DISCOVERY_PLAN.md), [protocolo de evaluación](quality/BENCHMARKS.md), [experimentos](discovery/EXPERIMENTS.md) y [piloto de reservas](../experiments/reservas/).
 
-El estado, las decisiones, el roadmap, la exploración técnica y el diseño I1-02 se tomaron del Site y se exportaron de HTML a Markdown. La copia navegable corresponde al commit 739a13a3199f64bbcabdf62d59aeb101173db3c9 del Site. La documentación previa indica el punto de partida del proyecto. El prompt de I1-03 describe trabajo pendiente de ejecución.
+## Referencias históricas
+
+La [copia navegable original](reference/site/index.html) corresponde al commit del Site `739a13a3199f64bbcabdf62d59aeb101173db3c9`. También se conservan el [prompt de Discovery](reference/PROMPT_DISCOVERY_ORIGINAL.txt) y el [prompt inicial de I1-03](iterations/ASVP_I1-03_Antigravity.md).
