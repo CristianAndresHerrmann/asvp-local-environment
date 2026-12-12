@@ -42,3 +42,7 @@ Solo se requieren **Git**, **Docker Desktop con plugin Docker Compose**, **Power
 - [Guía de bootstrap en PowerShell](docs/operations/BOOTSTRAP_POWERSHELL.md)
 - [Backup y restauración](docs/operations/BACKUP_RESTORE.md)
 - [Informe de validación I1-03](docs/iterations/I1-03_INFORME.md)
+
+## Asistentes de desarrollo
+
+[Skills de ASVP](.agents/README.md) para refinar requerimientos, planificar, implementar, revisar y verificar aceptación desde la raíz del entorno.
