@@ -5,6 +5,7 @@
 # Environment and secrets
 .env
 .env.*.local
+/docker/nginx/certs/
 
 # Generated reports, artifacts, and local backups
 /artifacts/

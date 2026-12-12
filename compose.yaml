@@ -66,6 +66,7 @@ services:
     ports:
       - "127.0.0.1:${APP_PORT:-8888}:8080"
     environment:
+      APP_URL: ${APP_URL:-https://asvp.local.com}
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: "5432"
@@ -109,6 +110,7 @@ services:
     restart: unless-stopped
     command: ["php", "artisan", "queue:work", "database", "--sleep=1", "--tries=3", "--timeout=30", "--verbose"]
     environment:
+      APP_URL: ${APP_URL:-https://asvp.local.com}
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: "5432"
@@ -144,9 +146,9 @@ services:
       - "127.0.0.1:${VITE_PORT:-5173}:5173"
     environment:
       VITE_HOT_FILE: /shared/runtime/hot
-      VITE_DEV_SERVER_URL: http://127.0.0.1:${VITE_PORT:-5173}
+      VITE_DEV_SERVER_URL: ${VITE_DEV_SERVER_URL:-https://vite.local.com}
       VITE_USE_POLLING: "true"
-      APP_URL: http://127.0.0.1:${APP_PORT:-8888}
+      APP_URL: ${APP_URL:-https://asvp.local.com}
     volumes:
       - ./frontend:/app
       - asvp_frontend_node_modules:/app/node_modules
@@ -189,6 +191,40 @@ services:
     depends_on:
       web:
         condition: service_healthy
+    networks:
+      - asvp_net
+
+  proxy:
+    build:
+      context: ./docker/nginx
+    image: asvp-nginx:local
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    ports:
+      - "127.0.0.1:${PROXY_HTTP_PORT:-80}:8080"
+      - "127.0.0.1:${PROXY_HTTPS_PORT:-443}:8443"
+    volumes:
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./docker/nginx/snippets:/etc/nginx/snippets:ro
+      - ./docker/nginx/certs:/etc/nginx/certs:ro
+      - ./docs/reference/site:/usr/share/nginx/docs:ro
+    depends_on:
+      web:
+        condition: service_healthy
+      fixture:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/proxy-healthz >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - asvp_net
 

@@ -47,6 +47,11 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "${rootPath}\.tr
     image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --ignorefile /work/.trivyignore asvp-node:local
 if ($LASTEXITCODE -ne 0) { throw "trivy image failed for asvp-node:local" }
 
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock `
+    aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 `
+    image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed asvp-nginx:local
+if ($LASTEXITCODE -ne 0) { throw "trivy image failed for asvp-nginx:local" }
+
 Write-Output "=== [4/6] Backend QA & Pest ==="
 docker compose run --rm --no-deps web sh -c "
   composer validate --strict &&
@@ -74,9 +79,13 @@ docker compose --profile dev run --rm --no-deps vite sh -c "
 if ($LASTEXITCODE -ne 0) { throw "Frontend QA failed" }
 
 Write-Output "=== [6/6] Integration Smoke, Persistence & Playwright E2E ==="
+if (-not (Test-Path "docker/nginx/certs/local.com.crt")) {
+    & "$PSScriptRoot\setup-tls.ps1" -NoHostInstall
+    if ($LASTEXITCODE -ne 0) { throw "TLS certificate generation failed" }
+}
 docker compose --profile tools run --rm frontend-build
 if ($LASTEXITCODE -ne 0) { throw "frontend-build failed" }
-docker compose up -d postgres fixture web worker
+docker compose up -d postgres fixture web worker proxy
 if ($LASTEXITCODE -ne 0) { throw "compose up failed" }
 & "$PSScriptRoot\test-persistence.ps1"
 if ($LASTEXITCODE -ne 0) { throw "test-persistence failed" }

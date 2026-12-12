@@ -33,3 +33,26 @@ netsh interface ipv4 show excludedportrange protocol=tcp
 ```
 
 El proyecto usa por defecto `APP_PORT=8888` en `.env.example` (`http://127.0.0.1:8888`) y `VITE_PORT=5173` (`http://127.0.0.1:5173`), ambos ligados exclusivamente a loopback `127.0.0.1`.
+
+## 4. Certificados TLS y Virtual Hosts (`*.local.com`)
+
+El servicio `proxy` (Nginx unprivileged) publica puertos `80` y `443` en `127.0.0.1` con redirección `301` de HTTP a HTTPS y certificados X.509 v3 locales emitidos por `ASVP Local Development Root CA`:
+
+| Virtual Host | Servicio |
+|---|---|
+| `https://asvp.local.com` | Aplicación web Laravel + Inertia + React (`web:8080`) |
+| `https://vite.local.com` | Servidor Vite HMR con WSS (`vite:5173`, perfil `dev`) |
+| `https://fixture.local.com` | Fixture técnico local (`fixture:8090`) |
+| `https://docs.local.com` | Documentación de referencia (`docs/reference/site`) |
+
+Para generar los certificados, confiar en la CA raíz en Windows y agregar las entradas al archivo `hosts`, ejecutá una única vez como **Administrador**:
+
+```powershell
+./scripts/setup-tls.ps1
+```
+
+Para generar únicamente los archivos de certificado (sin modificar `Cert:\LocalMachine\Root` ni `hosts`, útil en CI), usá:
+
+```powershell
+./scripts/setup-tls.ps1 -NoHostInstall
+```

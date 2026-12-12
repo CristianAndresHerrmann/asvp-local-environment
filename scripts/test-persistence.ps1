@@ -53,7 +53,7 @@ try {
     docker compose --profile dev --profile e2e down
     if ($LASTEXITCODE -ne 0) { throw "docker compose down failed" }
 
-    docker compose up -d postgres fixture web worker
+    docker compose up -d postgres fixture web worker proxy
     if ($LASTEXITCODE -ne 0) { throw "docker compose up -d failed" }
 
     # Wait for web healthcheck

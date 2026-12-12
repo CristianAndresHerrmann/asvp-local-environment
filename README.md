@@ -30,6 +30,23 @@ Solo se requieren **Git**, **Docker Desktop con plugin Docker Compose**, **Power
 ./scripts/validate-ci.ps1
 ```
 
+## HTTPS y Virtual Hosts locales (`*.local.com`)
+
+El proxy inverso Nginx expone todos los servicios HTTP mediante HTTPS (`TLSv1.2`/`TLSv1.3`) con redirección automática desde HTTP (`80` → `443`):
+
+- `https://asvp.local.com` → aplicación web principal (Laravel + Inertia + React)
+- `https://vite.local.com` → servidor Vite HMR (`-Dev`)
+- `https://fixture.local.com` → fixture técnico local
+- `https://docs.local.com` → sitio estático de documentación de referencia
+
+Para generar los certificados locales, instalar la CA raíz (`ASVP Local Development Root CA`) en el almacén de confianza de Windows y registrar los dominios en `hosts`, ejecutá en PowerShell como **Administrador**:
+
+```powershell
+./scripts/setup-tls.ps1
+```
+
+En entornos headless/CI (o sin elevación) podés generar solo los certificados con `./scripts/setup-tls.ps1 -NoHostInstall`.
+
 > [!NOTE]
 > En Windows, Hyper-V/WinNAT suele excluir el rango TCP `8080-8179`. Por defecto `.env.example` configura `APP_PORT=8888` en loopback (`http://127.0.0.1:8888`). Podés ajustarlo en `.env`.
 
