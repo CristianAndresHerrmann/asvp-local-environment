@@ -1,11 +1,11 @@
 # Actualizar y publicar la documentación
 
-La versión vigente se mantiene en Markdown en `asvp-local-environment`. El Site privado se genera a partir de un commit integrado del repo raíz. El enlace «Fuente» en las páginas generadas identifica el commit publicado.
+La versión vigente se mantiene en Markdown en `asvp-local-environment`. El Site privado se genera a partir de un commit integrado en `development` del repo raíz. El enlace «Fuente» en las páginas generadas identifica el commit publicado.
 
 1. Desde el chat o el desarrollo local, consultar `PROJECT_STATUS.md` y los documentos afectados. Registrar decisiones acordadas, propuestas y resultados con su evidencia.
-2. Abrir un PR en el repo raíz para actualizar los Markdown. Si el cambio nace en backend o frontend, enlazar el PR de implementación.
+2. Abrir un PR a `development` en el repo raíz para actualizar los Markdown. Si el cambio nace en backend o frontend, enlazar el PR de implementación.
 3. Integrar el PR después de validar el build documental. En Work, cargar el commit integrado, generar la carpeta del Site, actualizar el Site existente y verificar que el enlace «Fuente» coincida con el SHA de GitHub.
-4. Para traer lo acordado desde Windows, ejecutar `git pull --ff-only` en la rama principal del repo raíz.
+4. Para traer lo acordado desde Windows, ejecutar `git pull --ff-only` en `development` del repo raíz.
 
 ## Generar y verificar
 
@@ -22,4 +22,4 @@ Para publicar una página nueva, agregar su ruta a `docs/publishing/pages.json`.
 
 ## Publicar desde Work
 
-Pedir «Publicá la documentación de ASVP desde el último commit integrado del repo raíz». Work genera el sitio desde ese SHA y usa el flujo de publicación del Site existente, con su audiencia actual. Si se corrige un documento desde el chat, la edición se integra primero en GitHub. La publicación se completa cuando el Site muestra el SHA de origen en «Fuente».
+Pedir «Publicá la documentación de ASVP desde el último commit integrado en `development` del repo raíz». Work genera el sitio desde ese SHA y usa el flujo de publicación del Site existente, con su audiencia actual. Si se corrige un documento desde el chat, la edición se integra primero en GitHub. La publicación se completa cuando el Site muestra el SHA de origen en «Fuente».

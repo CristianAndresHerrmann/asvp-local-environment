@@ -14,6 +14,10 @@ Siguiendo la instrucción del responsable posterior a la propuesta [D-03](docs/a
 
 Solo se requieren **Git**, **Docker Desktop con plugin Docker Compose**, **PowerShell** y un navegador web. PHP, Composer, Node.js, npm, migraciones, linters, scanners y navegadores de prueba corren en contenedores.
 
+## Flujo de ramas
+
+En los tres repos, creá las ramas de tarea desde `development` y abrí los PR con esa rama como base. `master` recibe las releases promocionadas desde `development`. Las pruebas previas combinan Docker Compose local y CI. El despliegue de la aplicación, cuando se configure, usará un único entorno desde `master`. [Flujo de ramas y releases](docs/architecture/CI_POLICY.md#flujo-de-ramas-y-releases)
+
 ## Arranque rápido (PowerShell)
 
 ```powershell
