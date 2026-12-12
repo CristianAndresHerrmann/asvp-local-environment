@@ -16,7 +16,7 @@ Siguiendo el diseño de I1-03, cada repositorio Git independiente posee su propi
 - La raíz es dueña de `docker/php/Dockerfile` (`asvp-php:local`) y `docker/node/Dockerfile` (`asvp-node:local`), y aplica los controles de `trivy config` y `trivy image` en su CI.
 - Todas las imágenes base y herramientas en contenedores se fijan por **tag concreto + digest SHA-256**.
 - Todas las GitHub Actions se fijan por **SHA de commit completo de 40 caracteres**.
-- El manifiesto `manifest/components.json` prohíbe ramas flotantes (`allow_floating_refs: false`). Para probar un cambio candidato de `backend` o `frontend`, se abre una PR en la raíz actualizando el SHA candidato en `manifest/components.json` junto al SHA fijado del otro componente.
+- El manifiesto `manifest/components.json` prohíbe ramas flotantes (`allow_floating_refs: false`). Para probar un cambio candidato de `backend` o `frontend`, se abre un PR a `development` en la raíz actualizando el SHA candidato en `manifest/components.json` junto al SHA fijado del otro componente.
 
 ## 3. Permiso mínimo para repositorios privados
 
@@ -32,6 +32,20 @@ Siguiendo el diseño de I1-03, cada repositorio Git independiente posee su propi
 5. **Protecciones de rama disponibles:**
    - En repositorios **públicos** de plan gratuito GitHub Free: están disponibles *Require a pull request before merging*, *Require status checks to pass before merging* (con los checks de cada workflow) y *Do not allow bypassing* / Rulesets.
    - En repositorios **privados** en plan GitHub Free personal: las protecciones de rama clásicas y Rulesets con status checks requeridos tienen restricciones frente a GitHub Pro/Team (algunas reglas requieren repositorio público o plan pago). Mientras los repos sean privados en plan gratuito, ejecutar `./scripts/validate-ci.ps1` localmente antes de cada merge/push y revisar el estado de Actions tras el push.
+
+### Flujo de ramas y releases
+
+| Rama | Uso |
+| --- | --- |
+| `development` | Base de las ramas de tarea y destino de sus PR en raíz, backend y frontend. |
+| `master` | Rama de releases. Recibe PR de promoción desde `development` cuando se decide publicar una versión. |
+
+1. Desde la raíz, revisá el estado Git de cada repo afectado. Traé los cambios de `origin` y creá la rama de tarea desde `origin/development`. Si la tarea abarca varios repos, podés usar el mismo nombre de rama en cada uno.
+2. Abrí cada PR con base `development`. Validá el cambio en Docker Compose local y revisá la CI del repo. Cuando cambien componentes, la CI de integración del repo raíz valida su combinación mediante los SHAs candidatos en `manifest/components.json`.
+3. Después de integrar los PR de componentes, verificá que el manifiesto del repo raíz apunte a las revisiones integradas. Si el merge cambió algún SHA, actualizalo en el PR de raíz y volvé a ejecutar la CI de integración antes de fusionarlo.
+4. Para publicar una versión, promocioná los componentes que cambiaron y después el repo raíz. Verificá que el manifiesto identifique los commits revisados de la release. Cuando se implemente el deploy, el único entorno desplegado de la aplicación usará la revisión de release de `master` del repo raíz y los SHAs fijados en su manifiesto.
+
+El entorno Docker local y GitHub Actions cubren la validación previa. Una rama o un entorno `staging` se podrá evaluar si surge una necesidad concreta de preproducción.
 
 ## 5. Cuotas y retención
 
