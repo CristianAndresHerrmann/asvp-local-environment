@@ -184,7 +184,7 @@ services:
     build:
       context: ./docker/docs
     image: asvp-docs:local
-    user: "101:101"
+    user: "1001:1001"
     read_only: true
     cap_drop:
       - ALL
