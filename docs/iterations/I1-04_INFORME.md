@@ -4,6 +4,9 @@
 **Alcance:** Implementación de punta a punta del flujo web de verificación (`I1-02`) sobre el entorno reproducible Docker Compose (`I1-03`), cubriendo el caso `CUP-01` (`I1-01`), entrada manual vs ticket/documento comparables, detección de efecto indebido (`ARS 8.000`), estados parciales/bloqueos, importación de evidencia de suite técnica con verificación estricta de commit, regresión `10/10` de reservas sobre el mismo clasificador central (`RNF-06`), persistencia tras recrear contenedores y pruebas E2E en Playwright.  
 **Estado general:** **Validado localmente en Docker Compose sobre las ramas de tarea `feat/i1-04-web-verification`** (previo a PR/merge a `development` y fijación de SHAs definitivos en [manifest/components.json](../../manifest/components.json)).
 
+> [!NOTE]
+> **Actualización de integración (15–16/12/2026):** `I1-04` fue integrado en `development` (`backend=88153bbb...`, `frontend=ac883d4a...`) y fijado en [manifest/components.json](../../manifest/components.json). La auditoría posterior a la integración y el cierre del incremento figuran en [I1-05_INFORME.md](I1-05_INFORME.md).
+
 ---
 
 ## 1. Revisiones y alcance comprobado
