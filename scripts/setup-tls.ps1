@@ -18,8 +18,9 @@ $domains = @(
     "asvp.local.com",
     "vite.local.com",
     "fixture.local.com",
-    "docs.local.com"
+    "docs.asvp.local.com"
 )
+$requiredSans = $domains + @("*.local.com")
 
 function Resolve-OpenSslBinary {
     $cmd = Get-Command openssl -ErrorAction SilentlyContinue
@@ -48,6 +49,35 @@ function Invoke-OpenSsl {
     }
 }
 
+function Test-OpenSslOk {
+    param(
+        [string]$Binary,
+        [string[]]$Arguments
+    )
+    & $Binary @Arguments 2>$null | Out-Null
+    return ($LASTEXITCODE -eq 0)
+}
+
+function Get-MissingServerSans {
+    param(
+        [string]$Binary,
+        [string]$CertPath,
+        [string[]]$ExpectedSans
+    )
+    $sanOutput = (& $Binary x509 -in $CertPath -noout -ext subjectAltName 2>$null) -join "`n"
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($sanOutput)) {
+        return $ExpectedSans
+    }
+    $missing = @()
+    foreach ($san in $ExpectedSans) {
+        $pattern = "(?<![A-Za-z0-9.-])DNS:$([regex]::Escape($san))(?![A-Za-z0-9.-])"
+        if ($sanOutput -notmatch $pattern) {
+            $missing += $san
+        }
+    }
+    return $missing
+}
+
 if ($InstallOnly) {
     if (-not (Test-Path $caCrtPath) -or -not (Test-Path $serverCrtPath)) {
         throw "Certificates not found in $certsDir. Run setup-tls.ps1 without -InstallOnly first."
@@ -60,9 +90,37 @@ if ($InstallOnly) {
     $caExists = (Test-Path $caKeyPath) -and (Test-Path $caCrtPath)
     $serverExists = (Test-Path $serverKeyPath) -and (Test-Path $serverCrtPath)
 
-    if (-not $Force -and $caExists -and $serverExists) {
-        Write-Output "[tls] Certificates already exist in $certsDir (use -Force to regenerate)."
+    $caValid = $false
+    if ($caExists) {
+        $caValid = Test-OpenSslOk -Binary $openssl -Arguments @("x509", "-in", $caCrtPath, "-noout", "-checkend", "86400")
+    }
+
+    $serverValid = $false
+    $missingSans = @()
+    $serverReason = ""
+    if ($caValid -and $serverExists) {
+        $chainOk = Test-OpenSslOk -Binary $openssl -Arguments @("verify", "-CAfile", $caCrtPath, $serverCrtPath)
+        $notExpiring = Test-OpenSslOk -Binary $openssl -Arguments @("x509", "-in", $serverCrtPath, "-noout", "-checkend", "86400")
+        $missingSans = Get-MissingServerSans -Binary $openssl -CertPath $serverCrtPath -ExpectedSans $requiredSans
+        if ($chainOk -and $notExpiring -and $missingSans.Count -eq 0) {
+            $serverValid = $true
+        } elseif (-not $chainOk) {
+            $serverReason = "server certificate does not chain to current Root CA"
+        } elseif (-not $notExpiring) {
+            $serverReason = "server certificate is expired or expires within 24 hours"
+        } else {
+            $serverReason = "server certificate is missing required SANs: $($missingSans -join ', ')"
+        }
+    } elseif ($caValid) {
+        $serverReason = "server certificate or key does not exist"
+    }
+
+    if (-not $Force -and $caValid -and $serverValid) {
+        Write-Output "[tls] Certificates already exist and cover all required SANs in $certsDir (use -Force to regenerate)."
     } else {
+        if (-not $Force -and $caValid -and $serverReason) {
+            Write-Output "[tls] Regenerating server certificate ($serverReason)..."
+        }
         $tempId = [guid]::NewGuid().ToString("N").Substring(0, 8)
         $caCnfPath = Join-Path ([System.IO.Path]::GetTempPath()) "asvp-ca-$tempId.cnf"
         $srvCnfPath = Join-Path ([System.IO.Path]::GetTempPath()) "asvp-srv-$tempId.cnf"
@@ -120,12 +178,12 @@ subjectAltName = @alt_names
 DNS.1 = asvp.local.com
 DNS.2 = vite.local.com
 DNS.3 = fixture.local.com
-DNS.4 = docs.local.com
+DNS.4 = docs.asvp.local.com
 DNS.5 = *.local.com
 "@
             Set-Content -Path $srvCnfPath -Value $srvCnf -Encoding Ascii
 
-            if ($Force -or -not $caExists) {
+            if ($Force -or -not $caValid) {
                 Write-Output "[tls] Generating ASVP Local Development Root CA (RSA 4096, 3650 days)..."
                 Invoke-OpenSsl -Binary $openssl -Arguments @("genrsa", "-out", $caKeyPath, "4096")
                 Invoke-OpenSsl -Binary $openssl -Arguments @(
@@ -136,10 +194,10 @@ DNS.5 = *.local.com
                     "-config", $caCnfPath
                 )
             } else {
-                Write-Output "[tls] Reusing existing Root CA in $certsDir"
+                Write-Output "[tls] Reusing existing valid Root CA in $certsDir"
             }
 
-            Write-Output "[tls] Generating SAN server certificate for *.local.com (RSA 2048, 365 days)..."
+            Write-Output "[tls] Generating SAN server certificate for ASVP local domains (RSA 2048, 365 days)..."
             Invoke-OpenSsl -Binary $openssl -Arguments @("genrsa", "-out", $serverKeyPath, "2048")
             Invoke-OpenSsl -Binary $openssl -Arguments @(
                 "req", "-new",
@@ -205,8 +263,13 @@ foreach ($domain in $domains) {
     }
 }
 
-if ($alreadyTrusted -and $hostsMissing.Count -eq 0) {
-    Write-Output "[tls] Root CA is already trusted and all ASVP *.local.com domains are present in hosts."
+$beginMarker = "# BEGIN ASVP LOCAL DOMAINS"
+$endMarker = "# END ASVP LOCAL DOMAINS"
+$pattern = "(?ms)\r?\n?$([regex]::Escape($beginMarker)).*?$([regex]::Escape($endMarker))\r?\n?"
+$hasObsoleteDocsEntry = ($hostsRaw -match $pattern) -and ($Matches[0] -match '(?m)^\s*127\.0\.0\.1\s+.*\bdocs\.local\.com\b')
+
+if ($alreadyTrusted -and $hostsMissing.Count -eq 0 -and -not $hasObsoleteDocsEntry) {
+    Write-Output "[tls] Root CA is already trusted and all ASVP local domains are present in hosts."
     exit 0
 }
 
@@ -230,18 +293,8 @@ if (-not $alreadyTrusted) {
     Write-Output "[tls] ASVP Root CA ($thumbprint) is already trusted."
 }
 
-$beginMarker = "# BEGIN ASVP LOCAL DOMAINS"
-$endMarker = "# END ASVP LOCAL DOMAINS"
-$blockLines = @(
-    $beginMarker
-    "127.0.0.1 asvp.local.com"
-    "127.0.0.1 vite.local.com"
-    "127.0.0.1 fixture.local.com"
-    "127.0.0.1 docs.local.com"
-    $endMarker
-) -join "`r`n"
+$blockLines = (@($beginMarker) + ($domains | ForEach-Object { "127.0.0.1 $_" }) + @($endMarker)) -join "`r`n"
 
-$pattern = "(?ms)\r?\n?$([regex]::Escape($beginMarker)).*?$([regex]::Escape($endMarker))\r?\n?"
 $cleanedHosts = [regex]::Replace($hostsRaw, $pattern, "").TrimEnd("`r", "`n")
 $newHosts = if ([string]::IsNullOrWhiteSpace($cleanedHosts)) {
     $blockLines + "`r`n"
@@ -250,8 +303,8 @@ $newHosts = if ([string]::IsNullOrWhiteSpace($cleanedHosts)) {
 }
 
 Set-Content -Path $hostsPath -Value $newHosts -Encoding Ascii -NoNewline
-Write-Output "[tls] Updated $hostsPath with ASVP *.local.com entries."
+Write-Output "[tls] Updated $hostsPath with ASVP local domain entries."
 
 ipconfig /flushdns | Out-Null
-Write-Output "[tls] Flushed Windows DNS cache. Browsers will now trust https://asvp.local.com."
+Write-Output "[tls] Flushed Windows DNS cache. Browsers will now trust https://asvp.local.com and https://docs.asvp.local.com."
 exit 0

@@ -6,15 +6,15 @@ Siguiendo el diseño de I1-03, cada repositorio Git independiente posee su propi
 
 - **`backend/.github/workflows/ci.yml`** (`pull_request`; `push` en `development` y `master`): `actionlint`, `gitleaks`, build de imagen PHP 8.5.13 + Composer 2.11.4, `composer validate --strict`, `composer install`, `composer check-platform-reqs`, `composer audit --locked`, `pint --test`, `phpstan analyse`, `pest --coverage` contra PostgreSQL 18.7 (`asvp_test`), retención de `clover.xml` por 14 días.
 - **`frontend/.github/workflows/ci.yml`** (`pull_request`; `push` en `development` y `master`): `actionlint`, `gitleaks`, `npm ci`, `tsc --noEmit`, `eslint`, `prettier --check`, `vitest run --coverage`, `npm run build` autónomo (sin Laravel), `npm audit --audit-level=high`, retención de cobertura y `manifest.json` por 14 días.
-- **`.github/workflows/ci.yml`** (raíz, `pull_request`; `push` en `development` y `master`): `actionlint`, `gitleaks`, `validate-manifest.ps1 -Strict`, `docker compose config --quiet`, `trivy config`, ensamblado de revisiones exactas (`assemble-components.ps1`), `bootstrap.ps1`, `trivy image` sobre `asvp-php:local` y `asvp-node:local`, `test-persistence.ps1` (smoke + persistencia tras recreación), `playwright` E2E sobre assets compilados, y limpieza `if: always()`.
-- **`.github/workflows/docs.yml`** (raíz, `pull_request` y `push` en `development` y `master` filtrado por rutas documentales, más `workflow_dispatch`): compilación del sitio documental y verificación de enlaces internos (`scripts/build-docs.py`).
+- **`.github/workflows/ci.yml`** (raíz, `pull_request`; `push` en `development` y `master`): `actionlint`, `gitleaks`, `validate-manifest.ps1 -Strict`, `docker compose config --quiet`, `trivy config`, ensamblado de revisiones exactas (`assemble-components.ps1`), `bootstrap.ps1`, `trivy image` sobre `asvp-php:local`, `asvp-node:local`, `asvp-nginx:local` y `asvp-docs:local`, `test-persistence.ps1` (smoke + persistencia tras recreación), `verify-docs.ps1 -ExpectClean` (Nginx, TLS, redirección HTTP→HTTPS y rutas documentales), `playwright` E2E sobre assets compilados, y limpieza `if: always()`.
+- **`.github/workflows/docs.yml`** (raíz, `pull_request` y `push` en `development` y `master` filtrado por rutas documentales y de `docker/docs`, más `workflow_dispatch`): `trivy config` y `trivy image` sobre `asvp-docs:local`, compilación del sitio documental dentro de Docker (`build-docs.ps1 -Force`), validación de enlaces internos y compatibilidad directa con `scripts/build-docs.py`.
 
 > [!IMPORTANT]
 > Ningún workflow publica imágenes en registries ni realiza despliegues públicos. La entrega verificable de I1-03 son los artefactos de CI y los reportes locales.
 
 ## 2. Propiedad de imágenes y fijación de artefactos
 
-- La raíz es dueña de `docker/php/Dockerfile` (`asvp-php:local`) y `docker/node/Dockerfile` (`asvp-node:local`), y aplica los controles de `trivy config` y `trivy image` en su CI.
+- La raíz es dueña de `docker/php/Dockerfile` (`asvp-php:local`), `docker/node/Dockerfile` (`asvp-node:local`), `docker/nginx/Dockerfile` (`asvp-nginx:local`) y `docker/docs/Dockerfile` (`asvp-docs:local`), y aplica los controles de `trivy config` y `trivy image` en su CI.
 - Todas las imágenes base y herramientas en contenedores se fijan por **tag concreto + digest SHA-256**.
 - Todas las GitHub Actions se fijan por **SHA de commit completo de 40 caracteres**.
 - El manifiesto `manifest/components.json` prohíbe ramas flotantes (`allow_floating_refs: false`). Para probar un cambio candidato de `backend` o `frontend`, se abre un PR a `development` en la raíz actualizando el SHA candidato en `manifest/components.json` junto al SHA fijado del otro componente.

@@ -30,7 +30,10 @@ En los tres repos, creá las ramas de tarea desde `development` y abrí los PR c
 # 3. Modo compilado sin servidor Vite
 ./scripts/up.ps1 -Compiled
 
-# 4. Ejecutar la misma batería de validación que CI
+# 4. Regenerar solo la documentación web local sin reiniciar servicios
+./scripts/build-docs.ps1
+
+# 5. Ejecutar la misma batería de validación que CI
 ./scripts/validate-ci.ps1
 ```
 
@@ -41,7 +44,7 @@ El proxy inverso Nginx expone todos los servicios HTTP mediante HTTPS (`TLSv1.2`
 - `https://asvp.local.com` → aplicación web principal (Laravel + Inertia + React)
 - `https://vite.local.com` → servidor Vite HMR (`-Dev`)
 - `https://fixture.local.com` → fixture técnico local
-- `https://docs.local.com` → sitio estático de documentación de referencia
+- `https://docs.asvp.local.com` → documentación web local generada automáticamente desde los Markdown vigentes del working tree ([guía de documentación y publicación](docs/operations/DOCUMENTACION_Y_PUBLICACION.md))
 
 Para generar los certificados locales, instalar la CA raíz (`ASVP Local Development Root CA`) en el almacén de confianza de Windows y registrar los dominios en `hosts`, ejecutá en PowerShell como **Administrador**:
 

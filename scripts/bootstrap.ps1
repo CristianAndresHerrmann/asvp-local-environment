@@ -16,8 +16,8 @@ if (-not (Test-Path "backend/.env")) {
     Write-Output "[bootstrap] Created backend/.env from backend/.env.example"
 }
 
-Write-Output "[bootstrap] Building PHP, Node and Nginx images..."
-docker compose --profile dev build web vite proxy
+Write-Output "[bootstrap] Building PHP, Node, Nginx and Docs images..."
+docker compose --profile dev --profile tools build web vite proxy docs-builder
 if ($LASTEXITCODE -ne 0) { throw "Docker build failed" }
 
 $envContent = Get-Content "backend/.env" -Raw
@@ -61,14 +61,16 @@ Write-Output "[bootstrap] Building compiled frontend assets..."
 docker compose --profile tools run --rm frontend-build
 if ($LASTEXITCODE -ne 0) { throw "Frontend build failed" }
 
-Write-Output "[bootstrap] Ensuring local TLS certificates exist..."
-if (-not (Test-Path "docker/nginx/certs/local.com.crt")) {
-    & "$PSScriptRoot\setup-tls.ps1" -NoHostInstall
-    if ($LASTEXITCODE -ne 0) { throw "TLS certificate generation failed" }
-}
+Write-Output "[bootstrap] Ensuring local TLS certificates exist and cover all domains..."
+& "$PSScriptRoot\setup-tls.ps1" -NoHostInstall
+if ($LASTEXITCODE -ne 0) { throw "TLS certificate generation failed" }
+
+Write-Output "[bootstrap] Building local documentation site..."
+& "$PSScriptRoot\build-docs.ps1"
+if ($LASTEXITCODE -ne 0) { throw "Documentation build failed" }
 
 Write-Output "[bootstrap] Starting web, worker & proxy..."
 docker compose up -d web worker proxy
 if ($LASTEXITCODE -ne 0) { throw "Failed to start web, worker & proxy" }
 
-Write-Output "[bootstrap] Done. Web available at https://asvp.local.com (fallback: http://127.0.0.1:8888)"
+Write-Output "[bootstrap] Done. Web available at https://asvp.local.com (fallback: http://127.0.0.1:8888) and docs at https://docs.asvp.local.com"

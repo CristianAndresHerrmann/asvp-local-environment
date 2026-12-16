@@ -1,25 +1,74 @@
-# Actualizar y publicar la documentación
+# Documentación local y publicación · ASVP
 
-La versión vigente se mantiene en Markdown en `asvp-local-environment`. El Site privado se genera a partir de un commit integrado en `development` del repo raíz. El enlace «Fuente» en las páginas generadas identifica el commit publicado.
+Los archivos Markdown versionados en el repositorio raíz (`asvp-local-environment`) constituyen la fuente de verdad de la documentación. El entorno local y el Site privado en ChatGPT Sites reutilizan el mismo generador ([`scripts/build-docs.py`](../../scripts/build-docs.py)) y el mismo índice de páginas ([`docs/publishing/pages.json`](../publishing/pages.json)).
 
-1. Desde el chat o el desarrollo local, consultar `PROJECT_STATUS.md` y los documentos afectados. Registrar decisiones acordadas, propuestas y resultados con su evidencia.
-2. Abrir un PR a `development` en el repo raíz para actualizar los Markdown. Si el cambio nace en backend o frontend, enlazar el PR de implementación.
-3. Integrar el PR después de validar el build documental. En Work, cargar el commit integrado, generar la carpeta del Site, actualizar el Site existente y verificar que el enlace «Fuente» coincida con el SHA de GitHub.
-4. Para traer lo acordado desde Windows, ejecutar `git pull --ff-only` en `development` del repo raíz.
+## 1. Arquitectura local (`https://docs.asvp.local.com`)
 
-## Generar y verificar
-
-El generador requiere Python 3.11 o superior y Pandoc 3.x. Desde la raíz del checkout, con el directorio de salida nuevo o vacío:
-
-```powershell
-$revisionDocs = git rev-parse HEAD
-python scripts/build-docs.py --revision $revisionDocs --output docs-preview
+```text
+  Markdown vigentes + docs/reference/site/ (ro)
+                     │
+                     ▼
+     [docs-builder] asvp-docs:local (Python 3.13 + Pandoc 3.14)
+       └─ build-docs.py -> staging -> validación de enlaces/anclas -> swap atómico
+                     │
+                     ▼
+          Volumen Docker: asvp_docs_site (/output/current)
+                     │ (montaje :ro)
+                     ▼
+       [proxy] Nginx unprivileged (https://docs.asvp.local.com)
 ```
 
-Abrir `docs-preview/index.html` para revisar el resultado. Mantener la salida fuera de los commits del repo raíz. La CI comprueba que el contenido se genere y valida enlaces internos y anclas. Los enlaces externos se conservan y se revisan desde el navegador cuando el cambio los afecta.
+- **Aislamiento y reproducibilidad**: `docs-builder` (`profiles: ["tools"]` en `compose.yaml`) corre con usuario no-root (`101:101`), sistema de archivos raíz de solo lectura, `network_mode: none`, sin acceso a `.env` ni al socket de Docker, y monta únicamente las fuentes documentales en modo `:ro`. No requiere Python ni Pandoc en el host Windows.
+- **Publicación atómica**: cada generación se construye primero en un directorio temporal dentro del volumen `asvp_docs_site`. Solo cuando `build-docs.py` finaliza sin errores, se reemplaza atómicamente el enlace simbólico `current`. Si ocurre un error (por ejemplo, un enlace interno roto o un fallo de Pandoc), Nginx conserva intacta la última versión válida publicada y el comando devuelve un código de salida distinto de cero.
+- **Archivo histórico preservado**: `docs/reference/site/` se mantiene intacto como recurso histórico y fuente de estilos/anexos; nunca se sobrescribe.
 
-Para publicar una página nueva, agregar su ruta a `docs/publishing/pages.json`. Mantener las rutas y anclas existentes al editar. El generador conserva los anexos y estilos de la copia histórica en `docs/reference/site/`. Los expedientes de Discovery originales siguen disponibles en ese archivo.
+## 2. Generación automática y regeneración manual
 
-## Publicar desde Work
+- **Automática**: `./scripts/bootstrap.ps1`, `./scripts/up.ps1` y `./scripts/up.ps1 -Compiled` regeneran la documentación automáticamente antes de levantar `proxy`. Si una falla documental bloquea el arranque de `up.ps1` mientras editás un borrador incompleto, podés usar `./scripts/up.ps1 -SkipDocs`.
+- **Manual sin reiniciar servicios**: tras editar cualquier Markdown, ejecutá:
 
-Pedir «Publicá la documentación de ASVP desde el último commit integrado en `development` del repo raíz». Work genera el sitio desde ese SHA y usa el flujo de publicación del Site existente, con su audiencia actual. Si se corrige un documento desde el chat, la edición se integra primero en GitHub. La publicación se completa cuando el Site muestra el SHA de origen en «Fuente».
+```powershell
+./scripts/build-docs.ps1
+```
+
+Luego recargá el navegador en `https://docs.asvp.local.com`. No reinicia `web`, `worker`, `postgres`, `fixture` ni `proxy`.
+
+- **Caché por huella SHA-256**: si las fuentes, la revisión Git y el estado del working tree no cambiaron respecto de la última publicación válida, `build-docs.ps1` omite la reconstrucción. Usá `./scripts/build-docs.ps1 -Force` para forzar una reconstrucción completa.
+
+## 3. Cambios locales sin confirmar vs. versión integrada
+
+| Entorno | Fuente | Etiqueta en encabezado/pie | Publicación automática |
+|---|---|---|---|
+| **Local (`https://docs.asvp.local.com`)** | Working tree actual (incluye cambios sin commit) | Si hay cambios locales: `Vista local (sin confirmar)` y `Versión local modificada · base <sha> (cambios sin confirmar)` | No publica en ChatGPT Sites |
+| **GitHub / CI** | Commit integrado en `development` o `master` | `Acceso privado` y `Fuente <sha>` | Valida build, enlaces, Nginx y seguridad |
+| **ChatGPT Sites (Work)** | Commit integrado en `development` del repo raíz | `Acceso privado` y `Fuente <sha>` | Manual desde Work |
+
+## 4. Agregar páginas nuevas
+
+1. Creá o editá el documento Markdown con un encabezado de nivel 1 (`# Título`).
+2. Registrá la ruta HTML y el archivo fuente en [`docs/publishing/pages.json`](../publishing/pages.json).
+3. Ejecutá `./scripts/build-docs.ps1` para verificar enlaces internos, anclas y navegación tanto en la vista local como en futuras publicaciones del Site.
+
+## 5. Migración desde `docs.local.com` y resolución de problemas
+
+Si ya tenías ASVP instalado con el dominio anterior (`https://docs.local.com`):
+
+1. Actualizá tu copia del repositorio raíz (`git pull --ff-only` en `development`) y ejecutá una vez en PowerShell **como Administrador**:
+
+```powershell
+./scripts/setup-tls.ps1
+```
+
+El script detecta que al certificado servidor existente le falta el SAN `docs.asvp.local.com` (el wildcard `*.local.com` no cubre subdominios de segundo nivel), **reutiliza la CA raíz local existente** (ya confiada por Windows), regenera únicamente `local.com.crt`/`local.com.key` y actualiza el bloque `# BEGIN ASVP LOCAL DOMAINS` del archivo `hosts` preservando tus demás entradas.
+
+2. Ejecutá `./scripts/up.ps1` (o `./scripts/up.ps1 -Compiled`). Si el certificado se actualizó mientras `proxy` estaba corriendo, `up.ps1` recarga Nginx automáticamente.
+3. Si el navegador sigue mostrando error de dominio o certificado:
+   - Verificá que `C:\Windows\System32\drivers\etc\hosts` contenga `127.0.0.1 docs.asvp.local.com` y ejecutá `ipconfig /flushdns`.
+   - Verificá los SAN del certificado con `openssl x509 -in docker/nginx/certs/local.com.crt -noout -ext subjectAltName`.
+   - Ejecutá `./scripts/verify-docs.ps1` para validar Nginx, TLS, redirección `301` HTTP→HTTPS y rutas principales de forma determinística.
+
+## 6. Publicación en ChatGPT Sites (Work)
+
+1. Abrí un PR a `development` en el repo raíz para integrar los Markdown actualizados y verificá que pasen los workflows de CI.
+2. Desde Work, pedí: «Publicá la documentación de ASVP desde el último commit integrado en `development` del repo raíz».
+3. El flujo de publicación ejecuta `python scripts/build-docs.py --revision <sha> --output <dir>` (sin `--dirty`) y conserva el enlace «Fuente» apuntando exactamente al SHA de GitHub.

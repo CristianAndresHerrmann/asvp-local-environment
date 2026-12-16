@@ -179,6 +179,31 @@ services:
     networks:
       - asvp_net
 
+  docs-builder:
+    profiles: ["tools"]
+    build:
+      context: ./docker/docs
+    image: asvp-docs:local
+    user: "101:101"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    network_mode: none
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./docs:/workspace/docs:ro
+      - ./PROJECT_STATUS.md:/workspace/PROJECT_STATUS.md:ro
+      - ./README.md:/workspace/README.md:ro
+      - ./experiments:/workspace/experiments:ro
+      - ./scripts/build-docs.py:/workspace/scripts/build-docs.py:ro
+      - ./.trivyignore:/workspace/.trivyignore:ro
+      - ./docker/php/Dockerfile:/workspace/docker/php/Dockerfile:ro
+      - ./manifest:/workspace/manifest:ro
+      - asvp_docs_site:/output
+
   playwright:
     profiles: ["e2e"]
     image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
@@ -216,7 +241,7 @@ services:
       - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
       - ./docker/nginx/snippets:/etc/nginx/snippets:ro
       - ./docker/nginx/certs:/etc/nginx/certs:ro
-      - ./docs/reference/site:/usr/share/nginx/docs:ro
+      - asvp_docs_site:/usr/share/nginx/docs:ro
     depends_on:
       web:
         condition: service_healthy
@@ -238,6 +263,7 @@ volumes:
   asvp_vite_runtime:
   asvp_frontend_node_modules:
   asvp_e2e_node_modules:
+  asvp_docs_site:
 
 networks:
   asvp_net:
