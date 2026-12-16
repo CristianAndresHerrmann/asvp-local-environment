@@ -2,6 +2,9 @@ name: ASVP Documentation
 
 on:
   push:
+    branches:
+      - development
+      - master
     paths:
       - "PROJECT_STATUS.md"
       - "docs/**"
