@@ -2,17 +2,17 @@
   "schema_version": "1.0.0",
   "status": "pinned",
   "allow_floating_refs": false,
-  "notes": "SHAs candidatos de I1-04 para backend y frontend (feat/i1-04-web-verification, 2026-12-15). Ningun ref flotante (main, master, HEAD, tags) es aceptado.",
+  "notes": "SHAs integrados en development tras I1-03 e I1-04 para backend y frontend (2026-12-15). Ningun ref flotante (main, master, HEAD, tags) es aceptado.",
   "components": {
     "backend": {
       "path": "backend",
       "repository_url": "https://github.com/CristianAndresHerrmann/asvp-backend.git",
-      "commit": "3804a202c4e3ea66282b98f3e0cf0d86972dee62"
+      "commit": "88153bbb3b2f060f3c0d9ef0b747b0228d44f385"
     },
     "frontend": {
       "path": "frontend",
       "repository_url": "https://github.com/CristianAndresHerrmann/asvp-frontend.git",
-      "commit": "c2415db26b3b6b4a714a491d0db4d45c4f59ba64"
+      "commit": "ac883d4ac84daccc17bcd78c69a4d4b3cbb26773"
     }
   }
 }
