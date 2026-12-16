@@ -4,6 +4,8 @@ USER root
 
 RUN apk update \
     && apk upgrade --no-cache \
-    && rm -rf /var/cache/apk/*
+    && rm -rf /var/cache/apk/* \
+    && mkdir -p /usr/share/nginx/docs \
+    && chown -R nginx:nginx /usr/share/nginx/docs
 
 USER nginx

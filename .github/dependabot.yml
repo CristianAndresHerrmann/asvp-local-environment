@@ -12,6 +12,14 @@ updates:
     directory: "/docker/node"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/docker/nginx"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/docker/docs"
+    schedule:
+      interval: "weekly"
   - package-ecosystem: "npm"
     directory: "/tests/e2e"
     schedule:

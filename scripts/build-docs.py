@@ -117,7 +117,7 @@ def check_site(output):
     return errors
 
 
-def build(output, revision):
+def build(output, revision, dirty=False):
     groups = json.loads((PUBLISHING / "pages.json").read_text(encoding="utf-8"))
     pages = {page: source for group in groups.values() for page, source in group.items()}
     routes = {source: page for page, source in pages.items()}
@@ -127,6 +127,21 @@ def build(output, revision):
     }
     titles = {page: document_title(document) for page, document in documents.items()}
     template = Template((PUBLISHING / "page.html").read_text(encoding="utf-8"))
+
+    if dirty:
+        environment_label = "Vista local (sin confirmar)"
+        if revision == "0" * 40:
+            source_meta = "Versión local modificada (sin historial Git)"
+        else:
+            commit_url = f"{GITHUB}/commit/{revision}"
+            source_meta = (
+                f'Versión local modificada · base <a href="{commit_url}">'
+                f"<code>{revision[:12]}</code></a> (cambios sin confirmar)"
+            )
+    else:
+        environment_label = "Acceso privado"
+        commit_url = f"{GITHUB}/commit/{revision}"
+        source_meta = f'Fuente <a href="{commit_url}"><code>{revision[:12]}</code></a>'
 
     shutil.copytree(ARCHIVE, output, dirs_exist_ok=True)
     errors = []
@@ -139,8 +154,8 @@ def build(output, revision):
             navigation=navigation(groups, titles, page),
             breadcrumb=breadcrumb,
             article=article,
-            commit_url=f"{GITHUB}/commit/{revision}",
-            short_commit=revision[:12],
+            environment_label=environment_label,
+            source_meta=source_meta,
         )
         (output / page).write_text(html, encoding="utf-8")
 
@@ -160,6 +175,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="Directorio de salida nuevo o vacío.")
     parser.add_argument("--revision", required=True, help="SHA completo del checkout de documentación.")
+    parser.add_argument(
+        "--dirty",
+        action="store_true",
+        help="Indica que el working tree contiene modificaciones locales sin confirmar.",
+    )
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
         parser.error("--revision debe ser un SHA Git completo")
@@ -169,7 +189,7 @@ def main():
     if output == ARCHIVE or ARCHIVE in output.parents or output in ARCHIVE.parents:
         parser.error("--output debe estar separado de la copia histórica")
     try:
-        build(output, args.revision)
+        build(output, args.revision, dirty=args.dirty)
     except subprocess.CalledProcessError as error:
         sys.exit(error.stderr or str(error))
     except (OSError, ValueError) as error:

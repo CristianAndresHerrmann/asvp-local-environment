@@ -7,28 +7,76 @@ on:
       - master
     paths:
       - "PROJECT_STATUS.md"
+      - "README.md"
       - "docs/**"
+      - "experiments/reservas/**"
       - "scripts/build-docs.py"
+      - "scripts/build-docs.ps1"
+      - "docker/docs/**"
+      - "docker/nginx/conf.d/docs.asvp.local.com.conf"
       - ".github/workflows/docs.yml"
   pull_request:
     paths:
       - "PROJECT_STATUS.md"
+      - "README.md"
       - "docs/**"
+      - "experiments/reservas/**"
       - "scripts/build-docs.py"
+      - "scripts/build-docs.ps1"
+      - "docker/docs/**"
+      - "docker/nginx/conf.d/docs.asvp.local.com.conf"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install Pandoc
-        run: sudo apt-get update && sudo apt-get install -y pandoc
-      - name: Build site and verify links
-        run: python3 scripts/build-docs.py --revision "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/asvp-docs"
+
+      - name: Validate Compose & Trivy config for docs-builder
+        run: |
+          docker compose config --quiet
+          docker run --rm -v "${{ github.workspace }}:/work:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            config --exit-code 1 --severity HIGH,CRITICAL /work/docker/docs
+
+      - name: Build docs-builder image
+        run: docker compose --profile tools build docs-builder
+
+      - name: Trivy image scan (asvp-docs:local)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed asvp-docs:local
+
+      - name: Build local documentation site in Docker
+        shell: pwsh
+        run: ./scripts/build-docs.ps1 -Force
+
+      - name: Verify generated site pages and ChatGPT Sites compatibility
+        run: |
+          REV="$(git rev-parse HEAD)"
+          docker compose --profile tools run --rm --entrypoint sh docs-builder -c "
+            set -eu
+            for f in index.html project-status.html roadmap.html i1-01-plan-de-verificacion.html i1-02-flujo-de-verificacion.html i1-03-informe.html i2-plan-del-incremento.html documentacion-y-publicacion.html anexos.html styles.css arquitectura.svg; do
+              test -f \"/output/current/\$f\"
+            done
+            grep -q 'Acceso privado' /output/current/index.html
+            ! grep -q 'Versión local modificada' /output/current/index.html
+            python3 /workspace/scripts/build-docs.py --revision \"${REV}\" --output /tmp/site-compat
+            grep -q 'Acceso privado' /tmp/site-compat/index.html
+          "
+
+      - name: Cleanup Compose resources
+        if: always()
+        run: docker compose --profile tools down -v --remove-orphans

@@ -77,7 +77,7 @@ jobs:
           }
           ./scripts/bootstrap.ps1
 
-      - name: Trivy image scan (PHP, Node & Nginx)
+      - name: Trivy image scan (PHP, Node, Nginx & Docs)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
@@ -89,6 +89,13 @@ jobs:
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed asvp-nginx:local
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed asvp-docs:local
+
+      - name: Verify local documentation HTTPS & Nginx virtual hosts
+        shell: pwsh
+        run: ./scripts/verify-docs.ps1 -ExpectClean
 
       - name: Run technical smoke & container recreation persistence test
         shell: pwsh
@@ -109,4 +116,4 @@ jobs:
 
       - name: Cleanup Compose resources
         if: always()
-        run: docker compose --profile dev --profile e2e down -v --remove-orphans
+        run: docker compose --profile dev --profile tools --profile e2e down -v --remove-orphans
