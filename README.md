@@ -24,11 +24,11 @@ En los tres repos, creá las ramas de tarea desde `development` y abrí los PR c
 # 1. Bootstrap inicial desde checkout limpio
 ./scripts/bootstrap.ps1
 
-# 2. Desarrollo con Vite HMR (http://127.0.0.1:8888 y Vite en :5173)
-./scripts/up.ps1 -Dev
+# 2. Desarrollo con Vite HMR por defecto (https://asvp.local.com y Vite en :5173)
+./scripts/up.ps1
 
 # 3. Modo compilado sin servidor Vite
-./scripts/up.ps1
+./scripts/up.ps1 -Compiled
 
 # 4. Ejecutar la misma batería de validación que CI
 ./scripts/validate-ci.ps1
