@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "tool": "fixture-phpunit-suite",
+  "scope": "coupon-domain-unit-and-integration",
+  "commit_sha": "1111111111111111111111111111111111111111",
+  "status": "passed",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "name": "coupon_single_use_first_apply",
+      "status": "passed"
+    },
+    {
+      "name": "coupon_single_use_second_attempt_rejected",
+      "status": "passed"
+    }
+  ],
+  "captured_at": "2026-12-14T13:05:00Z"
+}

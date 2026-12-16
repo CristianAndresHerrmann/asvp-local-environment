@@ -17,8 +17,8 @@ Qué realiza el script:
 
 ## 2. Operación diaria
 
-- Levantar en modo compilado (sin Vite): `./scripts/up.ps1`
-- Levantar en modo desarrollo con HMR: `./scripts/up.ps1 -Dev`
+- Levantar en modo desarrollo con Vite HMR (por defecto): `./scripts/up.ps1`
+- Levantar en modo compilado (sin Vite): `./scripts/up.ps1 -Compiled`
 - Detener contenedores preservando volúmenes: `./scripts/down.ps1`
 - Reconstruir imágenes y recrear servicios: `./scripts/rebuild.ps1` (o `-Dev`)
 - Consultar logs: `./scripts/logs.ps1 -Service worker -Tail 100 -Follow`

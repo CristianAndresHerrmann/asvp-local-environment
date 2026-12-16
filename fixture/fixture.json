@@ -1,7 +1,7 @@
 {
   "service": "asvp-technical-fixture",
-  "fixture_version": "1.0.0",
-  "data_version": "2026.12.10-smoke",
+  "fixture_version": "1.1.0",
+  "data_version": "2026.12.14-i1-04",
   "variants": {
     "ok": {
       "probe_status": "ok",
@@ -11,5 +11,29 @@
       "probe_status": "mismatch",
       "observed_value": "asvp-probe-mismatch-v1"
     }
+  },
+  "coupon": {
+    "order_id": "P-01",
+    "initial_total_ars": 10000,
+    "discount_ars": 1000,
+    "coupon_code": "CUP-1000",
+    "actor": "revisor-demo",
+    "variants": [
+      "control_ok",
+      "defect_side_effect",
+      "missing_final_read",
+      "first_apply_rejected",
+      "unavailable"
+    ]
+  },
+  "reservations": {
+    "initial_plazas": 10,
+    "variants": [
+      "control",
+      "frontera",
+      "efecto",
+      "lectura_parcial",
+      "indisponible"
+    ]
   }
 }
