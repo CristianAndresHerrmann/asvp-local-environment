@@ -74,6 +74,8 @@ try {
         "/i1-01-plan-de-verificacion.html",
         "/i1-02-flujo-de-verificacion.html",
         "/i1-03-informe.html",
+        "/i1-04-informe.html",
+        "/i1-05-informe.html",
         "/i2-plan-del-incremento.html",
         "/documentacion-y-publicacion.html",
         "/anexos.html",

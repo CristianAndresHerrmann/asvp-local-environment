@@ -62,9 +62,11 @@ Se abordaron los entregables del plan y se ejecutaron E1 y E2 con un fixture pro
 
 **Actualizado el 14 de diciembre de 2026.** Iteración 0 revisada y aceptada como base evolutiva. **I1-01** e **I1-02** están validadas en diseño. **I1-03** tiene el entorno Docker Compose y la validación técnica local informados, con smoke, persistencia tras recrear contenedores, Playwright E2E, backup y restauración. GitHub Actions registró ejecuciones exitosas de las CI principales de [raíz](https://github.com/CristianAndresHerrmann/asvp-local-environment/actions/runs/48528709769), [backend](https://github.com/CristianAndresHerrmann/asvp-backend/actions/runs/48528552430) y [frontend](https://github.com/CristianAndresHerrmann/asvp-frontend/actions/runs/48527703243). **I1-04** quedó implementado y validado localmente en Docker sobre las ramas `feat/i1-04-web-verification` ([I1-04_INFORME.md](docs/iterations/I1-04_INFORME.md)), pendiente de PR/merge a `development`, fijación de SHAs en `manifest/components.json` y revisión final en [I1-05](docs/product/ROADMAP.md#i1-05).
 
+**Actualizado el 16 de diciembre de 2026.** **I1-04** fue integrado en `development` y fijado en [manifest/components.json](manifest/components.json) (`backend=88153bbb...`, `frontend=ac883d4a...`). **I1-05** completó la auditoría sobre los SHAs integrados y cerró Iteración 1 en [I1-05_INFORME.md](docs/iterations/I1-05_INFORME.md) (`USD 0.0000`, regresión `10/10`, integridad SHA-256 verificada tras recrear contenedores, brechas e incidencias registradas), dejando lista la línea de base para iniciar **I2-01** (priorizando **E6** y **A3 ampliado**).
+
 El [plan propuesto de I2](docs/iterations/I2_PLAN_DEL_INCREMENTO.md) define cómo evaluar una misma revisión con pruebas funcionales y técnicas, controles de autorización y hallazgos de dependencias. E6 y la evaluación ampliada de A3 siguen pendientes de ejecución.
 
-- **Informe de I1-03:** [I1-03_INFORME.md](docs/iterations/I1-03_INFORME.md) · [TECHNOLOGY_VERSIONS.md](docs/architecture/TECHNOLOGY_VERSIONS.md) · [CI_POLICY.md](docs/architecture/CI_POLICY.md)
+- **Informes de Iteración 1:** [I1-03_INFORME.md](docs/iterations/I1-03_INFORME.md) · [I1-04_INFORME.md](docs/iterations/I1-04_INFORME.md) · [I1-05_INFORME.md](docs/iterations/I1-05_INFORME.md) · [TECHNOLOGY_VERSIONS.md](docs/architecture/TECHNOLOGY_VERSIONS.md) · [CI_POLICY.md](docs/architecture/CI_POLICY.md)
 
 <a id="acceso-individual-desde-el-chat"></a>
 

@@ -30,8 +30,8 @@ La interfaz web forma parte de I1. Automatizar el navegador para probar una apli
 | 1     | [I1-01 · Plan de verificación del cupón](../iterations/I1-01_PLAN_DE_VERIFICACION.md) · Validado en diseño.                                        | Definir usuario, precondiciones, versión, acción, efecto observable y expectativa. Incluir control correcto, segundo intento sin descuento adicional y resultados esperados si faltan criterios o evidencia.                         |
 | 2     | [Diseñar la entrada común y el recorrido de pantallas](../iterations/I1-02_FLUJO_DE_VERIFICACION.md) · Validado en diseño.                         | Documentar proyecto, fuente/versionado del criterio, revisión de software, controles aplicables, corrida y evidencia. Dibujar el alta de verificación y la lectura del informe. Registrar qué campos se exigen para cada control.    |
 | 3     | [I1-03 · Entorno preparado](#i1-03) · Validación técnica local y workflows principales remotos registrados. | Desde un checkout limpio, construir y levantar web, worker, PostgreSQL y fixture con Docker Compose. Validar una corrida de prueba y recuperar su evidencia tras recrear los contenedores.                                           |
-| 4     | [I1-04 · Implementar de punta a punta](#i1-04) · Validado localmente (pendiente PR/merge y SHAs en manifiesto). | Ejecutar el caso, mostrar observaciones por obligación, importar una evidencia vinculada al commit e identificar otra que corresponda a una revisión distinta. Mantener reservas como regresión. Registrar duración y gasto externo. |
-| 5     | [I1-05 · Revisar la demo y ordenar I2](#i1-05) · Pendiente.                                                                                        | Mostrar para cada dimensión qué se ejercitó, qué falta y qué caso permitirá comprobarlo. Priorizar el ensayo E6 y la aceptación ampliada de A3.                                                                                      |
+| 4     | [I1-04 · Implementar de punta a punta](#i1-04) · Completada (integrada en `development`, SHAs fijados en manifiesto y re-validada en I1-05). | Ejecutar el caso, mostrar observaciones por obligación, importar una evidencia vinculada al commit e identificar otra que corresponda a una revisión distinta. Mantener reservas como regresión. Registrar duración y gasto externo. |
+| 5     | [I1-05 · Revisar la demo y ordenar I2](#i1-05) · Completada ([I1-05_INFORME.md](../iterations/I1-05_INFORME.md)). | Mostrar para cada dimensión qué se ejercitó, qué falta y qué caso permitirá comprobarlo. Priorizar el ensayo E6 y la aceptación ampliada de A3. |
 
 </div>
 
@@ -49,7 +49,7 @@ La [validación técnica de I1-03](../iterations/I1-03_INFORME.md) registra el s
 
 ## I1-04 · Implementar y demostrar la primera verificación web
 
-**Estado · Validado localmente en Docker (`feat/i1-04-web-verification`).** La evidencia de ejecución local, IDs de corridas, hashes SHA-256, regresión `10/10` de reservas y gasto externo (`USD 0.0000`) se registran en [I1-04_INFORME.md](../iterations/I1-04_INFORME.md). Queda pendiente la integración vía PR a `development` y fijación de SHAs en `manifest/components.json`.
+**Estado · Completada (integrada en `development`, fijada en [manifest/components.json](../../manifest/components.json) y re-validada en [I1-05_INFORME.md](../iterations/I1-05_INFORME.md)).** La evidencia original de ejecución local, IDs de corridas, hashes SHA-256, regresión `10/10` de reservas y gasto externo (`USD 0.0000`) se registran en [I1-04_INFORME.md](../iterations/I1-04_INFORME.md).
 
 1.  Implementar el flujo de alta, corrida e informe del [diseño web](../iterations/I1-02_FLUJO_DE_VERIFICACION.md). Fijar el commit, la revisión del criterio, el fixture y las obligaciones antes de encolar la corrida. Conservar el origen de cada criterio.
 2.  Conectar el worker con el fixture del [caso del cupón](../iterations/I1-01_PLAN_DE_VERIFICACION.md). Registrar observaciones y evidencias por obligación. Mostrar por separado el estado de la ejecución y el veredicto funcional.
@@ -65,7 +65,7 @@ La [validación técnica de I1-03](../iterations/I1-03_INFORME.md) registra el s
 
 ## I1-05 · Revisar la demo y cerrar el incremento
 
-**Estado · Pendiente.** La revisión usa las corridas y evidencias producidas en I1-04.
+**Estado · Completada en rama de tarea (`i1-05-revisar-demo-cierre`).** La revisión sobre los SHAs integrados en `development` y el cierre de Iteración 1 se registran en [I1-05_INFORME.md](../iterations/I1-05_INFORME.md) (pendiente únicamente la integración del PR documental a `development`).
 
 - Revisar la demo y documentar el commit, entorno, casos ejecutados, resultados observados y enlaces o referencias a sus evidencias. Registrar incidencias y limitaciones que afecten la reproducción.
 - Indicar, para cada dimensión funcional, técnica y de seguridad, qué se ejercitó, qué falta y qué prueba permitirá verificarlo. Preparar para I2 los controles técnicos y de seguridad pendientes, priorizando el ensayo E6 y la aceptación ampliada de A3.

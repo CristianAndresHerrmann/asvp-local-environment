@@ -66,6 +66,8 @@ En entornos headless/CI (o sin elevación) podés generar solo los certificados 
 - [Guía de bootstrap en PowerShell](docs/operations/BOOTSTRAP_POWERSHELL.md)
 - [Backup y restauración](docs/operations/BACKUP_RESTORE.md)
 - [Informe de validación I1-03](docs/iterations/I1-03_INFORME.md)
+- [Informe de validación I1-04](docs/iterations/I1-04_INFORME.md)
+- [Informe de revisión y cierre I1-05](docs/iterations/I1-05_INFORME.md)
 
 ## Asistentes de desarrollo
 
