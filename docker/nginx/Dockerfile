@@ -6,6 +6,7 @@ RUN apk update \
     && apk upgrade --no-cache \
     && rm -rf /var/cache/apk/* \
     && mkdir -p /usr/share/nginx/docs \
-    && chown -R nginx:nginx /usr/share/nginx/docs
+    && chown -R 1001:1001 /usr/share/nginx/docs \
+    && chmod 0755 /usr/share/nginx/docs
 
 USER nginx

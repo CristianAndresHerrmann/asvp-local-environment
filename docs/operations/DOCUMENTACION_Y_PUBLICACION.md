@@ -18,7 +18,7 @@ Los archivos Markdown versionados en el repositorio raíz (`asvp-local-environme
        [proxy] Nginx unprivileged (https://docs.asvp.local.com)
 ```
 
-- **Aislamiento y reproducibilidad**: `docs-builder` (`profiles: ["tools"]` en `compose.yaml`) corre con usuario no-root (`101:101`), sistema de archivos raíz de solo lectura, `network_mode: none`, sin acceso a `.env` ni al socket de Docker, y monta únicamente las fuentes documentales en modo `:ro`. No requiere Python ni Pandoc en el host Windows.
+- **Aislamiento y reproducibilidad**: `docs-builder` (`profiles: ["tools"]` en `compose.yaml`) corre con usuario no-root (`1001:1001`), sistema de archivos raíz de solo lectura, `network_mode: none`, sin acceso a `.env` ni al socket de Docker, y monta únicamente las fuentes documentales en modo `:ro`. No requiere Python ni Pandoc en el host Windows.
 - **Publicación atómica**: cada generación se construye primero en un directorio temporal dentro del volumen `asvp_docs_site`. Solo cuando `build-docs.py` finaliza sin errores, se reemplaza atómicamente el enlace simbólico `current`. Si ocurre un error (por ejemplo, un enlace interno roto o un fallo de Pandoc), Nginx conserva intacta la última versión válida publicada y el comando devuelve un código de salida distinto de cero.
 - **Archivo histórico preservado**: `docs/reference/site/` se mantiene intacto como recurso histórico y fuente de estilos/anexos; nunca se sobrescribe.
 

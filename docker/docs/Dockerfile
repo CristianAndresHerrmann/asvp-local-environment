@@ -7,10 +7,11 @@ RUN apk update \
     && rm -rf /var/cache/apk/* \
     && pip uninstall -y pip \
     && rm -rf /usr/local/lib/python3.13/ensurepip /root/.cache \
-    && addgroup -g 101 -S docs \
-    && adduser -u 101 -S -G docs -h /home/docs -s /sbin/nologin docs \
+    && addgroup -g 1001 docs \
+    && adduser -u 1001 -D -G docs -h /home/docs -s /sbin/nologin docs \
     && mkdir -p /output /workspace \
-    && chown -R docs:docs /output
+    && chown -R 1001:1001 /output \
+    && chmod 0755 /output
 
 COPY --from=pandoc_bin /usr/local/bin/pandoc /usr/local/bin/pandoc
 COPY publish-docs.sh /usr/local/bin/publish-docs
