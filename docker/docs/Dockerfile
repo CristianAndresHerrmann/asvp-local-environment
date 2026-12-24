@@ -1,6 +1,6 @@
 FROM pandoc/minimal:3.14@sha256:652137d4297489195e767ab364849c905932de5e4e1a65442b94cede6bf7603e AS pandoc_bin
 
-FROM python:3.13.18-alpine3.25@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
+FROM python:3.15.3-alpine3.25@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 RUN apk update \
     && apk upgrade --no-cache \
