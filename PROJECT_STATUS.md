@@ -64,9 +64,12 @@ Se abordaron los entregables del plan y se ejecutaron E1 y E2 con un fixture pro
 
 **Actualizado el 16 de diciembre de 2026.** **I1-04** fue integrado en `development` y fijado en [manifest/components.json](manifest/components.json) (`backend=88153bbb...`, `frontend=ac883d4a...`). **I1-05** completó la auditoría sobre los SHAs integrados y cerró Iteración 1 en [I1-05_INFORME.md](docs/iterations/I1-05_INFORME.md) (`USD 0.0000`, regresión `10/10`, integridad SHA-256 verificada tras recrear contenedores, brechas e incidencias registradas), dejando lista la línea de base para iniciar **I2-01** (priorizando **E6** y **A3 ampliado**).
 
-El [plan propuesto de I2](docs/iterations/I2_PLAN_DEL_INCREMENTO.md) define cómo evaluar una misma revisión con pruebas funcionales y técnicas, controles de autorización y hallazgos de dependencias. E6 y la evaluación ampliada de A3 siguen pendientes de ejecución.
+**Actualizado el 28 de diciembre de 2026.** **I1-05** quedó integrado en `development` del repo raíz (`f0743ab`). **I2-01** quedó completada en la rama de tarea `i2-01-fijar-protocolo` con el protocolo congelado en [I2-01_PROTOCOLO.md](docs/iterations/I2-01_PROTOCOLO.md), el manifiesto pre-corrida ([`experiments/i2/protocol-manifest.json`](experiments/i2/protocol-manifest.json)), el inventario de obligaciones, la matriz de casos reservada en el coordinador, los 3 contratos JSON Schema y el validador ejecutable en Docker (`./scripts/validate-i2-protocol.ps1`), pendiente únicamente de PR/merge a `development`. **I2-02** a **I2-06** permanecen pendientes de ejecución.
+
+El [plan de I2](docs/iterations/I2_PLAN_DEL_INCREMENTO.md) define cómo evaluar una misma revisión con pruebas funcionales y técnicas, controles de autorización y hallazgos de dependencias. E6 y la evaluación ampliada de A3 siguen pendientes de ejecución.
 
 - **Informes de Iteración 1:** [I1-03_INFORME.md](docs/iterations/I1-03_INFORME.md) · [I1-04_INFORME.md](docs/iterations/I1-04_INFORME.md) · [I1-05_INFORME.md](docs/iterations/I1-05_INFORME.md) · [TECHNOLOGY_VERSIONS.md](docs/architecture/TECHNOLOGY_VERSIONS.md) · [CI_POLICY.md](docs/architecture/CI_POLICY.md)
+- **Protocolo de Iteración 2:** [I2-01_PROTOCOLO.md](docs/iterations/I2-01_PROTOCOLO.md) · [I2_PLAN_DEL_INCREMENTO.md](docs/iterations/I2_PLAN_DEL_INCREMENTO.md)
 
 <a id="acceso-individual-desde-el-chat"></a>
 

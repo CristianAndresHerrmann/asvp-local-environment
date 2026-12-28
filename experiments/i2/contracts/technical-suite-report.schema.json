@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asvp.local/schemas/i2/technical-suite-report.schema.json",
+  "title": "ASVP Technical Suite Report (v1.0.0 / v1.1.0)",
+  "description": "Contrato de reporte JSON para suites técnicas del software evaluado. v1.1.0 agrega tool_version, command y resultados por caso manteniendo retrocompatibilidad con v1.0.0 de I1-04.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "tool",
+    "scope",
+    "commit_sha",
+    "status",
+    "summary",
+    "captured_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador de la herramienta o runner (ej. node-test-fixture-suite)."
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Versión exacta del runner (requerida en schema_version 1.1.0)."
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Comando exacto ejecutado en contenedor (requerido en schema_version 1.1.0)."
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Alcance de la suite (ej. coupon-domain)."
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "SHA Git hexadecimal de 40 caracteres en minúscula reportado por la suite."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["passed", "failed"]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["total", "passed", "failed"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "description": "Resultados individuales por caso (requerido en schema_version 1.1.0).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["passed", "failed", "skipped"] },
+          "duration_ms": { "type": "number", "minimum": 0 },
+          "message": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "schema_version": { "const": "1.1.0" } },
+        "required": ["schema_version"]
+      },
+      "then": {
+        "required": ["tool_version", "command", "cases"]
+      }
+    }
+  ]
+}

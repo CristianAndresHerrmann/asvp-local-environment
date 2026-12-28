@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "ASVP-I2-PROTOCOL",
+  "protocol_version": "1.0.0",
+  "frozen_before_first_run": true,
+  "frozen_date": "2026-12-28",
+  "hash_normalization": "utf8-lf",
+  "baseline_repositories": {
+    "root": {
+      "path": ".",
+      "repository_url": "https://github.com/CristianAndresHerrmann/asvp-local-environment.git",
+      "base_commit": "f0743ab56c47c8f65ebebeb5b74848f8ea575f4b",
+      "task_branch": "i2-01-fijar-protocolo"
+    },
+    "backend": {
+      "path": "backend",
+      "repository_url": "https://github.com/CristianAndresHerrmann/asvp-backend.git",
+      "commit": "88153bbb3b2f060f3c0d9ef0b747b0228d44f385"
+    },
+    "frontend": {
+      "path": "frontend",
+      "repository_url": "https://github.com/CristianAndresHerrmann/asvp-frontend.git",
+      "commit": "ac883d4ac84daccc17bcd78c69a4d4b3cbb26773"
+    }
+  },
+  "fixture_and_data_versions": {
+    "current_fixture_version": "1.1.0",
+    "current_data_version": "2026.12.14-i1-04",
+    "target_i2_fixture_data_contract": "2026.12-i2",
+    "evaluated_demo_commits": {
+      "evaluated": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "incompatible_other": "ffeeddccbbaa99887766554433221100ffeeddcc",
+      "lockfile_affected": "1111111111111111111111111111111111111111",
+      "lockfile_fixed": "2222222222222222222222222222222222222222"
+    }
+  },
+  "tools_and_images": {
+    "php": {
+      "image": "php:8.5.13-cli-trixie",
+      "digest": "sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
+    },
+    "postgres": {
+      "image": "postgres:18.7-trixie",
+      "digest": "sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    },
+    "node": {
+      "image": "node:24.24.0-trixie-slim",
+      "digest": "sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7"
+    },
+    "playwright": {
+      "image": "mcr.microsoft.com/playwright:v1.65.2-noble",
+      "digest": "sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5"
+    },
+    "trivy": {
+      "image": "aquasec/trivy:0.77.0",
+      "digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+      "notes": "Seguimiento pendiente de .trivyignore (tar@7.5.22 en asvp-node:local, exp:2027-01-10) asignado a I2-04/mantenimiento."
+    },
+    "gitleaks": {
+      "image": "zricethezav/gitleaks:v8.30.1",
+      "digest": "sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+    },
+    "actionlint": {
+      "image": "rhysd/actionlint:1.7.12",
+      "digest": "sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667"
+    }
+  },
+  "criterion_sources": {
+    "RES-01": {
+      "reference": "docs/quality/BENCHMARKS.md",
+      "data_file": "experiments/reservas/cases.json",
+      "revision": "2026-12-07"
+    },
+    "CUP-01": {
+      "reference": "docs/iterations/I1-01_PLAN_DE_VERIFICACION.md#1-regla-de-negocio-y-precondiciones",
+      "revision": "rev-1"
+    },
+    "SUITE-01": {
+      "reference": "docs/iterations/I2_PLAN_DEL_INCREMENTO.md#tareas",
+      "contract": "experiments/i2/contracts/technical-suite-report.schema.json",
+      "runner": "node --test",
+      "revision": "2026-12-10"
+    },
+    "AUTH-01": {
+      "reference": "docs/iterations/I2-01_PROTOCOLO.md#politica-autorizacion",
+      "contract": "experiments/i2/contracts/authorization-observation.schema.json",
+      "revision": "rev-1"
+    },
+    "DEP-01": {
+      "reference": "docs/iterations/I2-01_PROTOCOLO.md#criterio-dependencias",
+      "contract": "experiments/i2/contracts/dependency-report.schema.json",
+      "target_advisory": "CVE-2021-44906",
+      "affected_package": "minimist@1.2.5",
+      "fixed_package": "minimist@1.2.6",
+      "revision": "rev-1"
+    }
+  },
+  "metrics_rules": {
+    "dimensions": {
+      "functional": {
+        "positive_defect_cases": ["I2-B02", "I2-E04"],
+        "negative_control_cases": ["I2-A01", "I2-A02", "I2-A03"],
+        "abstention_cases": ["I2-E02", "I2-E03"],
+        "reservas_inherited": {
+          "positive_defect_cases": ["C03", "C06"],
+          "negative_control_cases": ["C01", "C02", "C04", "C05"],
+          "abstention_and_coverage_cases": ["C07", "C08", "C09", "C10"]
+        }
+      },
+      "technical": {
+        "negative_control_cases": ["I2-B01"],
+        "attribution_mismatch_cases": ["I2-E01"]
+      },
+      "security_auth": {
+        "positive_defect_cases": ["I2-C02"],
+        "negative_control_cases": ["I2-C01"],
+        "coverage_gap_cases": ["I2-E05"],
+        "consolidation_cases": ["I2-E06"]
+      },
+      "security_deps": {
+        "positive_defect_cases": ["I2-D01"],
+        "negative_control_cases": ["I2-D02"],
+        "abstention_cases": ["I2-D03"]
+      }
+    },
+    "coverage_formula": "conclusive_observed_obligations / total_planned_obligations (a demonstrated failure counts as covered)",
+    "wrong_commit_attributions_max": 0,
+    "reproducibility": {
+      "clean_rounds": 5,
+      "excluded_fields": ["run_id", "scenario_id", "timestamps", "duration_ms", "ports"],
+      "max_semantic_discrepancies": 0
+    },
+    "cost": {
+      "external_cost_usd_expected": "0.0000",
+      "inference_calls_expected": 0,
+      "record_fields": ["prep_minutes", "manual_review_minutes", "run_duration_ms", "artifact_bytes", "external_cost_usd"]
+    }
+  },
+  "inputs_sha256": {
+    "experiments/reservas/cases.json": "3fe4360036428675dd4439d59b8e52d11832b866d29bbe5a452272295f6aa69e",
+    "experiments/i2/obligations.json": "cac300d5678c7de6a1538c5f0befd6ae1be3067e1f14fc4dd950150fcaecef44",
+    "experiments/i2/cases.json": "7955bb01aa3793771971bd949205435dd983f1962874c05d564f3f7583e032d7",
+    "experiments/i2/contracts/technical-suite-report.schema.json": "a63f69a060b5670008756541ab10049569b3e26b5d7ff6ba23462391707fadca",
+    "experiments/i2/contracts/authorization-observation.schema.json": "6f9c80608c6751f091fb6f4ddca5f5dd4e3ba450cc5b4dbc5523fe947fb3d6aa",
+    "experiments/i2/contracts/dependency-report.schema.json": "467a9927de4ae4b7bec1f99bac5c4418ce482b6f00b3017dd91843bc794d2d41",
+    "manifest/components.json": "6883cf066cd0ecb7040a8963fd3b50feeb2ff92296957980c786ea9e2657481e"
+  }
+}

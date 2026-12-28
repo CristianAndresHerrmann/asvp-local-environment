@@ -40,6 +40,10 @@ jobs:
           ./scripts/validate-manifest.ps1 -Strict
           docker compose config --quiet
 
+      - name: Validate frozen I2-01 protocol
+        shell: pwsh
+        run: ./scripts/validate-i2-protocol.ps1
+
       - name: Validate Trivy config scan
         run: |
           docker run --rm -v "${{ github.workspace }}:/work:ro" \

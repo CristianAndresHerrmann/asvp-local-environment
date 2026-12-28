@@ -77,6 +77,7 @@ try {
         "/i1-04-informe.html",
         "/i1-05-informe.html",
         "/i2-plan-del-incremento.html",
+        "/i2-01-protocolo.html",
         "/documentacion-y-publicacion.html",
         "/anexos.html",
         "/styles.css",
