@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asvp.local/schemas/i2/authorization-observation.schema.json",
+  "title": "ASVP Authorization Observation (v1.0.0)",
+  "description": "Contrato de observación para el control ejecutable de autorización AUTH-01 con matriz supervisor / ordinary_user sobre escenarios independientes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "policy_revision",
+    "commit_sha",
+    "resource",
+    "operation",
+    "role_executions",
+    "captured_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "policy_id": {
+      "type": "string",
+      "const": "AUTH-01"
+    },
+    "policy_revision": {
+      "type": ["string", "integer"],
+      "description": "Revisión versionada de la política de autorización."
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "initial_state"],
+      "properties": {
+        "type": { "type": "string", "const": "order" },
+        "id": { "type": "string", "const": "P-01" },
+        "initial_state": { "type": "string", "const": "open" }
+      }
+    },
+    "operation": {
+      "type": "string",
+      "const": "void_order"
+    },
+    "role_executions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Ejecuciones independientes desde estado inicial open para supervisor y ordinary_user.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "role",
+          "initial_read_state",
+          "business_result",
+          "after_read_state",
+          "read_incomplete",
+          "evidence_codes"
+        ],
+        "properties": {
+          "scenario_id": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "enum": ["supervisor", "ordinary_user"] },
+          "initial_read_state": { "type": ["string", "null"] },
+          "business_result": { "type": ["string", "null"], "enum": ["allowed", "denied", null] },
+          "after_read_state": { "type": ["string", "null"] },
+          "read_incomplete": { "type": "boolean" },
+          "evidence_codes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

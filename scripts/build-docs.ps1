@@ -26,7 +26,7 @@ try {
                 "README.md",
                 "docs",
                 "scripts/build-docs.py",
-                "experiments/reservas",
+                "experiments",
                 ".trivyignore",
                 "docker/php/Dockerfile",
                 "manifest"

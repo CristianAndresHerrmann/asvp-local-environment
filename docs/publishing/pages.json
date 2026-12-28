@@ -13,7 +13,8 @@
     "i1-03-informe.html": "docs/iterations/I1-03_INFORME.md",
     "i1-04-informe.html": "docs/iterations/I1-04_INFORME.md",
     "i1-05-informe.html": "docs/iterations/I1-05_INFORME.md",
-    "i2-plan-del-incremento.html": "docs/iterations/I2_PLAN_DEL_INCREMENTO.md"
+    "i2-plan-del-incremento.html": "docs/iterations/I2_PLAN_DEL_INCREMENTO.md",
+    "i2-01-protocolo.html": "docs/iterations/I2-01_PROTOCOLO.md"
   },
   "Arquitectura y operación": {
     "decisions.html": "docs/architecture/DECISIONS.md",

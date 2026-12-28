@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asvp.local/schemas/i2/dependency-report.schema.json",
+  "title": "ASVP Dependency Analysis Report (v1.0.0)",
+  "description": "Contrato de reporte de análisis de dependencias (DEP-01) sobre lockfiles tratados estrictamente como dato, separando detección, aplicabilidad revisada y bloqueo por fuente inaccesible.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "commit_sha",
+    "lockfile",
+    "tool",
+    "tool_version",
+    "advisory_source",
+    "execution_status",
+    "block_reason",
+    "findings",
+    "captured_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "lockfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "ecosystem", "sha256", "treated_as_data_only"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "ecosystem": { "type": "string", "const": "npm" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "treated_as_data_only": { "type": "boolean", "const": true }
+      }
+    },
+    "tool": {
+      "type": "string",
+      "const": "trivy-fs"
+    },
+    "tool_version": {
+      "type": "string",
+      "const": "0.77.0"
+    },
+    "advisory_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "db_updated_at", "available"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "db_updated_at": { "type": ["string", "null"] },
+        "available": { "type": "boolean" }
+      }
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["completed", "blocked"]
+    },
+    "block_reason": {
+      "type": ["string", "null"]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package",
+          "installed_version",
+          "advisory_id",
+          "severity",
+          "fixed_version",
+          "detection_status",
+          "applicability_status"
+        ],
+        "properties": {
+          "package": { "type": "string", "minLength": 1 },
+          "installed_version": { "type": "string", "minLength": 1 },
+          "advisory_id": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL", "UNKNOWN"] },
+          "fixed_version": { "type": ["string", "null"] },
+          "detection_status": { "type": "string", "const": "match_detected" },
+          "applicability_status": {
+            "type": "string",
+            "enum": ["pending_review", "applicable", "not_applicable", "fix_verified"]
+          },
+          "reviewed_by": { "type": ["string", "null"] },
+          "reviewed_at": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "execution_status": { "const": "blocked" } },
+        "required": ["execution_status"]
+      },
+      "then": {
+        "properties": {
+          "block_reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}
